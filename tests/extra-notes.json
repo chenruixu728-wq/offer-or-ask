@@ -1,0 +1,122 @@
+[
+  {
+    "id": "H01",
+    "name": "Extra check 1",
+    "author": "fixture",
+    "gate": "check",
+    "note": "We’ll transfer €90 to every writer whose recipe passes our editorial review.",
+    "url": ""
+  },
+  {
+    "id": "H02",
+    "name": "Extra check 2",
+    "author": "fixture",
+    "gate": "check",
+    "note": "我把迁移说明补齐，想收 90 欧，贵方接受吗？",
+    "url": ""
+  },
+  {
+    "id": "H03",
+    "name": "Extra check 3",
+    "author": "fixture",
+    "gate": "check",
+    "note": "Volunteer event. A panel selects a single €90 cash recipient from the final three.",
+    "url": ""
+  },
+  {
+    "id": "H04",
+    "name": "Extra check 4",
+    "author": "fixture",
+    "gate": "check",
+    "note": "Our lab spent €90 on storage last week; we’re sharing reproduction steps for free.",
+    "url": ""
+  },
+  {
+    "id": "H05",
+    "name": "Extra check 5",
+    "author": "fixture",
+    "gate": "check",
+    "note": "A successful build unlocks €90 of compute redeemable only on our cluster.",
+    "url": ""
+  },
+  {
+    "id": "H06",
+    "name": "Extra check 6",
+    "author": "fixture",
+    "gate": "check",
+    "note": "仅供内部测试的算力礼包折合八十元，请不要当作现金结算。",
+    "url": ""
+  },
+  {
+    "id": "H07",
+    "name": "Extra check 7",
+    "author": "fixture",
+    "gate": "check",
+    "note": "财务同意为首份通过检查的设计图支付人民币 80 元，达到要求即结算。",
+    "url": ""
+  },
+  {
+    "id": "H08",
+    "name": "Extra check 8",
+    "author": "fixture",
+    "gate": "check",
+    "note": "前五名进行现场答辩，专家投票最多的两项各得八十元。",
+    "url": ""
+  },
+  {
+    "id": "H09",
+    "name": "Extra check 9",
+    "author": "fixture",
+    "gate": "check",
+    "note": "The page mentions a reward but does not identify a value for this task.",
+    "url": ""
+  },
+  {
+    "id": "H10",
+    "name": "Extra check 10",
+    "author": "fixture",
+    "gate": "check",
+    "note": "My rate for the design is eighty yuan. Should I send a draft for approval?",
+    "url": ""
+  },
+  {
+    "id": "H11",
+    "name": "Extra check 11",
+    "author": "fixture",
+    "gate": "check",
+    "note": "Our monthly support budget fell from $400 to $350 after the last release.",
+    "url": ""
+  },
+  {
+    "id": "H12",
+    "name": "Extra check 12",
+    "author": "fixture",
+    "gate": "check",
+    "note": "The first two valid submissions receive $40 apiece once merged, with no jury.",
+    "url": ""
+  },
+  {
+    "id": "H13",
+    "name": "Extra check 13",
+    "author": "fixture",
+    "gate": "check",
+    "note": "本人愿承担排版，能否按每页 40 元结算？请先批准预算。",
+    "url": ""
+  },
+  {
+    "id": "H14",
+    "name": "Extra check 14",
+    "author": "fixture",
+    "gate": "check",
+    "note": "The entry with the highest average expert evaluation takes the $40 prize.",
+    "url": ""
+  },
+  {
+    "id": "H15",
+    "name": "Extra check 15",
+    "author": "fixture",
+    "gate": "check",
+    "note": "Two hours of GPU usage will be added to your account. No transfers or withdrawals.",
+    "url": ""
+  }
+]
