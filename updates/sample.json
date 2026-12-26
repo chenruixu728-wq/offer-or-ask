@@ -1,0 +1,193 @@
+[
+  {
+    "id": "Collections",
+    "role": "publisher",
+    "at": "2026-12-11T04:34:11Z",
+    "url": "https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7609947999",
+    "lines": [
+      "抖音、小红书的视频合集功能已经合并，对应作者可按每个平台 10 元的规则联系结算。",
+      "快手、B 站、百家号和头条的视频合集还没有合并的实现，仍欢迎提交。"
+    ],
+    "targets": [
+      {
+        "id": "U01",
+        "focus": "抖音视频合集"
+      },
+      {
+        "id": "U02",
+        "focus": "快手视频合集"
+      },
+      {
+        "id": "U03",
+        "focus": "B 站视频合集"
+      },
+      {
+        "id": "U04",
+        "focus": "微信视频号合集"
+      }
+    ]
+  },
+  {
+    "id": "Articles",
+    "role": "publisher",
+    "at": "2026-12-13T07:09:39Z",
+    "url": "https://github.com/hanliang97/MatrixMedia/issues/92#issuecomment-7667967008",
+    "lines": [
+      "百家号和头条的文章发布已经分别合并了 #95 和 #99，两位作者各可按 10 元联系结算。",
+      "抖音图文、快手图文和小红书图文尚需解决冲突、补运行日志，合并后才能结算。",
+      "等联系对应作者、确认到账后，维护者才会关闭这条讨论。"
+    ],
+    "targets": [
+      {
+        "id": "U05",
+        "focus": "头条文章发布"
+      },
+      {
+        "id": "U06",
+        "focus": "快手图文发布"
+      },
+      {
+        "id": "U07",
+        "focus": "小红书图文发布"
+      },
+      {
+        "id": "U08",
+        "focus": "知乎文章发布"
+      }
+    ]
+  },
+  {
+    "id": "Hardware",
+    "role": "publisher",
+    "at": "2026-12-26T14:00:41Z",
+    "url": "https://github.com/sybil-solutions/local-ai-registry/issues/262",
+    "lines": [
+      "The $50 RTX 5060 Ti 16 GB slot was awarded to pull request #241 in October.",
+      "The $50 Intel Arc B580 12 GB slot is still open in this ledger.",
+      "The $50 RTX 2080 Ti 11 GB slot went to pull request #407 in November.",
+      "The December programme cap is $1,000 across all devices."
+    ],
+    "targets": [
+      {
+        "id": "U09",
+        "focus": "RTX 5060 Ti 16 GB recipe"
+      },
+      {
+        "id": "U10",
+        "focus": "Intel Arc B580 12 GB recipe"
+      },
+      {
+        "id": "U11",
+        "focus": "RTX 2080 Ti 11 GB recipe"
+      },
+      {
+        "id": "U12",
+        "focus": "Apple M4 Pro recipe"
+      }
+    ]
+  },
+  {
+    "id": "Request",
+    "role": "other",
+    "at": "2026-12-26T08:04:28Z",
+    "url": "https://github.com/firecrawl/firecrawl/issues/6660#issuecomment-8088246697",
+    "lines": [
+      "The contributor is ready to write the Python example once a maintainer confirms the requested $100 and eligibility.",
+      "The contributor also asks about the payment channel."
+    ],
+    "targets": [
+      {
+        "id": "U13",
+        "focus": "Python example for $100"
+      }
+    ]
+  },
+  {
+    "id": "Print",
+    "role": "publisher",
+    "at": "2026-12-10T11:30:00Z",
+    "url": "",
+    "lines": [
+      "We still have $100 for someone to proofread the captions. New applications are welcome.",
+      "The $100 cover illustration was accepted this morning. The illustrator will hear from us separately.",
+      "We are waiting on crop marks for the inside maps. Please hold off on those."
+    ],
+    "targets": [
+      {
+        "id": "T01",
+        "focus": "Cover illustration"
+      },
+      {
+        "id": "T02",
+        "focus": "Captions"
+      },
+      {
+        "id": "T03",
+        "focus": "Inside maps"
+      },
+      {
+        "id": "T04",
+        "focus": "Printing and postage"
+      }
+    ]
+  },
+  {
+    "id": "Lunch",
+    "role": "other",
+    "at": "2026-12-11T11:30:00Z",
+    "url": "",
+    "lines": [
+      "听说菜单配图还收新稿，每家店 200 元。",
+      "听说菜单英文翻译那份已经选好人了。",
+      "我也在等他们回，菜名校对到底有没有预算。"
+    ],
+    "targets": [
+      {
+        "id": "T05",
+        "focus": "菜单配图"
+      },
+      {
+        "id": "T06",
+        "focus": "菜单英文翻译"
+      },
+      {
+        "id": "T07",
+        "focus": "菜名校对"
+      },
+      {
+        "id": "T08",
+        "focus": "门头摄影"
+      }
+    ]
+  },
+  {
+    "id": "Workshop",
+    "role": "publisher",
+    "at": "2026-12-20T18:00:00Z",
+    "url": "",
+    "lines": [
+      "We are waiting on the presenter before we sign off on the speaker notes.",
+      "Another editor already has the transcript for day one.",
+      "We have left the transcript for day two open for new bids."
+    ],
+    "targets": [
+      {
+        "id": "T09",
+        "focus": "Workshop transcript for day two"
+      },
+      {
+        "id": "T10",
+        "focus": "Workshop transcript for day one"
+      },
+      {
+        "id": "T11",
+        "focus": "Speaker notes"
+      },
+      {
+        "id": "T12",
+        "focus": "Room booking"
+      }
+    ]
+  }
+]
+
