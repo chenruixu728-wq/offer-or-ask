@@ -261,6 +261,11 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
 .release a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @media(max-width:815px){.release{grid-template-columns:minmax(0,1fr);gap:10px;padding:24px 0}.release nav{flex-flow:row wrap;gap:0 18px}.release p{font-size:15px}.release h2{font-size:21px}.release a{font-size:14px}}
 @media(max-width:374px){.release nav{flex-direction:column}.release a{min-height:40px}}
+
+.quick .new-case{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;min-height:43px;padding:9px 16px;background:var(--dark);color:white;text-align:center;line-height:1.35}
+.quick .new-case:hover{background:var(--blue);text-decoration:none}
+@media(max-width:860px){.quick{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}.quick>a{display:flex;min-height:42px;padding:6px 8px;justify-content:center;text-align:center;align-items:center;border-radius:8px;background:var(--tint);text-wrap:balance}.quick a+a{border:0}}
+@media(max-width:380px){.quick .new-case{padding:8px 7px}.nav .try-top{font-size:13px}}
 </style>
 <noscript><style>.js-only,.try,.chapters,.poster,.quick{display:none!important}.cap{display:none!important}.player video{visibility:visible!important}</style></noscript>
 </head>
@@ -268,7 +273,7 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
 <div class="wrap">
 <header>
 <div class="brand"><svg aria-hidden="true" class="logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#d2ef75"/><path d="M9 11h20M9 20h11M9 29h7m5-3 4 4 8-11" stroke-linejoin="round" fill="none" stroke-linecap="round" stroke-width="3.2" stroke="#103e34"/></svg> Offer or Ask?</div>
-<nav aria-label="Project" class="nav"><a class="try-top js-only" href="#lab">Try it ↓</a><a class="guide" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/docs/REVIEW.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/offer-or-ask/tree/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/offer-or-ask/archive/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1.zip" title="Download tested revision 9d9d764"><span class="dl-word">Download </span>ZIP ↓</a></nav>
+<nav aria-label="Project" class="nav"><a class="try-top js-only" href="second-look.html">Try a case ↗</a><a class="guide" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/docs/REVIEW.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/offer-or-ask/tree/26d39200003ea7a639e13891bc8aaafae9f6a712">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/offer-or-ask/archive/26d39200003ea7a639e13891bc8aaafae9f6a712.zip" title="Download tested revision 26d3920"><span class="dl-word">Download </span>ZIP ↓</a></nav>
 </header>
 <main>
 <section class="hero" aria-label="Video and chapters">
@@ -294,7 +299,7 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
 <nav class="chapters" aria-label="Jump to a chapter"><button class="jump" data-time="0.0"><span>0:00</span>Separate the two offers<i aria-hidden="true">↗</i></button><button class="jump" data-time="17.16"><span>0:17</span>Reverse the lines<i aria-hidden="true">↗</i></button><button class="jump" data-time="31.68"><span>0:32</span>Export three rows<i aria-hidden="true">↗</i></button><button class="jump" data-time="42.88"><span>0:43</span>See what went wrong<i aria-hidden="true">↗</i></button></nav>
 </div>
 </section>
-<nav class="quick" aria-label="Explore the demo"><span class="smallcaps">Try it here</span><a href="#lab">Follow a reply ↓</a><a href="#export">Test the CSV ↓</a><a href="#scores">Inspect 32 cases ↓</a></nav>
+<nav class="quick" aria-label="Explore the demo"><a class="new-case" href="second-look.html">Judge a case yourself →</a><a href="#lab">Follow a reply ↓</a><a href="#export">Test the CSV ↓</a><a href="#scores">Inspect 32 cases ↓</a></nav>
 <noscript><p class="note">The full video and transcript work without scripts. Enable JavaScript for the hands-on examples, or download the source ZIP.</p></noscript>
 <section class="try" id="lab" aria-labelledby="experiment">
 <div class="section-intro"><div class="eyebrow">01 · Recorded readings</div><h2 id="experiment">Same reply, different job.</h2><p>Choose a platform, then reverse the sentences. Which line does Spark point to now? A zero means it found no supporting line.</p></div>
@@ -321,7 +326,7 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
   <h2 id="export-title">Would you trust this CSV?</h2>
   <p>Three of the 25 items needed a source check. The first two came from one reply. The hardware listing came from a different project.</p>
   <p class="note">Try changing the first ID. The row count stays the same. See which check catches the edit.</p>
-  <a class="footlink" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/demo/receipt.json">Original Harness receipt ↗</a>
+  <a class="footlink" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/demo/receipt.json">Original Harness receipt ↗</a>
  </div>
  <div>
   <div class="display export-view">
@@ -341,7 +346,7 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
    <div class="bar carry"><button class="switch" id="advance" aria-pressed="false">Check the December 13 update</button><span class="mono" id="carried"></span></div>
    <div id="history" role="status" aria-atomic="true"></div>
    <p class="note">The summaries are in English. The original review keys determine which choice carries over. This example changes no files.</p>
-   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/history/choices.json">Earlier choices ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/tests/history.py">Reproduction test ↗</a></div>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/history/choices.json">Earlier choices ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/tests/history.py">Reproduction test ↗</a></div>
   </details>
   <details class="fold" id="harness">
    <summary>What did SparkACEHarness check?</summary>
@@ -349,7 +354,7 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
    <p>In the original 25-row run, a changed ID passed the structural check but failed the field check. The example above repeats the idea in your browser with three rows. It does not run the model or Harness.</p>
    <p class="note">SHA-256 digests from the original receipt</p>
    <div class="files" id="files"></div>
-   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/demo/controls.json">Control results ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/demo/trace.json">Saved answers ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/verify.py">Field verifier ↗</a></div>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/demo/controls.json">Control results ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/demo/trace.json">Saved answers ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/verify.py">Field verifier ↗</a></div>
   </details>
  </div>
 </section>
@@ -359,7 +364,7 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
   <h2 id="score-title">Both reads can be wrong.</h2>
   <p>With the prompt fixed, the test covered 32 targets across eight notes. Both passes had to name the right status and the same supporting sentence.</p>
   <p class="note">Six targets came from two public issues. The other 26 were constructed. Several targets can refer to one offer.</p>
-  <a class="footlink" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/tests/FRESH.md">How the cases were chosen ↗</a>
+  <a class="footlink" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/tests/FRESH.md">How the cases were chosen ↗</a>
  </div>
  <div>
   <div role="group" class="bands" aria-label="Filter results by outcome">
@@ -387,7 +392,7 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
    <div class="actions"><button class="action" id="compare-runs">Compare 114 calls</button><button class="plain" id="get-log" hidden>Save comparison CSV ↓</button></div>
    <div id="same-out" role="status"></div>
    <p class="note">This compares normalized answers. A blank answer records an unusable reply. The same failure can occur twice. Matching answers tell us about repeatability. The answer key measures accuracy.</p>
-   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/demo/trace.json">First 25 trace ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/challenge/trace.json">New 32 trace ↗</a></div>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/demo/trace.json">First 25 trace ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/challenge/trace.json">New 32 trace ↗</a></div>
   </details>
   <details class="fold" id="method">
    <summary>Compare the methods and reproduce the scores</summary>
@@ -399,22 +404,22 @@ summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>but
    <p class="note">Spark-X2.6-1.7B Q4_K_M ran locally on Windows with Vulkan. The 64 new readings took 208.090 seconds in the recorded run. Timestamps and hardware are specific to that run.</p>
    <p>Extract the project ZIP. With Node and Python installed, run this in the project folder to verify the saved evidence offline.</p>
    <code class="cmd">node updates/check.mjs</code>
-   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/docs/RUN.md">Live setup ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/tests/results.json">Scores ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/tests/fresh-key.json">Answer key ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/challenge/trace.json">Run record ↗</a></div>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/docs/RUN.md">Live setup ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/tests/results.json">Scores ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/tests/fresh-key.json">Answer key ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/challenge/trace.json">Run record ↗</a></div>
   </details>
  </div>
 </section>
 
 <section id="revision" class="release" aria-labelledby="revision-title">
- <div><div class="smallcaps">In this download · 9d9d764</div>
- <h2 id="revision-title">Who quoted 200 NIS?</h2>
- <p>A project offers 200 NIS. An applicant asks for the same amount. The first desk now flags the offer for a terms check and asks for confirmation on the bid. It also holds a price change from $10 to $50 for review. The saved model answers and scores above are unchanged.</p></div>
- <nav aria-label="Release files"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/tests/test_first_delivery.py">Read the test ↗</a>
- <a href="https://github.com/chenruixu728-wq/offer-or-ask/commit/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1">See the changes ↗</a>
+ <div><div class="smallcaps">In this download · 26d3920</div>
+ <h2 id="revision-title">What if both readings are wrong?</h2>
+ <p>On 48 additional items, local Spark agreed with itself on 37. Five pairs were wrong. A new check flagged four of those five and no correct pairs. The manual queue grew from 11 to 15. Inspect the missed morning shift before deciding what to trust.</p></div>
+ <nav aria-label="Release files"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/review/README.md">Read the method ↗</a>
+ <a href="https://github.com/chenruixu728-wq/offer-or-ask/commit/26d39200003ea7a639e13891bc8aaafae9f6a712">See the changes ↗</a>
  <a href="https://github.com/chenruixu728-wq/offer-or-ask/archive/2c73e3210db4baf4cd95eeddf41222549f7c2991.zip">Submitted ZIP · 2c73e32 ↓</a></nav>
 </section>
 <details id="script"><summary>English transcript<span class="js-only"> · jump to a line</span></summary><noscript><ol class="reading-only"><li><span class="mono">0:00</span> Would you spend tonight coding for a job that’s already filled?</li><li><span class="mono">0:04</span> This maintainer mentions ten yuan and asks for more work.</li><li><span class="mono">0:08</span> Look closer. That fee is for the original author.</li><li><span class="mono">0:11</span> Switch platforms, and the same reply invites a new submission.</li><li><span class="mono">0:15</span> How do we tell them apart?</li><li><span class="mono">0:17</span> Spark reads the note, one job at a time.</li><li><span class="mono">0:20</span> Then it reads the same lines in reverse order.</li><li><span class="mono">0:23</span> Line two becomes line one. Both answers point to the same invitation.</li><li><span class="mono">0:28</span> The harness builds this review desk and checks the files.</li><li><span class="mono">0:32</span> I can flag the source and export just three rows.</li><li><span class="mono">0:36</span> A later reply confirms another job was accepted.</li><li><span class="mono">0:39</span> The desk keeps one decision and drops the outdated one.</li><li><span class="mono">0:43</span> On thirty-two fresh examples, both readings were right twenty-four times.</li><li><span class="mono">0:48</span> Six went to review. Two mistakes slipped through.</li><li><span class="mono">0:51</span> So check the source before you start the job.</li></ol></noscript><button class="cap" data-time="0.0"><span>0:00</span>Would you spend tonight coding for a job that’s already filled?</button><button class="cap" data-time="4.08"><span>0:04</span>This maintainer mentions ten yuan and asks for more work.</button><button class="cap" data-time="7.76"><span>0:08</span>Look closer. That fee is for the original author.</button><button class="cap" data-time="11.24"><span>0:11</span>Switch platforms, and the same reply invites a new submission.</button><button class="cap" data-time="15.16"><span>0:15</span>How do we tell them apart?</button><button class="cap" data-time="17.16"><span>0:17</span>Spark reads the note, one job at a time.</button><button class="cap" data-time="20.24"><span>0:20</span>Then it reads the same lines in reverse order.</button><button class="cap" data-time="23.44"><span>0:23</span>Line two becomes line one. Both answers point to the same invitation.</button><button class="cap" data-time="28.04"><span>0:28</span>The harness builds this review desk and checks the files.</button><button class="cap" data-time="31.68"><span>0:32</span>I can flag the source and export just three rows.</button><button class="cap" data-time="35.76"><span>0:36</span>A later reply confirms another job was accepted.</button><button class="cap" data-time="39.12"><span>0:39</span>The desk keeps one decision and drops the outdated one.</button><button class="cap" data-time="42.88"><span>0:43</span>On thirty-two fresh examples, both readings were right twenty-four times.</button><button class="cap" data-time="47.56"><span>0:48</span>Six went to review. Two mistakes slipped through.</button><button class="cap" data-time="51.12"><span>0:51</span>So check the source before you start the job.</button></details>
 </main>
-<footer><span class="credit">Offer or Ask? <span aria-hidden="true">/</span> <a href="https://github.com/chenruixu728-wq/offer-or-ask/tree/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1">chenruixu728-wq ↗</a></span><span><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/9d9d76474e51ea52318a3991cb0e63ee3fe23ee1/updates/docs/REVIEW.md">Review guide</a> &nbsp;·&nbsp; Built with OpenAI Codex &nbsp;·&nbsp; Synthetic voice by OpenAI Sound</span></footer>
+<footer><span class="credit">Offer or Ask? <span aria-hidden="true">/</span> <a href="https://github.com/chenruixu728-wq/offer-or-ask/tree/26d39200003ea7a639e13891bc8aaafae9f6a712">chenruixu728-wq ↗</a></span><span><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/26d39200003ea7a639e13891bc8aaafae9f6a712/updates/docs/REVIEW.md">Review guide</a> &nbsp;·&nbsp; Built with OpenAI Codex &nbsp;·&nbsp; Synthetic voice by OpenAI Sound</span></footer>
 </div>
 <script>
 'use strict';
