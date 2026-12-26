@@ -1,0 +1,743 @@
+{
+  "development": {
+    "dialog": {
+      "R": {
+        "n": 12,
+        "correct": 9,
+        "misses": {
+          "R04": "F→N",
+          "R10": "A→N",
+          "R12": "F→N"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 13,
+        "misses": {
+          "T02": "A→F",
+          "T07": "A→F",
+          "T09": "P→F",
+          "T10": "N→F",
+          "T14": "A→N",
+          "T15": "N→C",
+          "T18": "P→F"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 7,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.5833,
+          "recall": 0.7778
+        }
+      },
+      "confusion": {
+        "A": {
+          "A": 3,
+          "N": 2,
+          "F": 2
+        },
+        "C": {
+          "C": 4
+        },
+        "F": {
+          "F": 7,
+          "N": 2
+        },
+        "N": {
+          "N": 5,
+          "F": 1,
+          "C": 1
+        },
+        "P": {
+          "P": 3,
+          "F": 2
+        }
+      },
+      "timeMs": {
+        "startup": 3797,
+        "first": 25132,
+        "medianAll": 63.0,
+        "elapsed": 30919
+      }
+    },
+    "first": {
+      "R": {
+        "n": 12,
+        "correct": 9,
+        "misses": {
+          "R01": "A→F",
+          "R02": "P→F",
+          "R10": "A→F"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 12,
+        "misses": {
+          "T03": "P→F",
+          "T07": "A→F",
+          "T09": "P→F",
+          "T10": "N→F",
+          "T13": "P→F",
+          "T14": "A→N",
+          "T18": "P→F",
+          "T19": "A→F"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 9,
+          "fp": 10,
+          "fn": 0,
+          "precision": 0.4737,
+          "recall": 1.0
+        }
+      },
+      "confusion": {
+        "A": {
+          "F": 4,
+          "A": 2,
+          "N": 1
+        },
+        "C": {
+          "C": 4
+        },
+        "F": {
+          "F": 9
+        },
+        "N": {
+          "N": 6,
+          "F": 1
+        },
+        "P": {
+          "F": 5
+        }
+      },
+      "timeMs": {
+        "startup": 3837,
+        "first": 19388,
+        "medianAll": 73.0,
+        "elapsed": 25529
+      }
+    },
+    "free": {
+      "R": {
+        "n": 12,
+        "correct": 11,
+        "misses": {
+          "R01": "A→F"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 15,
+        "misses": {
+          "T01": "F→A",
+          "T02": "A→F",
+          "T07": "A→F",
+          "T10": "N→F",
+          "T18": "P→F"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 8,
+          "fp": 5,
+          "fn": 1,
+          "precision": 0.6154,
+          "recall": 0.8889
+        }
+      },
+      "confusion": {
+        "A": {
+          "F": 3,
+          "A": 4
+        },
+        "C": {
+          "C": 4
+        },
+        "F": {
+          "F": 8,
+          "A": 1
+        },
+        "N": {
+          "N": 6,
+          "F": 1
+        },
+        "P": {
+          "P": 4,
+          "F": 1
+        }
+      },
+      "timeMs": {
+        "startup": 3782,
+        "first": 20285,
+        "medianAll": 1610.0,
+        "elapsed": 80589
+      }
+    },
+    "named": {
+      "R": {
+        "n": 12,
+        "correct": 6,
+        "misses": {
+          "R02": "P→N",
+          "R03": "F→N",
+          "R04": "F→N",
+          "R09": "F→N",
+          "R10": "A→N",
+          "R12": "F→N"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 15,
+        "misses": {
+          "T01": "F→N",
+          "T02": "A→F",
+          "T07": "A→N",
+          "T14": "A→N",
+          "T16": "F→N"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.75,
+          "recall": 0.3333
+        }
+      },
+      "confusion": {
+        "A": {
+          "A": 3,
+          "N": 3,
+          "F": 1
+        },
+        "C": {
+          "C": 4
+        },
+        "F": {
+          "N": 6,
+          "F": 3
+        },
+        "N": {
+          "N": 7
+        },
+        "P": {
+          "N": 1,
+          "P": 4
+        }
+      },
+      "timeMs": {
+        "startup": 3772,
+        "first": 19033,
+        "medianAll": 66.0,
+        "elapsed": 24843
+      }
+    },
+    "native": {
+      "R": {
+        "n": 12,
+        "correct": 10,
+        "misses": {
+          "R01": "A→F",
+          "R06": "A→F"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 16,
+        "misses": {
+          "T02": "A→F",
+          "T04": "C→?",
+          "T14": "A→?",
+          "T19": "A→F"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 9,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6923,
+          "recall": 1.0
+        }
+      },
+      "confusion": {
+        "A": {
+          "F": 4,
+          "A": 2,
+          "?": 1
+        },
+        "C": {
+          "?": 1,
+          "C": 3
+        },
+        "F": {
+          "F": 9
+        },
+        "N": {
+          "N": 7
+        },
+        "P": {
+          "P": 5
+        }
+      },
+      "timeMs": {
+        "startup": 3782,
+        "first": 20479,
+        "medianAll": 1250.5,
+        "elapsed": 78541
+      }
+    },
+    "questions": {
+      "R": {
+        "n": 12,
+        "correct": 7,
+        "misses": {
+          "R02": "P→N",
+          "R03": "F→N",
+          "R05": "F→N",
+          "R10": "A→N",
+          "R12": "F→N"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 11,
+        "misses": {
+          "T03": "P→N",
+          "T04": "C→N",
+          "T06": "F→N",
+          "T08": "C→N",
+          "T12": "C→N",
+          "T13": "P→N",
+          "T16": "F→N",
+          "T17": "C→N",
+          "T19": "A→N"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.4444
+        }
+      },
+      "confusion": {
+        "A": {
+          "A": 5,
+          "N": 2
+        },
+        "C": {
+          "N": 4
+        },
+        "F": {
+          "N": 5,
+          "F": 4
+        },
+        "N": {
+          "N": 7
+        },
+        "P": {
+          "N": 3,
+          "P": 2
+        }
+      },
+      "timeMs": {
+        "startup": 3795,
+        "first": 13002,
+        "medianAll": 220.0,
+        "elapsed": 23684
+      }
+    },
+    "repeat": {
+      "R": {
+        "n": 12,
+        "correct": 10,
+        "misses": {
+          "R01": "A→F",
+          "R06": "A→F"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 16,
+        "misses": {
+          "T02": "A→F",
+          "T04": "C→?",
+          "T14": "A→?",
+          "T19": "A→F"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 9,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6923,
+          "recall": 1.0
+        }
+      },
+      "confusion": {
+        "A": {
+          "F": 4,
+          "A": 2,
+          "?": 1
+        },
+        "C": {
+          "?": 1,
+          "C": 3
+        },
+        "F": {
+          "F": 9
+        },
+        "N": {
+          "N": 7
+        },
+        "P": {
+          "P": 5
+        }
+      },
+      "timeMs": {
+        "startup": 3978,
+        "first": 20633,
+        "medianAll": 1243.0,
+        "elapsed": 79220
+      }
+    },
+    "semantic": {
+      "R": {
+        "n": 12,
+        "correct": 0,
+        "misses": {
+          "R01": "A→?",
+          "R02": "P→?",
+          "R03": "F→?",
+          "R04": "F→?",
+          "R05": "F→?",
+          "R06": "A→?",
+          "R07": "N→?",
+          "R08": "N→?",
+          "R09": "F→?",
+          "R10": "A→?",
+          "R11": "N→?",
+          "R12": "F→?"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 0,
+        "misses": {
+          "T01": "F→?",
+          "T02": "A→?",
+          "T03": "P→?",
+          "T04": "C→?",
+          "T05": "N→?",
+          "T06": "F→?",
+          "T07": "A→?",
+          "T08": "C→?",
+          "T09": "P→?",
+          "T10": "N→?",
+          "T11": "F→?",
+          "T12": "C→?",
+          "T13": "P→?",
+          "T14": "A→?",
+          "T15": "N→?",
+          "T16": "F→?",
+          "T17": "C→?",
+          "T18": "P→?",
+          "T19": "A→?",
+          "T20": "N→?"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": null,
+          "recall": 0.0
+        }
+      },
+      "confusion": {
+        "A": {
+          "?": 7
+        },
+        "C": {
+          "?": 4
+        },
+        "F": {
+          "?": 9
+        },
+        "N": {
+          "?": 7
+        },
+        "P": {
+          "?": 5
+        }
+      },
+      "timeMs": {
+        "startup": 3827,
+        "first": 19234,
+        "medianAll": 141.0,
+        "elapsed": 27396
+      }
+    },
+    "speaker": {
+      "R": {
+        "n": 12,
+        "correct": 11,
+        "misses": {
+          "R06": "A→F"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 14,
+        "misses": {
+          "T02": "A→F",
+          "T14": "A→F",
+          "T15": "N→?",
+          "T17": "C→?",
+          "T18": "P→F",
+          "T19": "A→?"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 9,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.6923,
+          "recall": 1.0
+        }
+      },
+      "confusion": {
+        "A": {
+          "A": 3,
+          "F": 3,
+          "?": 1
+        },
+        "C": {
+          "C": 3,
+          "?": 1
+        },
+        "F": {
+          "F": 9
+        },
+        "N": {
+          "N": 6,
+          "?": 1
+        },
+        "P": {
+          "P": 4,
+          "F": 1
+        }
+      },
+      "timeMs": {
+        "startup": 3763,
+        "first": 21911,
+        "medianAll": 1457.0,
+        "elapsed": 83096
+      }
+    },
+    "words": {
+      "R": {
+        "n": 12,
+        "correct": 9,
+        "misses": {
+          "R01": "A→F",
+          "R06": "A→F",
+          "R10": "A→F"
+        }
+      },
+      "T": {
+        "n": 20,
+        "correct": 15,
+        "misses": {
+          "T02": "A→F",
+          "T07": "A→F",
+          "T14": "A→N",
+          "T15": "N→C",
+          "T18": "P→F"
+        }
+      },
+      "fee": {
+        "amountDetector": {
+          "tp": 9,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.3,
+          "recall": 1.0
+        },
+        "local": {
+          "tp": 9,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.6,
+          "recall": 1.0
+        }
+      },
+      "confusion": {
+        "A": {
+          "F": 5,
+          "N": 1,
+          "A": 1
+        },
+        "C": {
+          "C": 4
+        },
+        "F": {
+          "F": 9
+        },
+        "N": {
+          "N": 6,
+          "C": 1
+        },
+        "P": {
+          "P": 4,
+          "F": 1
+        }
+      },
+      "timeMs": {
+        "startup": 3775,
+        "first": 18600,
+        "medianAll": 63.0,
+        "elapsed": 24364
+      }
+    }
+  },
+  "extra": {
+    "H": {
+      "n": 15,
+      "correct": 12,
+      "misses": {
+        "H06": "C→?",
+        "H12": "F→?",
+        "H15": "C→N"
+      }
+    },
+    "fee": {
+      "amountDetector": {
+        "tp": 3,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.2727,
+        "recall": 1.0
+      },
+      "local": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6667
+      }
+    },
+    "confusion": {
+      "A": {
+        "A": 3
+      },
+      "C": {
+        "C": 1,
+        "?": 1,
+        "N": 1
+      },
+      "F": {
+        "F": 2,
+        "?": 1
+      },
+      "N": {
+        "N": 3
+      },
+      "P": {
+        "P": 3
+      }
+    },
+    "timeMs": {
+      "startup": 3766,
+      "first": 19773,
+      "medianAll": 1989,
+      "elapsed": 56558
+    }
+  },
+  "checked": [
+    "notes.json",
+    "trace.json",
+    "page.html",
+    "review.html",
+    "queue.csv",
+    "audit.json",
+    "operations.json",
+    "review.py"
+  ]
+}

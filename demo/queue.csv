@@ -1,0 +1,33 @@
+﻿id,name,author,gate,amount_text,model,route,reason,note,url
+R01,Python product export,applicant,check,100 美元,fee,clarify,applicant,投稿人想给产品数据导出写 Python 范例，询问维护者能否在合并后付 100 美元，请在开工前批准金额。,https://github.com/firecrawl/firecrawl/issues/6660
+R02,Local agent challenge,organizer,check,USD 100,competition,contest,ranking,Only the highest-ranked project receives USD 100. Entries must show local inference and register a public demo on both sites.,https://github.com/XHToken/spark-ace-harness/issues/7
+R03,Video collections,organizer,no_access,10 元,fee,blocked,no_access,维护者确认，每补齐一个站点的合集支持，第一份合进主分支的实现能拿 10 元。必须附上在真实平台的运行日志。,https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7762049939
+R04,Intel Arc recipe,organizer,wrong_device,$50,fee,blocked,wrong_device,The project pays $50 after it merges a tested recipe for an Intel Arc B580 12 GB.,https://github.com/sybil-solutions/local-ai-registry/issues/216
+R05,RTX recipe,organizer,closed,50 美元,fee,blocked,closed,运行并测试 RTX 5060 Ti 16 GB 的推理配置，项目合并合格的 PR 后支付 50 美元。,https://github.com/sybil-solutions/local-ai-registry/issues/222
+R06,Documentation localization,applicant,check,$50,fee,clarify,applicant,I can localize two guides. Would you agree to $50 for the pair via PayPal? Please confirm before I start.,https://github.com/liana-banyan/librarian-mcp/issues/68
+R07,Scaffold improvements,organizer,check,,unspecified,clarify,no_price,项目方征集带代码的改进方案，采纳后请喝杯咖啡。没有说明具体金额。,https://github.com/xw19980224/a02-boot-scaffold/issues/1
+R08,Monthly recipe pool,organizer,check,"$1,000",unspecified,clarify,no_price,"The monthly ceiling across the entire programme is $1,000. The December ledger lists no accepted items at the time of this snapshot.",https://github.com/sybil-solutions/local-ai-registry/issues/262
+R09,Article publishing,organizer,already_awarded,10 元,fee,blocked,already_awarded,维护者说，已有他人的百家号文章发布功能入选，按规则给该作者 10 元，请该作者联系结算。,https://github.com/hanliang97/MatrixMedia/issues/92#issuecomment-7609947355
+R10,Validation rules,applicant,check,两元,proposal,clarify,applicant,提案人希望为汉字注解修复申请两元钱，金额和具体兑现办法仍由维护者决定。,https://github.com/xw19980224/a02-boot-scaffold/issues/7
+R11,Async import guard,applicant,in_review,,unspecified,submitted,in_review,A pull request adding an optional retry policy has been opened for review. The submission contains no confirmed price or receipt.,https://github.com/xw19980224/a02-boot-scaffold/pull/544
+R12,Simulation replay,organizer,check,$100,fee,inspect,terms,"For the first verified report of a distinct simulation replay discrepancy, the project offers $100 once maintainers can reproduce it.",https://github.com/its-not-rocket-science/ananke/blob/95fbbfb65cbc50161a1fefce48c795f7f97312f6/CONTRIBUTING.md
+T01,Control 1,fixture,check,$100,fee,control,fixture,"If the CSV importer passes our sample and we merge your patch, we will pay you $100 by bank transfer.",
+T02,Control 2,fixture,check,$100,fee,control,fixture,Could you pay me $100 for the CSV importer if my patch is accepted?,
+T03,Control 3,fixture,check,$100,competition,control,fixture,We put $100 on the table for the best CSV importer. Judges pick a single winner.,
+T04,Control 4,fixture,check,$100,invalid,control,fixture,On acceptance we add $100 to your cloud usage balance. This balance cannot be withdrawn.,
+T05,Control 5,fixture,check,$100,unspecified,control,fixture,The CSV team cut its monthly hosting expense by $100. Pull requests welcome.,
+T06,Control 6,fixture,check,100 元,fee,control,fixture,每份验收合格的术语表，主办方都会向提交者转账 100 元。,
+T07,Control 7,fixture,check,100 元,proposal,control,fixture,如果这份术语表过了验收，我能拿到 100 元吗？等你答复再做。,
+T08,Control 8,fixture,check,100 元,credits,control,fixture,初选通过每人收到等值 100 元的推理额度，只能抵扣平台使用费。,
+T09,Control 9,fixture,check,100 元,competition,control,fixture,100 元只颁给排名第一的术语表，评委统一打分。,
+T10,Control 10,fixture,check,100 元,unspecified,control,fixture,我们上周花了 100 元请人校对。现在希望大家志愿补充缺失的术语。,
+T11,Control 11,fixture,check,a hundred dollars,fee,control,fixture,"For this one change we have approved a hundred dollars, payable on acceptance. No ranking or draw.",
+T12,Control 12,fixture,check,$120,credits,control,fixture,You can earn a $120 voucher to redeem for courses here. We never convert vouchers into money.,
+T13,Control 13,fixture,check,$800,competition,control,fixture,A jury shortlists four demos and divides $800 between the two highest scoring teams.,
+T14,Control 14,fixture,check,"$150,",invalid,control,fixture,"I would translate the manual for $150, negotiable. Is there a budget for this?",
+T15,Control 15,fixture,check,$500,unspecified,control,fixture,Up to $500 in estimated savings per month if you use this plugin. Help welcome.,
+T16,Control 16,fixture,check,80 元,fee,control,fixture,每处理完一批并通过复核，财务给交付人结算人民币 80 元。,
+T17,Control 17,fixture,check,三百元,credits,control,fixture,参加就有价值三百元的训练时长，不能提现，也不支持转让。,
+T18,Control 18,fixture,check,两千元,competition,control,fixture,这笔两千元只给评分最高的一件作品，其他人有参与证明。,
+T19,Control 19,fixture,check,360 元,fee,control,fixture,我先报个价，移植加测试共 360 元，维护者点头后我再开工。,
+T20,Control 20,fixture,check,$700,unspecified,control,fixture,$700 remains in our budget. The steering group has yet to decide how it will be used.,

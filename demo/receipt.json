@@ -1,0 +1,100 @@
+{
+  "receipt": {
+    "version": 1,
+    "inputs": [
+      {
+        "path": "notes.json",
+        "sha256": "b9619f38ce4895ab0e1279b120d624a87855e1d0a05c27008b55bb8c91599b2c"
+      },
+      {
+        "path": "trace.json",
+        "sha256": "71c18e1459e782e3ca271dc9e9c0671e39bf9722cc6f8f59d41cb23ea8fff680"
+      },
+      {
+        "path": "page.html",
+        "sha256": "f691cc06320b79bf6873b6a25938340ee26e329089852e070c75b98d4fc09fff"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "review.html",
+        "sha256": "6891615bb08fc5552f9dd918f3e926a3fa663d2fa16dd61544929b1f28802e0e"
+      },
+      {
+        "path": "queue.csv",
+        "sha256": "0988800fcd3fbcbda4eafeab327a3f5aaa7bae86195fe7e5e2f5bdef949b3546"
+      },
+      {
+        "path": "audit.json",
+        "sha256": "ca917584949fa520cf694b5813edc68a2ff5c46ff3a652775cc0ee6e31e4d629"
+      }
+    ],
+    "executor": [
+      {
+        "path": "operations.json",
+        "sha256": "20411c36a7a8bfd9182ab021e88939f83e913e08ffd7fb05100ff0d5b78e974a"
+      },
+      {
+        "path": "review.py",
+        "sha256": "746e1ad30796af072572922106c8b019a4ec696c9a187f5f0b72ea6a7a839169"
+      },
+      {
+        "path": "execute.py",
+        "sha256": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"
+      },
+      {
+        "path": "tabular.py",
+        "sha256": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+      }
+    ],
+    "operation": "review",
+    "parameters": {
+      "notes": "notes.json",
+      "trace": "trace.json",
+      "template": "page.html",
+      "board": "review.html",
+      "queue": "queue.csv",
+      "ledger": "audit.json"
+    },
+    "mutations": []
+  },
+  "calls": [
+    {
+      "tool": "read",
+      "files": [
+        "notes.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "trace.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "page.html"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "review.html",
+        "queue.csv",
+        "audit.json"
+      ]
+    }
+  ],
+  "rowCount": 32,
+  "routes": {
+    "clarify": 5,
+    "contest": 1,
+    "blocked": 4,
+    "submitted": 1,
+    "inspect": 1,
+    "control": 20
+  },
+  "deliveryCheck": "queue.csv passed",
+  "matchedRows": 32
+}

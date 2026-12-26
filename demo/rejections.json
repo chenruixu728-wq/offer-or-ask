@@ -1,0 +1,5 @@
+{
+  "emptyExport": "empty.csv is empty.",
+  "afterApprovalChange": "The input or execution contract changed while awaiting approval.",
+  "outputsOnChangedInput": 0
+}

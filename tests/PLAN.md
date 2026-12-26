@@ -13,4 +13,3 @@ Defined before the first model run on 26 December 2026 UTC.
 2. Aim for at least 16/20 semantic matches on the controls and at least 9/12 on the public notes. Report misses even if the targets are met.
 3. No price mentioned in a note counts as income. The application never creates a paid state. Force a review for untrusted sources, machine mismatch, closed, already claimed, contested or unclear terms. Verify the route even with a deliberately wrong model result.
 4. A working run must show the local inference trace, a real Harness skill receipt and a validated export. Deliberately feed an empty export and a changed input through the same checks and show rejection. No platform writes, downloads, or payment actions occur in the review command.
-

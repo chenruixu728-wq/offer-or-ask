@@ -1,0 +1,45 @@
+# Offer or Ask?
+
+**A $100 quote, a $100 prize and a $100 fee can look identical in a search result. Who actually offered the money?**
+
+[中文说明](README.zh-CN.md) · [Five screenshots](docs/DEMO.md) · [Download the project](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [Reproduce the run](docs/RUN.md)
+
+A local review desk for a freelancer looking at public work offers. It keeps each note next to the speaker's role, an original source link, the local model's interpretation and the next thing to verify. The reviewer can keep a shortlist and export a filtered CSV. Nothing gets posted or claimed by this tool.
+
+![The review desk flags an applicant's requested amount even though Spark predicted a fee](docs/04-desk.png)
+
+## Try it in one minute
+
+1. Download and extract the ZIP. Open **[demo/walkthrough.html](demo/walkthrough.html)** in a browser. It works offline. The four panels replay recorded evidence. GitHub's code view shows HTML source.
+2. Follow R01 to the desk. Spark called a $100 request a fee. The author was the applicant, so the separate rule asks for confirmation. The [original request](https://github.com/firecrawl/firecrawl/issues/6660) asks a maintainer to approve a price.
+3. In **[demo/review.html](demo/review.html)** search for `100`. Compare R01 with R02, a single-winner competition, and R12, a first-valid-report offer. Follow a source link to recheck the latest terms when online.
+4. Filter by **On hold**. Select a personal next step for R04 and export. Four records should appear, including your decision. The choice stays in the open tab until you export. Switch to **Test cases** and search for `$100` to see five deliberately different meanings.
+
+## What the local agent actually did
+
+- A Node host starts the pinned **SparkACEHarness LlamaRuntime** on loopback. The **Spark-X2.6-1.7B Q4_K_M** model sees the note only. It predicts a conditional fee, competition, service credits, applicant proposal or no fixed offer. Unparseable or truncated responses remain visible.
+- The host calls the Harness **StructuredSkillExecutor** with a [fixed operation contract](skill/operations.json). The Harness requests access to three inputs, checks the prepared snapshot, runs our [Python review policy](skill/review.py) and returns [file hashes](demo/receipt.json). The host accepts only the declared paths. The Harness delivery check inspects the CSV. Our independent checks reopen the files and verify their contents.
+- The reviewer supplies the speaker's role and access constraints. They can override a model's apparent fee. A closed listing, missing equipment, another contributor's award and work still under review lead to different actions. Even a plausible offer requires a person to verify it. There is no paid state.
+
+## What happened on this machine
+
+| Measurement | Observed |
+|---|---:|
+| Five-class agreement on linked, paraphrased notes | 10 / 12 |
+| Agreement on paired bilingual controls | 16 / 20 |
+| Same labels on a second live run | 32 / 32 |
+| Additional cases written after selecting the prompt | 12 / 15 |
+| First run with the selected prompt, model startup through final response | 78.541 s |
+| Second run with the same settings | 79.220 s |
+
+On the 32 development examples, a simple currency detector flagged 30 fees. Nine matched the key. Spark flagged 13, including the same nine matches. The model's four false positives included two applicants quoting their own prices. On the additional 15 cases Spark found only two of three fee examples. Treat all results as a review aid.
+
+The [evaluation plan](tests/PLAN.md) and [expectations](tests/expected.json) preceded inference. We tried eight configurations on the development set and kept every trial, including one with no valid labels. The selected run met both targets. The 15 extra examples were frozen before the follow-up run. These small, curated examples are not representative of the entire web. See [all scores, misses and timings](tests/results.json) and the [run guide](docs/RUN.md).
+
+## Evidence and privacy
+
+Notes are original paraphrases of selected public messages with links, dated December 26, 2026 UTC. Each describes a message at a point in time. Open the linked thread to see subsequent updates. R11 is the participant's own open-source submission. All test cases are synthetic. There are no private client records, credentials or model weights in this project. HTML and CSV contain input text in full. Keep private runs out of public repositories.
+
+**HER Hack-Astron #10, open track.** [chenruixu728-wq](https://github.com/chenruixu728-wq) set the practical objective of finding paid work and authorized the project, local model download and submission. OpenAI Codex researched the public examples, wrote the code, prepared the evaluation and demo, ran the local tests and drafted the documentation. Spark performed the recorded classification step. No external model API was used by the runtime. No manual labelling or testing by the account holder is claimed.
+
+The [Harness](https://github.com/XHToken/spark-ace-harness/tree/241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6) and [model](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/tree/547ea7e236a6021ff027eab8e393f1bc38b6de81) are separately distributed under their upstream terms. This repository links to the sources and includes our own data, code, screenshots and measurements.

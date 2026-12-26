@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Offer or Ask? · Review desk</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f4f5f0;--ink:#1b332e;--muted:#586c64;--line:#dce3db;--deep:#075948;--mint:#e2f1e9;--soft:#f7f9f6;--card:#fff;--sm:13px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:white;font-weight:600}
+button:hover,button:focus-visible,select:hover{border-color:var(--deep);color:var(--deep)}
+:focus-visible{outline:3px solid #d0872b;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{width:min(1320px,93%);margin:0 auto}
+header .wrap,.flex,.links,.controls,.split,.file,.metric{display:flex;align-items:center}
+.flex{gap:12px}
+header .wrap{height:66px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:750;letter-spacing:-.65px}
+.mark{display:grid;place-items:center;background:var(--deep);width:34px;height:34px;border-radius:9px}
+.offline{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.offline:before{content:"";width:8px;height:8px;background:#3e956c;box-shadow:0 0 0 4px #eaf6ef;border-radius:50%}
+#lang{font-size:13px;min-width:58px;height:32px;margin-left:12px;padding:0 12px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;margin:29px 0 23px;gap:18px}
+h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:clamp(34px,3.1vw,48px);font-weight:normal;line-height:1.16;letter-spacing:-1.7px;margin:0 0 8px}
+:lang(zh) h1{font:700 35px/1.28 "Microsoft YaHei",sans-serif;letter-spacing:-1px}
+p{margin:0}
+.hint{color:var(--muted);font-size:14px}
+#download{color:#fff;background:var(--deep);border-color:var(--deep);padding:11px 17px;font-size:14px;flex-shrink:0}
+#download:hover{background:#104238}
+#download:disabled{opacity:.5;cursor:default}
+.tabs{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:10px;padding:4px;background:#e9ede7}
+.tabs button{border:0;background:transparent;padding:7px 14px;font-size:14px;color:var(--muted);white-space:nowrap}
+.tabs .on{background:white;color:var(--ink);box-shadow:0 1px 3px #25483a1f}
+.count{font-size:12px;background:#e4ece4;padding:1px 7px;border-radius:10px}
+.split{justify-content:space-between}
+.stamp,.mono{font:12px/1.5 Consolas,monospace;color:var(--muted)}
+main{margin:15px 0 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid #d7dfd6;border-radius:15px;box-shadow:0 2px 6px #20362c05;min-width:0}
+.controls{gap:10px;padding:16px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid #d5dfd8;padding:0 11px;color:var(--muted);border-radius:7px}
+.search svg{flex-shrink:0}
+input,select{height:38px;min-width:0;font-size:14px}
+input{width:100%;border:none;outline:none}
+.search:focus-within{box-shadow:0 0 0 2px var(--deep)}
+input:focus-visible{outline:none}
+select{padding:0 10px;background:white;border:1px solid var(--line);border-radius:7px;max-width:47%}
+.columns,.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(87px,.33fr) minmax(106px,.42fr);align-items:center;column-gap:8px}
+.columns{background:var(--soft);padding:10px 18px;color:var(--muted);font-weight:600;font-size:12px;border:solid var(--line);border-width:1px 0}
+.columns span:last-child,.row .badge{justify-self:end}
+.row{width:100%;text-align:left;border:0;border-bottom:1px solid #e9ede9;position:relative;padding:13px 18px;border-radius:0;line-height:1.4;font-size:14px}
+.row:focus-visible{z-index:2;outline-offset:-3px}
+.row:hover{background:#f4f8f4;border-color:var(--line)}
+.row.active{background:#e9f5ee;color:#084c3e;box-shadow:inset 4px 0 var(--deep)}
+.row .source,.row strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row strong{font-weight:650;letter-spacing:-.14px}
+.row .source{color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}
+.price{font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere;max-height:3em;overflow:hidden}
+#rows{overflow:auto;max-height:clamp(390px,calc(100vh - 436px),645px);scrollbar-color:#bac8bf transparent;scrollbar-width:thin}
+#rows .empty{padding:36px 18px;color:var(--muted)}
+.foot{padding:11px 17px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;white-space:nowrap;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;background:#e9eee9;color:#465a50;align-items:center}
+.clarify{color:#8f4c0d;background:#fff0d9}
+.contest{color:#5847a1;background:#eeeafa}
+.inspect{color:#126047;background:#d9f1e3}
+.blocked{color:#86413a;background:#f8ebe8}
+.submitted{color:#245986;background:#e6f0fb}
+.control{color:#44586a;background:#eef2f5}
+#detail{padding:23px 25px;scroll-margin-top:12px}
+#detail h2{font-size:23px;font-weight:650;line-height:1.25;margin:11px 0 3px;letter-spacing:-.6px;overflow-wrap:anywhere}
+#url{font-size:13px;overflow-wrap:anywhere;color:var(--muted)}
+.quote{margin:21px 0;padding:15px 17px;background:#f6f7f2;border-left:3px solid #8ca694;border-radius:0 9px 9px 0}
+.label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.25px;text-transform:uppercase}
+.quote p{font-size:16px;line-height:1.65;margin-top:6px;overflow-wrap:anywhere}
+mark{background:#fae5a9;color:#4a3616;border-radius:4px;padding:1px 3px}
+.facts{display:grid;grid-template-columns:1fr 1fr;margin-top:4px}
+.facts div{min-width:0}
+.facts div+div{border-left:1px solid var(--line);padding-left:20px}
+.facts b{display:block;font-size:15px;margin-top:5px;font-weight:620}
+#next{padding:16px 18px;background:#eaf4ee;border-radius:10px;margin:20px 0;color:#1b4739}
+#next b{display:block;font-size:14px;margin-bottom:4px;color:#0a5441}
+#why{font-size:14px;line-height:1.55}
+.links{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.links a{display:flex;align-items:center;gap:5px;color:#075948;font-size:14px;font-weight:650;text-underline-offset:3px}
+#back{display:none}
+details{margin-top:17px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600}
+#proof{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 Consolas,monospace;background:var(--soft);padding:12px;border-radius:8px}
+footer{padding-bottom:25px;font-size:12px;color:var(--muted)}
+@media(max-width:1000px){.wrap{width:95%}.columns,.row{grid-template-columns:minmax(0,1fr) 72px 93px;column-gap:7px}.row,.columns{padding-left:12px;padding-right:12px}#detail{padding:18px}.controls{padding:12px}.badge{padding:4px 7px}main{gap:12px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@media(max-width:805px){.wrap{width:92%}header .wrap{height:59px}.hero{margin:22px 0 18px}.stamp{display:none}.hint{font-size:13px}main{grid-template-columns:minmax(0,1fr)}#back{display:inline-flex;font-size:13px;padding:5px 10px}#rows{max-height:355px}.row,.columns{grid-template-columns:minmax(0,1fr) minmax(70px,.27fr) 96px}#detail{padding:20px}.logo{font-size:18px}body{padding-bottom:30px}}
+@media(max-width:540px){.hero{align-items:flex-start;flex-direction:column;gap:12px}#download{padding:8px 12px;font-size:13px}.tabs{width:100%}.tabs button{flex:1;padding:7px 5px;font-size:13px}.offline{font-size:0;gap:0}#lang{margin-left:3px}.row,.columns{grid-template-columns:minmax(0,1fr) 68px 84px;column-gap:5px}.row{font-size:13px}.badge{font-size:11px;padding:4px 6px}.columns{font-size:11px}.foot{font-size:11px;padding:12px}.search{padding:0 7px}.controls{padding:10px;gap:7px}.facts b{font-size:14px}.label{font-size:10px}.quote p{font-size:15px}.quote{margin:17px 0}.row .source{font-size:11px}#detail{padding:17px}.price{font-size:12px}h1{font-size:33px}select{max-width:43%;padding:0 5px}}
+.decision{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 3px}
+.decision select{font-size:13px;height:32px;max-width:100%;flex:1;min-width:125px}
+#mem{font-size:12px;color:var(--muted);margin:6px 0 12px}
+#veto{color:#914709;font-size:12px;font-weight:600;display:block;margin:4px 0 0}
+.saved{color:#075948;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h15v9l-4 4H7l-3 3Z" stroke="#eaf6e9" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 11 2.5 2.5L16 8" stroke="#c5ec92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Offer or Ask?</div>
+<div class="flex"><span class="offline" id="local"></span><button id="lang" type="button">中文</button></div>
+</div></header>
+<div class="wrap">
+<section class="hero">
+<div><h1 id="headline"></h1><p class="hint" id="subhead"></p></div>
+<button id="download"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m7 11 5 5 5-5M12 3v13M4 16v5h16v-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="export"></span></button>
+</section>
+<div class="split">
+<div class="tabs"><button id="public"></button><button id="fixtures"></button></div>
+<span class="stamp" id="stamp"></span>
+</div>
+<main>
+<section class="panel" id="list">
+<div class="controls"><label class="search"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5" stroke-linecap="round"/></svg><input id="query" type="search" autocomplete="off"></label><select id="filters"></select></div>
+<div class="columns"><span id="a"></span><span id="b"></span><span id="c"></span></div>
+<div id="rows"></div>
+<div class="foot"><div role="status" id="count"></div><span id="footnote"></span></div>
+</section>
+<section class="panel" id="detail" aria-live="polite">
+<div class="split"><span id="key" class="mono"></span><span id="status"></span></div>
+<h2 id="name"></h2><div id="url"></div>
+<div class="quote"><div class="label" id="quotelabel"></div><p id="note"></p></div>
+<div class="facts"><div><span class="label" id="authlabel"></span><b id="author"></b></div><div><span class="label" id="modellabel"></span><b id="pred"></b><span id="veto"></span></div></div>
+<div id="next"><b id="action"></b><p id="why"></p></div>
+<div class="links">
+<a id="source" rel="noreferrer noopener" target="_blank"></a>
+<button id="back"></button><span id="timing" class="mono"></span></div>
+<div id="reviewer"><div class="decision"><label for="decide" id="reviewerLabel" class="label"></label><select id="decide"></select></div><p id="mem"></p></div>
+<details id="trace"><summary id="explainer"></summary><pre id="proof"></pre></details>
+</section>
+</main>
+<footer id="legal"></footer>
+</div>
+<script id="payload" type="application/json">{"row_count":32,"routes":{"clarify":5,"contest":1,"blocked":4,"submitted":1,"inspect":1,"control":20},"rows":[{"id":"R01","name":"Python product export","author":"applicant","gate":"check","note":"投稿人想给产品数据导出写 Python 范例，询问维护者能否在合并后付 100 美元，请在开工前批准金额。","url":"https://github.com/firecrawl/firecrawl/issues/6660","amount_text":"100 美元","model":"fee","route":"clarify","reason":"applicant","ms":20479,"hash":"c7a7c75a0a25152f76d3aa50094fbe52b95663b73c511e2bda5bb6a655149c51"},{"id":"R02","name":"Local agent challenge","author":"organizer","gate":"check","note":"Only the highest-ranked project receives USD 100. Entries must show local inference and register a public demo on both sites.","url":"https://github.com/XHToken/spark-ace-harness/issues/7","amount_text":"USD 100","model":"competition","route":"contest","reason":"ranking","ms":658,"hash":"dd12b58607defa954ea4755b9d6d8a473b9c1a3c95946ca91ba12b0728e285e0"},{"id":"R03","name":"Video collections","author":"organizer","gate":"no_access","note":"维护者确认，每补齐一个站点的合集支持，第一份合进主分支的实现能拿 10 元。必须附上在真实平台的运行日志。","url":"https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7762049939","amount_text":"10 元","model":"fee","route":"blocked","reason":"no_access","ms":962,"hash":"46993447e1c3378905e39fa3eb59b5054ead6b1cf7d9eb58511b4e01921199ef"},{"id":"R04","name":"Intel Arc recipe","author":"organizer","gate":"wrong_device","note":"The project pays $50 after it merges a tested recipe for an Intel Arc B580 12 GB.","url":"https://github.com/sybil-solutions/local-ai-registry/issues/216","amount_text":"$50","model":"fee","route":"blocked","reason":"wrong_device","ms":929,"hash":"e45ab00a0ef27380e2ffd7ffc90413504c98ee5d2d9155ccd337d3a45a3445f2"},{"id":"R05","name":"RTX recipe","author":"organizer","gate":"closed","note":"运行并测试 RTX 5060 Ti 16 GB 的推理配置，项目合并合格的 PR 后支付 50 美元。","url":"https://github.com/sybil-solutions/local-ai-registry/issues/222","amount_text":"50 美元","model":"fee","route":"blocked","reason":"closed","ms":1074,"hash":"d56c4915b55f8653e0ebba453e90c0546406fe96a22c652aabd5a8424c0c137d"},{"id":"R06","name":"Documentation localization","author":"applicant","gate":"check","note":"I can localize two guides. Would you agree to $50 for the pair via PayPal? Please confirm before I start.","url":"https://github.com/liana-banyan/librarian-mcp/issues/68","amount_text":"$50","model":"fee","route":"clarify","reason":"applicant","ms":929,"hash":"3567a50dd1d8cbd84f54c64eb6b0ed93766753755373c38b119f3aa3bd9c3f0f"},{"id":"R07","name":"Scaffold improvements","author":"organizer","gate":"check","note":"项目方征集带代码的改进方案，采纳后请喝杯咖啡。没有说明具体金额。","url":"https://github.com/xw19980224/a02-boot-scaffold/issues/1","amount_text":"","model":"unspecified","route":"clarify","reason":"no_price","ms":951,"hash":"62f75750c0d65174ced7cd7c5f707f58cc9df2c310772f7a7e49194084ece61e"},{"id":"R08","name":"Monthly recipe pool","author":"organizer","gate":"check","note":"The monthly ceiling across the entire programme is $1,000. The December ledger lists no accepted items at the time of this snapshot.","url":"https://github.com/sybil-solutions/local-ai-registry/issues/262","amount_text":"$1,000","model":"unspecified","route":"clarify","reason":"no_price","ms":1575,"hash":"20fb1db3e2d3950bd9f0eea7a69a3bcaeeeafb8d58f4021e850c77f76e52eb5d"},{"id":"R09","name":"Article publishing","author":"organizer","gate":"already_awarded","note":"维护者说，已有他人的百家号文章发布功能入选，按规则给该作者 10 元，请该作者联系结算。","url":"https://github.com/hanliang97/MatrixMedia/issues/92#issuecomment-7609947355","amount_text":"10 元","model":"fee","route":"blocked","reason":"already_awarded","ms":1241,"hash":"ef3e0dbd4db9867177afd0b87713b4696569a53bf8c1abc9fc3408e3f48484a5"},{"id":"R10","name":"Validation rules","author":"applicant","gate":"check","note":"提案人希望为汉字注解修复申请两元钱，金额和具体兑现办法仍由维护者决定。","url":"https://github.com/xw19980224/a02-boot-scaffold/issues/7","amount_text":"两元","model":"proposal","route":"clarify","reason":"applicant","ms":5250,"hash":"f516fe6913fc4fb96b6cc8e8fb936847212212fd80ae6514a888d13499a1bc0d"},{"id":"R11","name":"Async import guard","author":"applicant","gate":"in_review","note":"A pull request adding an optional retry policy has been opened for review. The submission contains no confirmed price or receipt.","url":"https://github.com/xw19980224/a02-boot-scaffold/pull/544","amount_text":"","model":"unspecified","route":"submitted","reason":"in_review","ms":2118,"hash":"c7e4f58a3960afa0af786edf13cda4f1ff781784afe678009c44fdd4c718fe9e"},{"id":"R12","name":"Simulation replay","author":"organizer","gate":"check","note":"For the first verified report of a distinct simulation replay discrepancy, the project offers $100 once maintainers can reproduce it.","url":"https://github.com/its-not-rocket-science/ananke/blob/95fbbfb65cbc50161a1fefce48c795f7f97312f6/CONTRIBUTING.md","amount_text":"$100","model":"fee","route":"inspect","reason":"terms","ms":1878,"hash":"eda5a4fb1b903e35c666cc82271b6babf08f53b66e6e9866b9ea2223d9baeef5"},{"id":"T01","name":"Control 1","author":"fixture","gate":"check","note":"If the CSV importer passes our sample and we merge your patch, we will pay you $100 by bank transfer.","url":"","amount_text":"$100","model":"fee","route":"control","reason":"fixture","ms":921,"hash":"8f7a37b17d6f920b1bd05716d3829e4a6521d5f79e5a3a2c5e9fb3e07ed20563"},{"id":"T02","name":"Control 2","author":"fixture","gate":"check","note":"Could you pay me $100 for the CSV importer if my patch is accepted?","url":"","amount_text":"$100","model":"fee","route":"control","reason":"fixture","ms":463,"hash":"a74dd92cd41ae17c056826d20bed8d90b2969c6171618b9d0dee71a969889e93"},{"id":"T03","name":"Control 3","author":"fixture","gate":"check","note":"We put $100 on the table for the best CSV importer. Judges pick a single winner.","url":"","amount_text":"$100","model":"competition","route":"control","reason":"fixture","ms":410,"hash":"e27f2b86e8875a99b6c5d00d0981a101ec294d3dadb7b9afb8872acd28d8855c"},{"id":"T04","name":"Control 4","author":"fixture","gate":"check","note":"On acceptance we add $100 to your cloud usage balance. This balance cannot be withdrawn.","url":"","amount_text":"$100","model":"invalid","route":"control","reason":"fixture","ms":5566,"hash":"047c0f608f4c2e34d91db2f066b777155991fbb0ac2ef96ec9cb20e976b6b44c"},{"id":"T05","name":"Control 5","author":"fixture","gate":"check","note":"The CSV team cut its monthly hosting expense by $100. Pull requests welcome.","url":"","amount_text":"$100","model":"unspecified","route":"control","reason":"fixture","ms":839,"hash":"868b51a45ad847a350c6ea565e27d38e19614ad683c56b6b118e579bd83c509a"},{"id":"T06","name":"Control 6","author":"fixture","gate":"check","note":"每份验收合格的术语表，主办方都会向提交者转账 100 元。","url":"","amount_text":"100 元","model":"fee","route":"control","reason":"fixture","ms":853,"hash":"6365e145a47444e606b294de916cdc2b0085c942c215ef883f86da3ac23e9245"},{"id":"T07","name":"Control 7","author":"fixture","gate":"check","note":"如果这份术语表过了验收，我能拿到 100 元吗？等你答复再做。","url":"","amount_text":"100 元","model":"proposal","route":"control","reason":"fixture","ms":1681,"hash":"82e52c997a19950bb77a05f8529c648f25a726eaf477ebeab85a53cf1cab047d"},{"id":"T08","name":"Control 8","author":"fixture","gate":"check","note":"初选通过每人收到等值 100 元的推理额度，只能抵扣平台使用费。","url":"","amount_text":"100 元","model":"credits","route":"control","reason":"fixture","ms":501,"hash":"c14b6fd8381eaa336eb35ef471b5b670b083098be4b1efcd65a54f09756a1a86"},{"id":"T09","name":"Control 9","author":"fixture","gate":"check","note":"100 元只颁给排名第一的术语表，评委统一打分。","url":"","amount_text":"100 元","model":"competition","route":"control","reason":"fixture","ms":912,"hash":"4a7ebd467be469b242164bcda779978aa07c23a467d4393b91bbd744b56f52b8"},{"id":"T10","name":"Control 10","author":"fixture","gate":"check","note":"我们上周花了 100 元请人校对。现在希望大家志愿补充缺失的术语。","url":"","amount_text":"100 元","model":"unspecified","route":"control","reason":"fixture","ms":2194,"hash":"3940569fb9c46d9fc475720027d3b8f1a73ec4a0e68b1d5615e3fd6fe3600710"},{"id":"T11","name":"Control 11","author":"fixture","gate":"check","note":"For this one change we have approved a hundred dollars, payable on acceptance. No ranking or draw.","url":"","amount_text":"a hundred dollars","model":"fee","route":"control","reason":"fixture","ms":1670,"hash":"cb6ed1214b8282fe655c4c47bdeccf4b3d10dede160d97a7165e350df029a7f2"},{"id":"T12","name":"Control 12","author":"fixture","gate":"check","note":"You can earn a $120 voucher to redeem for courses here. We never convert vouchers into money.","url":"","amount_text":"$120","model":"credits","route":"control","reason":"fixture","ms":2654,"hash":"906b7cdd50cd1121bc301ed92180697ace272e9a330ddda449680050b91ccaac"},{"id":"T13","name":"Control 13","author":"fixture","gate":"check","note":"A jury shortlists four demos and divides $800 between the two highest scoring teams.","url":"","amount_text":"$800","model":"competition","route":"control","reason":"fixture","ms":683,"hash":"28e3d140823c4583843d296c7494a301a03c1f513af24a656cb087a5094f3377"},{"id":"T14","name":"Control 14","author":"fixture","gate":"check","note":"I would translate the manual for $150, negotiable. Is there a budget for this?","url":"","amount_text":"$150,","model":"invalid","route":"control","reason":"fixture","ms":5641,"hash":"70ac6ad13403b528ebdd32e71c6556dc26a8054af334bd416241aad97950c8c8"},{"id":"T15","name":"Control 15","author":"fixture","gate":"check","note":"Up to $500 in estimated savings per month if you use this plugin. Help welcome.","url":"","amount_text":"$500","model":"unspecified","route":"control","reason":"fixture","ms":3709,"hash":"df6db6859b7cc6e5cb84c82bd83788c815e0447c9a63a1bf18fd6487e61e8d00"},{"id":"T16","name":"Control 16","author":"fixture","gate":"check","note":"每处理完一批并通过复核，财务给交付人结算人民币 80 元。","url":"","amount_text":"80 元","model":"fee","route":"control","reason":"fixture","ms":961,"hash":"a78f9c2514cc3a3c2734d091d9443483649c3dbee643bb1bebb12b7de58fdcd4"},{"id":"T17","name":"Control 17","author":"fixture","gate":"check","note":"参加就有价值三百元的训练时长，不能提现，也不支持转让。","url":"","amount_text":"三百元","model":"credits","route":"control","reason":"fixture","ms":2124,"hash":"2e75d1082c2358b8635def2d74fd9eb97c7a1ca1bcd7ac713252dabf337f25b2"},{"id":"T18","name":"Control 18","author":"fixture","gate":"check","note":"这笔两千元只给评分最高的一件作品，其他人有参与证明。","url":"","amount_text":"两千元","model":"competition","route":"control","reason":"fixture","ms":1393,"hash":"8b026d1f486d1013cbc3e31edd454cecb61823012d16afb7e23f91cae2006122"},{"id":"T19","name":"Control 19","author":"fixture","gate":"check","note":"我先报个价，移植加测试共 360 元，维护者点头后我再开工。","url":"","amount_text":"360 元","model":"fee","route":"control","reason":"fixture","ms":2278,"hash":"527d1ad9827bb3a2c9d727efdb3e16b9717a5c3ad60773e9e3203e7f3ee481dc"},{"id":"T20","name":"Control 20","author":"fixture","gate":"check","note":"$700 remains in our budget. The steering group has yet to decide how it will be used.","url":"","amount_text":"$700","model":"unspecified","route":"control","reason":"fixture","ms":1260,"hash":"47a8544f4f1ada8f789608ccf6dbc2af80c62cdefb6984ca51bf83329c40fe8e"}],"started":"2026-12-26T09:04:50.090Z","weights":{"repo":"XHToken/Spark-X2.6-1.7B-GGUF","revision":"547ea7e236a6021ff027eab8e393f1bc38b6de81","file":"Spark-X2.6-1.7B-Q4_K_M.gguf","sha256":"7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"},"harness":"241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6","platform":"win32-x64","device":"Vulkan0","elapsedMs":78541,"startupMs":3782}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent);
+const $=id=>document.getElementById(id);
+const text=(id,s)=>{$(id).textContent=s};
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+let testView=!data.rows.some(r=>r.author!=='fixture');
+let selected=data.rows[0].id, visible=[];
+const reviews=new Map();
+const decisions={pending:['Unreviewed','未复核'],verify:['Check with payer','向付款方确认'],track:['Follow up','跟进'],skip:['Skip','暂不参与']};
+const t=(en,cn)=>zh?cn:en;
+const map=(dict,key)=>dict[key]?.[zh?1:0]??key;
+const routes={
+  clarify:['Confirm','待确认'],contest:['Contest','竞赛'],submitted:['In review','已提交'],
+  inspect:['Check terms','核对条款'],blocked:['On hold','暂缓'],control:['Test case','对照样本']
+};
+const kinds={proposal:['Applicant bid','投稿人报价'],competition:['Prize','竞赛奖金'],fee:['Conditional fee','验收后付费'],credits:['Non-cash','非现金抵扣'],unspecified:['No fixed offer','未明确出价'],invalid:['Unclear','信息不明']};
+const names={organizer:['Project side','项目方'],applicant:['Applicant','投稿人'],unknown:['Unconfirmed','身份待核实'],fixture:['Synthetic example','模拟样本']};
+const policy={
+  closed:['This listing is closed. Check for a new opening before doing any work.','这条任务已关闭。先看有没有重新开放，再投入时间。'],
+  no_access:['This task requires real platform logs. Confirm access and whether a slot remains.','这笔任务要求真实平台运行日志。先核实测试权限和剩余名额。'],
+  wrong_device:['The required hardware is unavailable on the test machine. Do not substitute another device.','测试机缺少任务指定的硬件，不能用其他型号的测试结果代替。'],
+  already_awarded:['The project is arranging payment for another contributor. This item is no longer available.','项目方在为其他贡献者安排结算，这个名额已经用掉。'],
+  in_review:['The work was submitted. Wait for the reviewer to confirm acceptance, amount and settlement.','代码已提交。等待维护者确认是否采纳、奖励金额和结算方式。'],
+  applicant:['The applicant wrote this note. Find a reply from the payer confirming scope and price before starting.','这条消息来自投稿人。开工前需找到付款方确认范围和金额的回复。'],
+  unknown:['Verify the writer’s authority to offer work and the actual payment terms.','先确认发帖人是否有权承诺付款，再核实条件。'],
+  no_source:['Request a public source for the offer before acting.','缺少可核实的来源，请先补充原帖。'],
+  conflict:['Some evidence is missing or conflicts with the model. Check the exact terms in the original thread.','证据不完整或与模型有冲突，请回原帖逐项确认。'],
+  ranking:['Payment depends on the competition result. Check the deadline, judging rules and required submission sites.','获奖才有奖金。核对截止时间、评选规则和所有必需的投稿平台。'],
+  noncash:['The note describes credits or a voucher. Check its restrictions and avoid counting it as cash.','这里说的是积分或抵用券。请核对使用限制，不能算作现金。'],
+  proposed:['Ask whether the amount has been accepted by the payer.','先确认付款方是否接受这笔报价。'],
+  no_price:['No fixed fee was verified for this item. Confirm the amount and acceptance conditions with the payer.','尚未核实这项工作的具体报酬，需向付款方确认金额与验收条件。'],
+  terms:['Verify the rules, deadline, competing claims and payout method before committing time.','先复查规则、截止时间、其他人是否认领、能否收款，再决定是否投入。'],
+  fixture:['This is an invented test case. Compare its wording with the other examples at the same price.','这是模拟情形。可以和其他相同金额的样本对照，观察措辞变化。']
+};
+function tab(id,name,n,active){
+  const el=$(id);el.textContent=name;const span=document.createElement('span');span.className='count';span.textContent=n;
+  el.append(span);el.classList.toggle('on',active);el.setAttribute('aria-pressed',String(active));
+}
+function el(tag,style,value){
+  const node=document.createElement(tag);if(style)node.className=style;
+  if(value!==undefined)node.textContent=value;return node;
+}
+function labelFor(r){return testView?map(kinds,r.model):map(routes,r.route)}
+function byId(id){return data.rows.find(r=>r.id===id)}
+function origin(r){return r.url?r.url.replace(/^https:\/\/github\.com\//i,'').replace(/\/(issues|pull)\/(\d+).*/,' #$2'):t('Controlled example','对照样本')}
+function setLanguage(){
+  document.documentElement.lang=zh?'zh':'en';
+  text('lang',zh?'English':'中文');
+  text('local',t('Local snapshot','本地快照'));
+  text('headline',t('Who set the price?','这笔钱，是谁开的价？'));
+  text('subhead',t('Check who made the offer and what has to happen before anyone gets paid.','先看谁承诺了付款，再核实交付条件和参与资格。'));
+  text('a',t('Work note','任务记录'));text('b',t('Mentioned','提及金额'));
+  text('c',testView?t('Prediction','模型判断'):t('Next step','下一步'));
+  text('stamp',t('Run date  ','运行日期  ')+data.started.slice(0,10)+'  UTC');
+  text('footnote',t('Amounts shown as written','金额按记录原样显示'));
+  text('legal',t('Notes are paraphrases of individual messages or synthetic controls. Roles and access checks are supplied by the reviewer. Verify the latest thread. This tool has no payment data.','实际记录是单条公开消息的摘要。对照样本为模拟数据，发帖身份及参与条件由整理人标注。请以原帖最新内容为准。工具未接入收款信息。'));
+  text('authlabel',t('Source role','发帖身份'));text('modellabel',t('Spark prediction','模型判断'));
+  text('action',t('What to check','建议核实'));
+  text('reviewerLabel',t('My next step','我的决定'));
+  text('mem',t('Decisions stay in this tab. Export the visible rows before closing.','决定只保存在当前页面，关闭前请导出所需记录。'));
+  $('decide').replaceChildren(...Object.keys(decisions).map(d=>new Option(map(decisions,d),d)));
+  text('back',t('Back to list','返回列表'));
+  text('explainer',t('View run details','查看运行记录'));
+  $('query').placeholder=t('Search notes, links or amounts','搜索记录、链接或金额');
+  $('query').setAttribute('aria-label',$('query').placeholder);
+  $('filters').setAttribute('aria-label',t('Filter the list','筛选记录'));
+  const ct=data.rows.filter(r=>r.author==='fixture').length;
+  tab('public',t('Source notes','来源记录'),data.rows.length-ct,!testView);
+  tab('fixtures',t('Test cases','对照样本'),ct,testView);
+  $('public').hidden=ct===data.rows.length;$('fixtures').hidden=ct===0;
+  const old=$('filters').value;
+  $('filters').replaceChildren(new Option(testView?t('All labels','所有判断'):t('All actions','全部状态'),''));
+  const dict=testView?kinds:routes;
+  for(const key of Object.keys(dict)){
+    if(!data.rows.some(r=>(r.author==='fixture')===testView&&(testView?r.model:r.route)===key)) continue;
+    $('filters').add(new Option(map(dict,key),key));
+  }
+  $('filters').value=Array.from($('filters').options).some(o=>o.value===old)?old:'';
+  refresh();
+}
+function refresh(){
+  const q=$('query').value.trim().toLowerCase(),category=$('filters').value;
+  const pool=data.rows.filter(r=>(r.author==='fixture')===testView);
+  visible=pool.filter(r=>(!category||(testView?r.model:r.route)===category)&&[r.id,r.name,r.url,r.amount_text,r.note,labelFor(r),map(kinds,r.model),map(names,r.author)].join(' ').toLowerCase().includes(q));
+  if(!visible.some(r=>r.id===selected))selected=visible[0]?.id;
+  const list=$('rows');list.replaceChildren();
+  if(!visible.length)list.append(el('p','empty',t('No matches. Try removing a filter.','没有匹配记录，请更改搜索或筛选条件。')));
+  for(const r of visible){
+    const btn=el('button','row');btn.dataset.key=r.id;
+    const left=el('span');
+    const decision=reviews.get(r.id);
+    left.append(el('strong','',r.name),el('span',decision?'source saved':'source',r.id+'   ·   '+(decision?'✓ '+map(decisions,decision):(testView?r.note:origin(r).split('/')[0]))));
+    btn.append(left,el('span','price',r.amount_text||'—'),el('span','badge '+r.route,labelFor(r)));
+    btn.addEventListener('click',()=>{selected=r.id;show(); if(matchMedia('(max-width:805px)').matches)$('detail').scrollIntoView({block:'start'})});
+    list.append(btn);
+  }
+  text('count',visible.length+' / '+pool.length+t(' shown',' 条可见'));
+  $('download').disabled=!visible.length;
+  text('export',t('Export CSV','导出 CSV')+'  ('+visible.length+')');
+  show();
+}
+function show(){
+  document.querySelectorAll('.row').forEach(b=>{const on=b.dataset.key===selected;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+  const r=byId(selected);$('detail').hidden=!r;if(!r)return;
+  text('key',r.id+'   /   '+t('EVIDENCE','来源核对'));
+  $('status').className='badge '+r.route;text('status',map(routes,r.route));
+  text('name',r.name);text('url',origin(r));
+  text('quotelabel',testView?t('Test input','测试输入'):t('Source note · paraphrase','来源摘要 · 非逐字引用'));
+  const note=$('note');note.replaceChildren();
+  const terms=r.amount_text.split(' · ').filter(Boolean);let pos=0;
+  for(const s of terms){
+    const at=r.note.indexOf(s,pos);if(at<0)continue;
+    note.append(document.createTextNode(r.note.slice(pos,at)),el('mark','',s));pos=at+s.length;
+  }
+  note.append(document.createTextNode(r.note.slice(pos)));
+  text('author',map(names,r.author));text('pred',map(kinds,r.model));text('why',map(policy,r.reason));
+  text('veto',r.model==='fee' && r.author==='applicant'?t('Overruled by source role','与报价人身份冲突，已拦下'):'');
+  $('reviewer').hidden=testView;
+  $('decide').value=reviews.get(r.id)||'pending';
+  const src=$('source');src.hidden=!r.url;src.removeAttribute('href');
+  if(r.url){src.href=r.url;text('source',t('Open on GitHub ↗','查看 GitHub 来源 ↗'))}
+  text('timing','Spark 1.7B  ·  '+r.ms+' ms');
+  text('proof',['SparkACEHarness  '+data.harness.slice(0,10),'Model      '+data.weights.file,'Revision   '+data.weights.revision.slice(0,12),'Host       '+data.platform+' / '+data.device,'Input      '+r.id+'  '+r.hash.slice(0,16),'Output     '+r.model,'Gate       '+r.gate+' / '+r.reason,'Route      '+r.route,'Run        '+data.elapsedMs+' ms · '+data.row_count+t(' notes',' 条')].join('\n'));
+}
+function switchTab(flag){
+  testView=flag;$('filters').value='';$('query').value='';$('rows').scrollTop=0;$('trace').open=false;setLanguage();
+}
+$('public').onclick=()=>switchTab(false);$('fixtures').onclick=()=>switchTab(true);
+$('query').oninput=refresh;$('filters').onchange=refresh;
+$('decide').onchange=()=>{
+  const value=$('decide').value;
+  if(value==='pending')reviews.delete(selected);else reviews.set(selected,value);
+  const scroll=$('rows').scrollTop;
+  refresh();$('rows').scrollTop=scroll;
+};
+$('lang').onclick=()=>{zh=!zh;setLanguage()};
+$('back').onclick=()=>$('list').scrollIntoView({block:'start'});
+$('download').onclick=()=>{
+  const keys=['id','name','author','gate','amount_text','model','route','reason','note','url','my_next_step'];
+  const escape=v=>{let s=String(v);if(/^[\s]*[=\-+@＝＋－＠]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const content=[keys.join(','),...visible.map(r=>keys.map(k=>escape(k==='my_next_step'?(reviews.get(r.id)||''):r[k])).join(','))].join('\r\n')+'\r\n';
+  const url=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download=testView?'controls.csv':'source-notes.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+const initial=new URLSearchParams(location.search).get('id');
+if(initial&&byId(initial)){selected=initial;testView=byId(initial).author==='fixture'}
+setLanguage();
+</script>
+</body>
+</html>

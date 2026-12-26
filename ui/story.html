@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Offer or Ask? · Follow a record</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Segoe UI',Arial,"Microsoft YaHei",sans-serif;color:#193a32;background:#f4f5f0}
+.wrap{max-width:1250px;width:93%;margin:auto}
+header{background:#103e34;color:#fff}.line,nav,.title,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .line{min-height:75px}.logo{font-size:21px;font-weight:700;letter-spacing:-.6px}
+.status{font-size:14px;color:#dcf2e3}.status:before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:#bceb85}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:29px 0}
+button,a,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;text-align:left;padding:12px 0;color:#587065;border-top:3px solid #d4ddd3;font-size:16px;font-weight:600}
+button b{font-family:Consolas,monospace;font-size:13px;padding-right:9px}
+button[aria-pressed=true]{border-color:#08604f;color:#065747}
+select{padding:9px 12px;background:white;border-radius:9px;border:1px solid #cdd9d0;max-width:min(100%,340px)}
+a{color:#075645;font-weight:600;text-underline-offset:4px}
+h1{font:normal clamp(33px,3.25vw,48px)/1.14 Georgia,serif;letter-spacing:-1.3px;margin:0}
+h2{font-size:22px;letter-spacing:-.45px;margin:9px 0}
+p{margin:8px 0}
+#lede{color:#556b62;max-width:980px;margin:12px 0 23px;font-size:17px}
+.columns{display:grid;grid-template-columns:1.07fr 1fr;gap:20px}
+article{padding:26px 28px;background:white;border:1px solid #d7dfd6;border-radius:16px;min-width:0}
+.tag{color:#577268;text-transform:uppercase;letter-spacing:1.7px;font-size:12px;font-weight:700}
+.quote{font-size:19px;line-height:1.7;border-left:4px solid #95b4a5;background:#f5f7f2;margin:19px 0;border-radius:0 10px 10px 0;padding:16px 18px}
+.small,footer{color:#587065;font-size:14px}
+.row{display:grid;grid-template-columns:31% 1fr;gap:16px;align-items:start;padding:11px 0;border-bottom:1px solid #e2e8e2}
+.row:last-child{border:none}
+.value{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+.green{color:#0d5b47}.hero{font-size:36px;font-weight:700;color:#0e624f;letter-spacing:-1px;line-height:1.17;margin:15px 0}
+.notice{border-radius:9px;background:#e5f2e9;padding:16px;margin:15px 0 4px;color:#154e3e}
+.warn{background:#fff0d9;color:#81430e}
+footer{margin:21px 0 35px;border-top:1px solid #dae3da;padding:17px 0}
+.stat{height:12px;display:flex;border-radius:8px;overflow:hidden;background:#eaece7;margin:4px 0 19px}
+.stat div:first-child{background:#40866f}.stat div:last-child{background:#da8c39}
+.bar{font-size:14px;margin-top:12px;gap:9px}
+.red{color:#8d430e}
+#left,#right{overflow-wrap:anywhere}
+@media(max-width:800px){.columns{grid-template-columns:1fr}.title{align-items:start;flex-direction:column}.line{flex-wrap:wrap}.status{font-size:12px}nav{grid-template-columns:1fr 1fr;margin:18px 0;gap:4px 10px}button{font-size:14px}article{padding:21px 17px}.value{font-size:13px}.quote{font-size:16px}.hero{font-size:28px}footer{flex-wrap:wrap}}
+</style>
+</head><body>
+<header><div class="wrap line"><div class="logo">Offer or Ask?</div><div class="status">Recorded run · No live API</div></div></header>
+<div class="wrap"><nav><button><b>01</b> Read the note</button><button><b>02</b> Local Spark</button><button><b>03</b> Harness checks</button><button><b>04</b> Verify results</button></nav>
+<div class="title"><h1 id="heading"></h1><select id="pick" aria-label="Select a source note"></select></div>
+<p id="lede"></p><div class="columns"><article id="left"></article><article id="right"></article></div>
+<footer><span id="stamp"></span><a id="show" href="review.html">Open this row in the review desk ↗</a></footer></div>
+<script type="application/json" id="proof">__PROOF__</script>
+<script>
+const data=JSON.parse(document.querySelector('#proof').textContent), $=id=>document.getElementById(id);
+const {live,receipt,notes,score,reject}=data;
+const tabs=[...document.querySelectorAll('nav button')], pick=$('pick'),L=$('left'),R=$('right');
+let at=Math.max(0,tabs.findIndex((_,i)=>location.hash==='#'+(i+1)));
+for (const [i,r] of notes.entries())pick.add(new Option(r.id+'   ·   '+r.name,i));
+function put(parent,kind,s,style){
+  const tag=document.createElement(kind);tag.textContent=s;tag.className=style||'';parent.append(tag);return tag
+}
+function row(p,a,b){
+  const x=put(p,'div','','row');put(x,'span',a,'small');
+  const v=put(x,'span',b,'value');
+  if(/^[0-9a-f]{64}$/.test(b))v.replaceChildren(b.slice(0,32),document.createElement('wbr'),b.slice(32));
+}
+function bar(p,name,x,y){
+  const line=put(p,'div','','bar');put(line,'strong',name);put(line,'span',x+' correct  ·  '+y+' false positives');
+  const b=put(p,'div','','stat');for(const a of [x,y])put(b,'div','').style.width=100*a/30+'%';
+}
+function draw(){
+  const i=+pick.value,rowdata=notes[i],g=live.predictions[i],item=data.audit.rows[i],rec=receipt.receipt;
+  L.replaceChildren();R.replaceChildren();
+  tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===at?'true':'false'));
+  $('stamp').textContent=live.started.slice(0,10)+' UTC  /  '+live.platform+'  /  '+live.device+'  /  '+item.id;
+  $('show').href='review.html?id='+item.id;
+  $('heading').textContent=['Who is asking for the money?','What did the small model read?','Can the file be trusted?','How often was a price misleading?'][at];
+  $('lede').textContent=[
+   'Read a single message before investing time. The source role and access constraints come from the reviewer.',
+   'Only the quoted note went to Spark. The author role, access constraints, links and answer key stayed outside the prompt.',
+   'The Harness took a snapshot of each input before authorizing the write. The review rule kept the original model label visible.',
+   'Count false offers across the same 32 examples. Every row is preserved, including the misclassifications and incomplete outputs.'][at];
+  if(at===0){
+    put(L,'div',item.id+' · '+(item.author==='fixture'?'Synthetic control':'Source note, paraphrased'),'tag');
+    put(L,'h2',item.name);put(L,'div',item.note,'quote');
+    if(item.url){const a=put(L,'a','Inspect the public message ↗');a.href=item.url;a.target='_blank';a.rel='noreferrer noopener'}
+    else put(L,'p','Original test fixture. No real work or payout exists.','small');
+    put(R,'div','Reviewer-supplied information','tag');
+    row(R,'Mentioned',item.amount_text||'No amount found');row(R,'Role',item.author);row(R,'Access or state',item.gate);
+    row(R,'Source file','sample/notes.json');row(R,'Input SHA-256',item.hash);
+    put(R,'p','No payment history, customer data or identity documents are needed.','notice');
+  }
+  if(at===1){
+    put(L,'div',item.id+' · Local response','tag');put(L,'div',g.raw||'No valid response','hero');
+    row(L,'Request time',g.ms+' ms'+(i===0?' (first request)':''));
+    row(L,'Finish reason',g.stop);row(L,'Tokens',g.inputTokens+' in / '+g.outputTokens+' out');
+    row(L,'Repeat',data.repeat.predictions[i].raw||'unresolved');
+    const veto=item.author==='applicant'&&g.label==='F';
+    put(L,'p',veto?'The model missed who named the price. The applicant’s own request cannot establish a fee. See the next check.':'Read the model label alongside the public source. A prediction by itself says nothing about the actual payout.',veto?'notice warn':'notice');
+    put(R,'div','SparkACEHarness · LlamaRuntime','tag');
+    row(R,'Weights',live.weights.file);row(R,'Revision',live.weights.revision);row(R,'Harness',live.harness);row(R,'Runtime',live.backend);
+    row(R,'Endpoint','127.0.0.1 · local only');row(R,'Template','low / 950 tokens / temperature 0');
+  }
+  if(at===2){
+    put(L,'div',item.id+' · StructuredSkillExecutor','tag');put(L,'div',item.route,'hero');
+    row(L,'Model output',item.model);row(L,'Review rule',item.reason);row(L,'Data committed',receipt.matchedRows+' / '+notes.length+' rows');
+    put(L,'p','Failure test 1 · '+reject.emptyExport,'notice warn');
+    put(L,'p','Failure test 2 · '+reject.afterApprovalChange+' Files written: '+reject.outputsOnChangedInput+'.','notice warn');
+    put(R,'div','Execution receipt · SHA-256 prefixes','tag');
+    [...rec.inputs,...rec.outputs].forEach(e=>row(R,e.path,e.sha256.slice(0,23)));
+    put(R,'p',receipt.deliveryCheck+'. Each original ID, note and link was matched to the HTML, CSV and audit file.','notice');
+  }
+  if(at===3){
+    const d=score.development.native;
+    put(L,'div','Fee calls on 32 development examples','tag');put(L,'h2','Which calls matched a real fee rule?');
+    bar(L,'Amount detector',d.fee.amountDetector.tp,d.fee.amountDetector.fp);
+    bar(L,'Local Spark',d.fee.local.tp,d.fee.local.fp);
+    put(L,'p','Green counts correct fee labels. Orange counts false positives. Both detected all nine conditional fee examples.','small');
+    put(L,'p','These are labels on short messages. A closed listing can still describe a genuine past offer. No earnings are inferred.','notice');
+    put(R,'div','Five-category agreement','tag');
+    row(R,'Field notes',d.R.correct+' / '+d.R.n);row(R,'Controls',d.T.correct+' / '+d.T.n);row(R,'Extra cases',score.extra.H.correct+' / '+score.extra.H.n);
+    row(R,'Exact repeat',live.predictions.filter((x,i)=>x.label===data.repeat.predictions[i].label).length+' / '+notes.length+' labels');
+    row(R,'Selected case',item.id+' · '+(d.R.misses[item.id]||d.T.misses[item.id]||'matched key'));
+    put(R,'p','The additional 15 cases include one missed fee. All examples were curated for this project. No general success rate is claimed.','small');
+  }
+}
+tabs.forEach((n,i)=>n.onclick=()=>{at=i;location.hash=String(i+1);draw()});
+window.onhashchange=()=>{at=Math.max(0,tabs.findIndex((_,i)=>location.hash==='#'+(i+1)));draw()};
+pick.onchange=draw;draw()
+</script></body></html>
