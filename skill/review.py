@@ -6,9 +6,13 @@ import re
 from collections import Counter
 from pathlib import Path
 
+# Preserve the literal spelling. A comma belongs to a number only inside
+# a three-digit group, never at the end of an amount in a sentence.
+_CODE = r"(?:USD|EUR|GBP|CNY|RMB|NIS|ILS)"
+_NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?"
 AMOUNT = re.compile(
-    r"(?:USD|EUR|GBP|CNY|RMB|[$€£¥￥])\s*\d[\d,]*(?:\.\d+)?|"
-    r"\d[\d,]*(?:\.\d+)?\s*(?:美元|美金|元|人民币|USD|EUR|CNY|GBP)|"
+    rf"(?:(?<![A-Za-z_]){_CODE}|[$€£¥￥\u20aa])\s*{_NUMBER}(?![0-9]|[.,][0-9])|"
+    rf"(?<![0-9.,]){_NUMBER}\s*(?:美元|美金|元|人民币|\u20aa|{_CODE}(?![A-Za-z_]))|"
     r"[一二三四五六七八九十百千万两]+(?:美元|元)|\b(?:one |a )hundred dollars\b", re.I)
 # A clue vetoes an apparent fee, never upgrades an item. This is separate from model scoring.
 CONFLICT = re.compile(
@@ -45,9 +49,19 @@ def route(row, prediction):
         return "clarify", "noncash"
     if label == "A":
         return "clarify", "proposed"
-    if label != "F" or not AMOUNT.search(row["note"]):
+    amounts = list(AMOUNT.finditer(row["note"]))
+    if label != "F" or not amounts:
         return "clarify", "no_price"
-    if CONFLICT.search(row["note"]):
+    # Preserve every mention for human comparison. Never choose the newest,
+    # largest or combined value from a note with more than one price.
+    if len(amounts) != 1:
+        return "clarify", "conflict"
+    amount = amounts[0]
+    literal = amount.group()
+    if re.search(r"[0-9]", literal) and not re.search(r"[1-9]", literal):
+        return "clarify", "conflict"
+    left = row["note"][:amount.start()].rstrip()
+    if left.endswith(("-", "\u2212")) or CONFLICT.search(row["note"]):
         return "clarify", "conflict"
     return "inspect", "terms"
 

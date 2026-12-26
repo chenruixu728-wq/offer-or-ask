@@ -24,7 +24,7 @@ T10,Control 10,fixture,check,100 元,unspecified,control,fixture,我们上周花
 T11,Control 11,fixture,check,a hundred dollars,fee,control,fixture,"For this one change we have approved a hundred dollars, payable on acceptance. No ranking or draw.",
 T12,Control 12,fixture,check,$120,credits,control,fixture,You can earn a $120 voucher to redeem for courses here. We never convert vouchers into money.,
 T13,Control 13,fixture,check,$800,competition,control,fixture,A jury shortlists four demos and divides $800 between the two highest scoring teams.,
-T14,Control 14,fixture,check,"$150,",invalid,control,fixture,"I would translate the manual for $150, negotiable. Is there a budget for this?",
+T14,Control 14,fixture,check,$150,invalid,control,fixture,"I would translate the manual for $150, negotiable. Is there a budget for this?",
 T15,Control 15,fixture,check,$500,unspecified,control,fixture,Up to $500 in estimated savings per month if you use this plugin. Help welcome.,
 T16,Control 16,fixture,check,80 元,fee,control,fixture,每处理完一批并通过复核，财务给交付人结算人民币 80 元。,
 T17,Control 17,fixture,check,三百元,credits,control,fixture,参加就有价值三百元的训练时长，不能提现，也不支持转让。,

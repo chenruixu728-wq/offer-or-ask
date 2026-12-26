@@ -366,7 +366,7 @@
       "gate": "check",
       "note": "I would translate the manual for $150, negotiable. Is there a budget for this?",
       "url": "",
-      "amount_text": "$150,",
+      "amount_text": "$150",
       "model": "invalid",
       "route": "control",
       "reason": "fixture",

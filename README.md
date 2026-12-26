@@ -29,6 +29,8 @@ A local review desk for a freelancer looking at public work offers. It keeps eac
 3. In **[demo/review.html](demo/review.html)** search for `100`. Compare R01 with R02, a single-winner competition, and R12, a first-valid-report offer. Follow a source link to recheck the latest terms when online.
 4. Filter by **On hold**. Select a personal next step for R04 and export. Four records should appear, including your decision. The choice stays in the open tab until you export. Switch to **Test cases** and search for `$100` to see five deliberately different meanings.
 
+**Using your own first-desk notes?** Run `python -B tests/verify.py runs/fresh` after the [live run and delivery checks](docs/RUN.md#check-your-own-delivery). The verifier checks the exact files in that folder and prints the IDs to review. One job changing from $10 to $50 now goes to **Confirm**. A 200 NIS offer and a 200 NIS bid lead to different next steps.
+
 ## What the local agent actually did
 
 - A Node host starts the pinned **SparkACEHarness LlamaRuntime** on loopback. The **Spark-X2.6-1.7B Q4_K_M** model sees the note only. It predicts a conditional fee, competition, service credits, applicant proposal or no fixed offer. Unparseable or truncated responses remain visible.

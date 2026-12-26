@@ -1,5 +1,6 @@
 """Verify the delivered files without Node, network, a GPU, or a model download."""
 from pathlib import Path
+import argparse
 import csv
 from collections import Counter
 import hashlib
@@ -49,49 +50,101 @@ def scores(rows, expected, trace):
                        "medianAll":median(i["ms"] for i in pred),"elapsed":trace["elapsedMs"]}
     return results
 
-def verify(bundle):
+def verify_delivery(bundle):
+    # Published files live in three different subdirectories. Private and
+    # replayed runs carry the exact notes, trace and template beside the CSV.
+    bundle=Path(bundle)
+    sample=bundle.resolve()==(ROOT/"demo").resolve()
     receipt=load(bundle/"receipt.json")
-    roots={"notes.json":ROOT/"sample/notes.json","trace.json":ROOT/"evidence/native.json",
-           "page.html":ROOT/"ui/page.html","review.py":ROOT/"skill/review.py",
-           "operations.json":ROOT/"skill/operations.json"}
+    original={"notes.json":ROOT/"sample/notes.json","trace.json":ROOT/"evidence/native.json",
+              "page.html":ROOT/"ui/page.html"}
+    inputs=original if sample else {name:bundle/name for name in original}
+    outputs={name:bundle/name for name in ("review.html","queue.csv","audit.json")}
+    executor={"review.py":ROOT/"skill/review.py","operations.json":ROOT/"skill/operations.json"}
+    external={"execute.py","tabular.py"}  # Checked by the Harness host when delivering.
     checked=[]
-    for group in ("inputs","outputs","executor"):
-        for rec in receipt["receipt"][group]:
+    proof=receipt["receipt"]
+    check(proof["operation"]=="review" and proof["version"]==1, "Expected a review receipt")
+    for group,paths in (("inputs",inputs),("outputs",outputs),("executor",executor)):
+        members=proof[group]
+        wanted=set(paths)|(external if group=="executor" else set())
+        check(len(members)==len(wanted) and {x["path"] for x in members}==wanted,
+              "Wrong members in "+group)
+        for rec in members:
             name=rec["path"]
-            check(Path(name).name==name and name not in checked,"Unexpected file name")
-            if name in ("execute.py","tabular.py"):
-                continue  # Pinned in the external Harness. Verified on live/replay, not vendored.
-            file=roots.get(name,bundle/name)
-            check(rec["sha256"]==digest(file),"Changed file: "+name)
+            if name in external:
+                continue
+            check(rec["sha256"]==digest(paths[name]),"Changed file: "+name)
             checked.append(name)
-    check(set(checked)==set(roots)|{"review.html","queue.csv","audit.json"},"Unexpected receipt members")
-    rows=load(roots["notes.json"])
-    trace=load(roots["trace.json"])
+    check(digest(inputs["page.html"])==digest(original["page.html"]),"Unexpected template")
+    rows=load(inputs["notes.json"])
+    trace=load(inputs["trace.json"])
+    fixed=load(ROOT/"evidence/native.json")
+    check(trace["harness"]==fixed["harness"] and trace["weights"]==fixed["weights"],
+          "Unexpected Harness or weights")
+    check(len({r["id"] for r in rows})==len(rows),"Duplicate note ID")
     generated=combine(rows,trace)
     ledger=load(bundle/"audit.json")
     check(receipt["rowCount"]==len(rows)==len(generated)==ledger["row_count"],"Count differs")
+    routes=dict(Counter(r["route"] for r in generated))
+    check(ledger["routes"]==receipt["routes"]==routes,"Route counts differ")
     check(generated==ledger["rows"],"Policy replay differs from the saved ledger")
+    for key in ("weights","harness","platform","device","elapsedMs","startupMs","started"):
+        check(trace[key]==ledger[key],"Trace metadata differs: "+key)
     page=(bundle/"review.html").read_text(encoding="utf8")
-    payload=re.search(r'<script id="payload" type="application/json">([\s\S]*?)</script>',page)
-    check(payload and json.loads(payload.group(1))==ledger,"The HTML board differs")
+    payloads=re.findall(r'<script id="payload" type="application/json">([\s\S]*?)</script>',page)
+    check(len(payloads)==1 and json.loads(payloads[0])==ledger,"The HTML board differs")
     with (bundle/'queue.csv').open(encoding='utf-8-sig',newline='') as f:
-        all_rows=list(csv.reader(f))
+        all_rows=list(csv.reader(f,strict=True))
     check(all_rows==[COLUMNS]+[[safe_cell(item[k]) for k in COLUMNS] for item in generated],"The CSV differs")
     check(receipt["deliveryCheck"]=="queue.csv passed" and receipt["matchedRows"]==len(rows),"Delivery check missing")
     rejects=load(bundle/"rejections.json")
     check(rejects["outputsOnChangedInput"]==0 and "empty" in rejects["emptyExport"],"Missing rejection evidence")
     check(not any(item["route"]=="paid" for item in generated),"Invalid route")
+    return {"checked":checked,"count":len(rows),"routes":routes,
+            "inspect":[r["id"] for r in generated if r["route"]=="inspect"]}
+
+
+def reference_scores():
+    rows=load(ROOT/"sample/notes.json")
     dev=load(ROOT/"tests/expected.json")
     extra=load(ROOT/"tests/extra-expected.json")
     original={f.stem:scores(rows,dev,load(f)) for f in sorted((ROOT/"evidence").glob('*.json')) if f.stem!='extra'}
     later=scores(load(ROOT/'tests/extra-notes.json'),extra,load(ROOT/'evidence/extra.json'))
-    return {"development":original,"extra":later,"checked":checked}
+    return {"development":original,"extra":later}
 
-if __name__=='__main__':
-    result=verify(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/"demo")
+
+def verify(bundle):
+    delivery=verify_delivery(bundle)
+    if Path(bundle).resolve()!=(ROOT/"demo").resolve():
+        return delivery
+    return {**reference_scores(),"checked":delivery["checked"]}
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("bundle",nargs="?",type=Path,default=ROOT/"demo",
+                     help="First-desk folder from replay.mjs or render.mjs --test")
+    cli.add_argument("--report",action="store_true",help="Rebuild the published sample scores")
+    args=cli.parse_args()
+    example=args.bundle.resolve()==(ROOT/"demo").resolve()
+    if args.report and not example:
+        cli.error("--report is only available for the published example")
+    try:
+        evidence=verify_delivery(args.bundle)
+    except (AssertionError,ValueError,KeyError,TypeError,OSError,csv.Error) as exc:
+        cli.exit(1,"Could not verify delivery: "+str(exc)+"\n")
+    print(len(evidence["checked"]),"files verified.",evidence["count"],"rows agree across the CSV, HTML, ledger and source notes.")
+    print("Check terms (IDs only):",", ".join(evidence["inspect"]) or "none")
+    if not example:
+        return
+    result={**reference_scores(),"checked":evidence["checked"]}
     for name,s in result['development'].items():
         print(name.ljust(12),str(s['R']['correct'])+'/12 field notes  ',str(s['T']['correct'])+'/20 controls')
     print('Extra       ',str(result['extra']['H']['correct'])+'/15')
-    print('Files        '+str(len(result["checked"]))+" verified. CSV, HTML, ledger and source notes agree.")
-    if "--report" in sys.argv:
+    if args.report:
         (ROOT/"tests/results.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8",newline="\n")
+
+
+if __name__=="__main__":
+    main()

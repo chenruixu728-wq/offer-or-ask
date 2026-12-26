@@ -9,6 +9,7 @@ const run=(bin,...args)=>{
 };
 const python=(...args)=>run(py,'-B','-X','utf8',...args);
 python('tests/test_policy.py');
+python('tests/test_first_delivery.py');
 python('tests/verify.py');
 python('updates/tests/test_delivery.py');
 python('updates/verify.py','updates/demo');
