@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'; object-src 'none'">
+<title>Offer or Ask? · Update desk</title>
+<style>
+:root{
+  color-scheme:light;--bg:#f3f4ee;--ink:#18342e;--sub:#52665d;--paper:#fffefa;--rule:#d6ded4;
+  --deep:#103f36;--green:#006859;--mint:#e1f3e6;--rust:#935026;--amber:#fcf0d7;
+  --serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;
+  --sans:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --mono:Consolas,"SFMono-Regular",monospace
+}
+*{box-sizing:border-box}
+html{font:15px/1.45 var(--sans);color:var(--ink);background:var(--bg);scroll-padding-top:12px}
+body,p,h1,h2,h3,ol{margin:0} button,select,input{font:inherit;color:inherit}
+button,a,select{touch-action:manipulation}
+button,a.link,select{display:inline-flex;justify-content:center;align-items:center;gap:.42rem;min-height:36px;padding:7px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);font:600 13px/1.3 var(--sans);cursor:pointer;text-decoration:none;color:var(--ink)}
+button:not(:disabled):hover,a.link:hover,select:hover{border-color:var(--green);background:#eef7ee}
+button:disabled{opacity:.48;cursor:default}button.primary{background:var(--deep);color:white;border-color:var(--deep)}
+button.primary:not(:disabled):hover{background:var(--green);color:white}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b57024;outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,p,button,code,small,.wrap{overflow-wrap:anywhere}
+header{background:var(--deep);color:white}
+.bar,main,.foot{width:min(1324px,94%);margin:auto}
+.bar,.tools,.logotype,.flow,.pair,.heading,.short,.stepper,.stats,.tabs,footer,.focus-title,.actions{display:flex;align-items:center}
+.bar{justify-content:space-between;min-height:68px;gap:12px;padding-block:12px}
+.logotype{gap:11px;font:600 23px/1.2 var(--serif);letter-spacing:-.7px}
+.brand-square{width:34px;height:34px;display:grid;place-items:center;background:#d8f478;border-radius:9px;transform:rotate(-4deg)}
+.logotype small{font:500 13px var(--sans);color:#c5d9d1;letter-spacing:0;border-left:1px solid #557c71;padding:3px 0 3px 14px;margin-left:7px}
+.tools{gap:7px;flex-wrap:wrap}.tools button{background:transparent;color:#fff;border-color:#668b83}
+.tools button:not(:disabled):hover{background:#24594f;color:white;border-color:#dff29f}
+.tools button.save{background:#d8f478;color:#153e2d;border-color:#d8f478}
+.tools .save:not(:disabled):hover{background:#edffac;color:#153e2d}
+.tools #locale{border-color:transparent}
+.heading{justify-content:space-between;gap:20px;margin-block:24px 19px}
+h1{font:normal clamp(2rem,3.1vw,2.95rem)/1.1 var(--serif);letter-spacing:-1.6px}
+:lang(zh) h1{font:600 clamp(1.7rem,2.7vw,2.4rem)/1.3 var(--sans);letter-spacing:-1.2px}
+.lead{font-size:14px;color:var(--sub);margin-top:7px;max-width:680px}
+.stats{gap:20px;flex-shrink:0}.stat{display:grid;gap:2px;border-left:1px solid #c2cfc4;padding-left:18px;color:var(--sub);font-size:13px}
+.stat strong{font:500 25px/1.1 var(--mono);color:var(--deep);letter-spacing:-1px}
+.grid{display:grid;align-items:start;grid-template-columns:minmax(255px,24%) minmax(0,1fr);gap:16px}
+.paper{border:1px solid var(--rule);background:var(--paper);border-radius:15px;box-shadow:0 2px 4px #163a2104}
+.side{overflow:hidden;position:sticky;top:12px}
+.filters{padding:15px;display:grid;gap:10px;background:#fafbf7;border-bottom:1px solid var(--rule)}
+.short{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.eyebrow,.tiny,code{font:600 12px/1.45 var(--mono);letter-spacing:.52px;color:var(--sub)}
+.eyebrow{text-transform:uppercase;letter-spacing:1.08px}
+.small{font-size:13px;color:var(--sub)}
+#count{font-variant-numeric:tabular-nums}
+input,select{width:100%;min-width:0;border:1px solid #cbd5cc;background:white;border-radius:8px;padding:8px 10px;font-size:14px}
+input::placeholder{color:#63736d}
+#queue{padding:6px;overflow:auto;max-height:min(60vh,612px);scrollbar-width:thin;scrollbar-color:#c0cec1 transparent}
+.pick{border-color:transparent;border-radius:9px;display:block;width:100%;text-align:left;padding:10px 12px;background:transparent}
+.pick .itemName{font-weight:600;font-size:14px;display:block;margin:4px 0 1px;line-height:1.4}
+.pick .tiny{font-size:11px}.pick .label{font-size:12px;line-height:1.3;color:var(--sub);font-weight:500}
+.pick[aria-current="true"]{border-color:#98c3a9;background:#e9f4e8;box-shadow:inset 3px 0 var(--green)}
+#empty{padding:14px;display:grid;gap:12px}
+#desk{overflow:hidden}
+.inside{padding:20px 25px}
+.focus-title{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.focus-title h2{font:600 clamp(20px,1.85vw,25px)/1.22 var(--sans);letter-spacing:-.5px;margin:4px 0}
+.stepper{gap:6px}.stepper button{min-width:37px;font-size:18px;line-height:1}
+.row-label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.row-label .eyebrow{color:var(--green)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;line-height:1.35;border-radius:5px;background:#edf0eb;color:#465b52;padding:3px 7px;width:fit-content}
+.tag::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.tag.recheck,.tag.open{color:#00624b;background:#d5f2df}
+.tag.invalid,.tag.disagree,.tag.wait,.tag.pending,.tag.writer{background:var(--amber);color:#884813}
+.tag.taken,.tag.recipient{color:#425286;background:#e9edfa}
+.siblings{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:7px}
+.sibling{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;gap:8px;background:#fbfcf9;border-radius:9px;padding:11px;min-width:0}
+.sibling[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#f2f9f1}
+.sibling .name{font-weight:600;font-size:14px;line-height:1.35}
+.sibling .tag{font-size:11.5px}.sibling .tiny{font-size:11px}
+.biz{padding-top:16px;margin-top:18px;border-top:1px solid var(--rule)}
+.source-head{align-items:flex-start}
+.source-head h3,.foot h3,.decision h3{font-size:16px;font-weight:650;letter-spacing:-.25px}
+.tabs{display:flex;gap:1px;padding:3px;background:#ebeee8;border-radius:8px}
+.tabs button{font-size:12px;min-height:28px;padding:4px 10px;border:1px solid transparent;background:transparent;color:var(--sub);border-radius:6px}
+.tabs button[aria-pressed="true"]{background:white;color:var(--ink);box-shadow:0 1px 3px #25462119;border:1px solid #d9e0d9}
+#sourceTitle{margin-bottom:4px}
+#statements{margin:12px 0 10px;list-style:none;padding:0;display:grid;gap:5px}
+.statement{display:grid;grid-template-columns:28px 1fr;gap:11px;border:1px solid transparent;padding:10px 12px;align-items:start;border-radius:8px;background:#f5f6f1;color:#4b6055}
+.statement.current{border-color:#8cbaa0;background:#ecf7ea;color:#103f36}
+.statement .num{font:600 13px/25px var(--mono);width:26px;height:25px;border-radius:6px;text-align:center;background:#e1e7dc;color:#475a4f}
+.statement.current .num{background:var(--deep);color:white}
+.sentence{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.gloss{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.4;overflow-wrap:anywhere}
+.readings{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:10px}
+.readout{font:500 13px/1.4 var(--mono);color:var(--deep);border:1px solid var(--rule);border-radius:6px;padding:6px 9px}
+.readout.q{background:var(--amber);color:#773704}
+.readingHint{display:inline-block;font-size:13px;color:var(--sub)}
+.decision{padding:16px 25px 18px;border-top:1px solid var(--rule);background:#f8faf5}
+#explain{margin:6px 0 12px;font-size:14px;line-height:1.45}
+.actions{gap:6px;flex-wrap:wrap}
+.actions button[aria-pressed="true"]{background:var(--deep);color:white;border-color:var(--deep)}
+.actions .clear{border-color:transparent;color:var(--sub);background:transparent}
+.actions a{margin-left:auto;background:white;color:var(--green)}
+#privacy{margin-top:9px;font-size:12px}
+#detail{margin-top:10px;padding:13px 18px;font-size:13px;color:var(--sub);border-radius:11px}
+summary{cursor:pointer;font-weight:600}summary:hover{color:var(--green)}
+#detail dl{display:grid;grid-template-columns:minmax(90px,25%) minmax(0,1fr);gap:9px 12px;overflow-wrap:anywhere}
+#detail dd{font-family:var(--mono);margin:0;color:var(--ink);white-space:pre-wrap;line-height:1.45}
+footer{justify-content:space-between;align-items:flex-start;gap:18px;padding:18px 0 32px;flex-wrap:wrap;color:var(--sub);font-size:13px}
+#banner{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;background:#e8f3dc;border-radius:9px;border:1px solid #afc7aa;padding:10px 15px;font-size:14px}
+#banner.warning{background:var(--amber);border-color:#e3c390;color:#703910}
+#banner button{background:transparent;border-color:transparent;min-height:25px}
+#where{font-size:12px;color:var(--sub)}
+@media(min-width:1380px){.inside{padding:22px 28px}.decision{padding-inline:28px}}
+@media(max-width:1050px){.bar,main,.foot{width:96%}.grid{gap:11px}.inside,.decision{padding:16px}.heading{margin-block:20px 14px}.stats{gap:12px}.stat{padding-left:12px}.stat strong{font-size:22px}.siblings{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{font-size:13px}.logotype small{display:none}}
+@media(max-width:790px){.grid{display:block}.side{position:static;margin-bottom:12px}.bar,main,.foot{width:94%}#queue{display:flex;max-height:none;gap:4px;overflow-x:auto;scroll-snap-type:x proximity}.pick{width:185px;flex:0 0 185px;scroll-snap-align:start}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px;gap:7px}.filters .short{grid-column:1/-1}.filters select,.filters input{font-size:14px;padding:6px}.bar{flex-wrap:wrap;gap:9px}.tools{gap:5px}.tools button{font-size:12px;min-height:32px;padding:7px 9px}.heading{align-items:flex-start;gap:12px;flex-direction:column}.stats{gap:19px}.stat{display:flex;align-items:center;gap:7px;padding:0;border:none;font-size:12px}.stat strong{font-size:19px}.logotype{font-size:21px}.brand-square{width:30px;height:30px}.focus-title{gap:8px}.focus-title>div:first-child{flex:1;min-width:0}.statement{gap:8px;padding:9px 8px}.sentence{font-size:14px}.readings{gap:5px}.readout{font-size:12px}.sibling{padding:9px}h1{font-size:30px;letter-spacing:-1px}.actions a{margin-left:0}.tabs button{min-height:31px}#detail dl{display:block}#detail dd{margin:3px 0 10px}}
+@media(max-width:450px){.bar{display:block}.tools{margin-top:10px;gap:4px;justify-content:space-between}.tools button{padding:7px 7px}.heading{margin-top:14px}.lead{font-size:13px}.stats{gap:12px;flex-wrap:wrap}.stat{gap:5px}.inside,.decision{padding:13px}.stepper button{width:34px;min-width:34px}.focus-title{align-items:flex-start}.sibling .name{font-size:13px}.sibling .tiny{display:none}.sibling .tag{font-size:11px}.statement{grid-template-columns:23px 1fr}.statement .num{width:22px;height:23px;line-height:23px}.tabs{width:100%}.tabs button{flex:1}.actions button,.actions a{flex:1 1 43%}#where{display:none}#queue{padding:4px}.pick{width:166px;flex-basis:166px}.pick .itemName{font-size:13px}footer{gap:8px}}
+@media print{header,.side,.tools,.tabs,.stepper,#banner,footer,.actions,details{display:none!important}.grid{display:block}.paper{border:0;box-shadow:none}.inside,main,.decision{width:100%;padding-inline:0}.heading{display:block}.stats{margin-top:15px}#desk{overflow:visible}.statement{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <div class="logotype"><span class="brand-square"><svg width="25" height="25" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M5 8H16M5 13H12M5 18H9M14 16L17 19L22 11" stroke="#123f36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Offer or Ask?<small id="sectionName"></small></div>
+ <div class="tools"><button id="locale">中文</button><button id="load"></button><input hidden type="file" id="file" accept=".json,application/json"><button id="csv"></button><button id="save" class="save"></button></div>
+</div></header>
+<main>
+ <div class="heading"><div><h1 id="hero"></h1><p class="lead" id="intro"></p></div><div class="stats" id="stats"></div></div>
+ <div id="banner" role="status" hidden><span id="message"></span><button id="close" aria-label="Dismiss">✕</button></div>
+ <div class="grid">
+  <aside class="side paper">
+   <div class="filters">
+    <div class="short"><strong id="queueTitle"></strong><span id="count" class="small"></span></div>
+    <input type="search" id="search" autocomplete="off" spellcheck="false"><select id="filters"></select>
+   </div>
+   <div id="queue"></div>
+   <div id="empty" hidden><span id="emptyMsg"></span><button id="reset"></button></div>
+  </aside>
+  <div>
+   <article class="paper" id="desk">
+    <div class="inside">
+     <div class="focus-title">
+      <div><div class="row-label"><span class="eyebrow" id="index"></span><span class="tag" id="route"></span></div><h2 id="focus"></h2><div class="small wrap" id="translation"></div></div>
+      <div class="stepper"><span id="where"></span><button id="prev">←</button><button id="next">→</button></div>
+     </div>
+     <div id="siblings" class="siblings"></div>
+     <section class="biz">
+      <div class="short source-head"><div><h3 id="sourceTitle"></h3><div class="small wrap" id="byline"></div></div>
+       <div class="tabs"><button id="normal"></button><button id="flipped"></button></div>
+      </div>
+      <ol id="statements"></ol>
+      <div class="readings"><div class="readout" id="forward"></div><div class="readout" id="reverse"></div><span class="readingHint" id="agreement"></span></div>
+     </section>
+    </div>
+    <section class="decision"><div class="short"><h3 id="decisionTitle"></h3><span class="small" id="selection" role="status"></span></div>
+     <p id="explain"></p>
+     <div class="actions" id="actions"></div>
+     <p class="small" id="privacy"></p>
+    </section>
+   </article>
+   <details class="paper" id="detail"><summary id="detailTitle"></summary><dl id="details"></dl></details>
+  </div>
+ </div>
+ <footer><span id="footNote"></span><span>Local · Spark-X2.6-1.7B · SparkACEHarness</span></footer>
+</main>
+<noscript>Enable JavaScript to read this local report, or open queue.csv alongside it.</noscript>
+<script id="data" type="application/json">__UPDATES_JSON__</script>
+<script id="review-state">
+'use strict';
+const choices=['check','ask','wait','skip'];
+function exportChoices(rows, decisions){
+  const records=rows.filter(r=>decisions.has(r.id)).map(r=>({
+    id:r.id,review_key:r.review_key,action:decisions.get(r.id)
+  }));
+  return {format:'offer-or-ask/decisions/v1',records};
+}
+function mergeChoices(rows,decisions,incoming){
+  // Validate all rows before applying any. Do not silently replace a current choice.
+  const check=ok=>{if(!ok)throw Error('Invalid decision file')};
+  const exact=(o,k)=>o && typeof o==='object' && !Array.isArray(o) &&
+                         Object.keys(o).sort().join(' ')===k;
+  check(exact(incoming,'format records') && incoming.format==='offer-or-ask/decisions/v1' &&
+    Array.isArray(incoming.records) && incoming.records.length<=120);
+  const known=new Map(rows.map(r=>[r.id,r.review_key]));
+  const seen=new Set(), out=new Map(decisions), retained=[],stale=[],conflict=[],unknown=[];
+  for(const x of incoming.records){
+    check(exact(x,'action id review_key') && typeof x.id==='string' &&
+      /^[a-zA-Z0-9_-]{1,32}$/.test(x.id) && !seen.has(x.id) &&
+      typeof x.review_key==='string' && /^[0-9a-f]{64}$/.test(x.review_key) && choices.includes(x.action));
+    seen.add(x.id);
+    if(!known.has(x.id))unknown.push(x.id);
+    else if(known.get(x.id)!==x.review_key)stale.push(x.id);
+    else if(out.has(x.id)&&out.get(x.id)!==x.action)conflict.push(x.id);
+    else {out.set(x.id,x.action);retained.push(x.id)}
+  }
+  return {decisions:out,retained,stale,conflict,unknown};
+}
+function csvCell(value){
+  let s=String(value??'');
+  if(/^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+}
+function csvText(rows,decisions){
+  const columns=['id','focus','as_of_utc','source_role','practice','next_check','effect','line',
+    'source_sentence','forward','reverse','source','review_key'];
+  const lines=[columns.concat('my_next_step')];
+  for(const r of rows)lines.push(columns.map(k=>r[k]).concat(decisions.get(r.id)||''));
+  return '\uFEFF'+lines.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const text=(id,str)=>{$(id).textContent=str};
+const el=(tag,cls='',label='')=>{
+  const n=document.createElement(tag);n.className=cls;n.textContent=label;return n;
+};
+const data=JSON.parse($('data').textContent);
+const {rows,groups,meta}=data;
+const examples=new Map(Object.entries({
+  "抖音、小红书的视频合集功能已经合并，对应作者可按每个平台 10 元的规则联系结算。": "The Douyin and Xiaohongshu implementations were merged. Their authors can contact the maintainer about ¥10 per platform.",
+  "快手、B 站、百家号和头条的视频合集还没有合并的实现，仍欢迎提交。": "Kuaishou, Bilibili, Baijiahao and Toutiao still lack a merged implementation. Submissions are welcome.",
+  "抖音视频合集": "Douyin collections",
+  "快手视频合集": "Kuaishou collections",
+  "B 站视频合集": "Bilibili collections",
+  "微信视频号合集": "WeChat Channels collections",
+  "百家号和头条的文章发布已经分别合并了 #95 和 #99，两位作者各可按 10 元联系结算。": "Baijiahao and Toutiao article publishing were merged in #95 and #99. Their authors can ask about ¥10 each.",
+  "抖音图文、快手图文和小红书图文尚需解决冲突、补运行日志，合并后才能结算。": "Douyin, Kuaishou and Xiaohongshu photo posts still need conflicts fixed and logs supplied before a merge and settlement.",
+  "等联系对应作者、确认到账后，维护者才会关闭这条讨论。": "The maintainer will close the thread only after contacting the authors and confirming receipt of payment.",
+  "头条文章发布": "Toutiao article publishing",
+  "快手图文发布": "Kuaishou photo posts",
+  "小红书图文发布": "Xiaohongshu photo posts",
+  "知乎文章发布": "Zhihu article publishing",
+  "听说菜单配图还收新稿，每家店 200 元。": "I heard they are still seeking menu illustrations for ¥200 per shop.",
+  "听说菜单英文翻译那份已经选好人了。": "I heard they picked someone for the English menu translation.",
+  "我也在等他们回，菜名校对到底有没有预算。": "I am waiting to hear whether there is a budget for checking dish names.",
+  "菜单配图": "Menu illustration",
+  "菜单英文翻译": "English menu translation",
+  "菜名校对": "Proofreading dish names",
+  "门头摄影": "Storefront photos"
+}));
+const params=new URLSearchParams(location.hash.slice(1));
+let lang=params.get('lang')==='zh'?'zh':'en',flip=false,decisions=new Map();
+let current=rows.find(r=>r.id===params.get('id'))||rows[0];
+let view=rows;
+let showBanner=null;
+const say=(en,zh)=>lang==='en'?en:zh;
+const latin=s=>lang==='en'&&examples.has(s)?examples.get(s):s;
+const route=key=>({
+  invalid:say('Incomplete read','未读完'),
+  disagree:say('Readings differ','结果不一致'),
+  writer:say('Check the writer','核实发言人'),
+  practice:say('Practice only','模拟练习'),
+  recheck:say('Recheck source','查最新进展'),
+  recipient:say('Already allocated','已有归属'),
+  pending:say('Pending','待确认'),
+  unmentioned:say('No mention','未提及')
+})[key];
+const why=key=>({
+  invalid:say('At least one response was missing or unusable. Read the note manually. No statement is endorsed.','至少一次回答不完整或无法解析，请自行阅读，系统未选定任何原句。'),
+  disagree:say('The two readings differ on the status or the sentence. Compare both orders before deciding.','两次阅读选出的状态或句子不同，请切换顺序核对后再做决定。'),
+  writer:say('This writer is not marked as the publisher. Check with the person who can actually allocate the work.','这条消息的作者不是已标记的发包方，请向能决定人选的人确认。'),
+  practice:say('This example has no linked source. Use it to practise reading. No actual opening is implied.','这是一条没有来源链接的练习数据，仅供演示。'),
+  recheck:say('The note invited submissions on that date. Check later replies and eligibility before doing any work.','这条消息发出时仍在征集。请先查后续回复和资格条件，再决定是否投入时间。'),
+  recipient:say('The note points to existing work. Check who it refers to before treating an amount as available to you.','这条消息指向已有成果。请核对对应作者，别把给原作者的费用当成可接报酬。'),
+  pending:say('The note leaves a decision or requirement outstanding. Check what is still missing before starting.','消息里仍有条件未满足或决定未作出。请先确认还缺什么。'),
+  unmentioned:say('Neither read located this item. Look for another source before drawing a conclusion.','两次都没定位到这一项。请查找其他依据后再做判断。')
+})[key];
+const label=k=>({
+ open:say('Invited','征集中'),taken:say('Allocated','已有归属'),wait:say('Pending','待确认'),
+ absent:say('No mention','未提及'),null:say('Read manually','请人工看')
+})[k];
+const choice=k=>({check:say('Check source','查原帖'),ask:say('Ask first','先询问'),
+  wait:say('Wait','暂缓'),skip:say('Set aside','先搁置')})[k];
+const filters=()=>[
+ ['all',say('All tracked items','全部跟踪项'),()=>true],
+ ['active',say('Recheck source','需复查原帖'),r=>r.next_check==='recheck'],
+ ['review',say('Manual review','待人工研判'),r=>['invalid','disagree','writer','pending'].includes(r.next_check)],
+ ['linked',say('Linked sources','有来源链接'),r=>!r.practice],
+ ['demo',say('Practice items','练习项'),r=>r.practice],
+ ['chosen',say('My decisions','我已选择'),r=>decisions.has(r.id)],
+ ['todo',say('No decision yet','我还没选'),r=>!decisions.has(r.id)]];
+function chip(r){
+  return el('span','tag '+(r.effect??'invalid'),label(r.effect)+(r.line?' · L'+r.line:''));
+}
+function makeStats(){
+  const box=$('stats');box.replaceChildren();
+  for(const [value,name] of [[Object.keys(groups).length,say('notes','条消息')],[rows.length,say('items','个工作项')],
+      [decisions.size,say('decisions','个个人选择')]]){
+    const n=el('div','stat');n.append(el('strong','',value),el('span','',name));box.append(n);
+  }
+}
+function renderLabels(){
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  const labels={
+    sectionName:say('Update desk','进展复核'),
+    hero:say('Which job is still open?','同一条回复，哪项还能接？'),
+    intro:say('Pick a job. Compare two readings of the same note, then choose your next step.','点选工作项，对照同一条消息的两次阅读结果，再决定下一步。'),
+    locale:say('中文','English'),load:say('Load choices','导入选择'),save:say('Save choices','保存选择'),
+    queueTitle:say('Watchlist','跟踪清单'),emptyMsg:say('No matching items.','没有匹配的工作项。'),
+    reset:say('Show all','查看全部'),normal:say('Original order','原顺序'),
+    flipped:say('Reverse order','逆序'),sourceTitle:say('Evidence in the note','消息依据'),
+    decisionTitle:say('My next step','我的下一步'),
+    privacy:say('Choices stay in this tab until saved. Reload a saved JSON file to reuse matching decisions.','选择仅留在本页。请先保存 JSON，再导入到后续报告中复用仍匹配的选择。'),
+    detailTitle:say('Local run details & review key','查看本地运行明细和复核标识'),
+    footNote:say('Dated notes. No live availability, payment or contact is confirmed.','消息仅反映标注时间的情况。当前名额及付款尚未核实，页面不会联系任何人。')
+  };
+  for(const [k,v] of Object.entries(labels))text(k,v);
+  $('search').placeholder=say('Search jobs or notes','搜索工作项或消息');
+  $('search').setAttribute('aria-label',$('search').placeholder);
+  for(const [id,s] of [['filters',say('Filter','筛选')],['prev',say('Previous item','上一项')],
+      ['next',say('Next item','下一项')],['close',say('Dismiss','关闭')]]){
+    $(id).setAttribute('aria-label',s);$(id).title=s;
+  }
+}
+function clearFilters(){$('filters').value='all';$('search').value=''}
+function pick(r){
+  current=r;flip=false;
+  if(!view.includes(r))clearFilters();
+  refresh(true);
+}
+function showQueue(scroll){
+  const options=filters(),active=$('filters').value||'all';
+  const filter=options.find(a=>a[0]===active)[2];
+  const q=$('search').value.trim().toLowerCase();
+  const scope=rows.filter(r=>[r.id,r.group,r.focus,examples.get(r.focus)||'',r.source,
+      ...groups[r.group].flatMap(s=>[s,examples.get(s)||''])].join(' ').toLowerCase().includes(q));
+  $('filters').replaceChildren(...options.map(([id,title,f])=>new Option(title+' · '+scope.filter(f).length,id)));
+  $('filters').value=active;
+  view=scope.filter(filter);
+  if(view.length&&!view.includes(current)){current=view[0];flip=false}
+  text('count',view.length+' / '+rows.length);
+  text('csv',say('CSV','导出表格')+' · '+view.length);
+  $('csv').disabled=!view.length;$('save').disabled=decisions.size===0;
+  $('empty').hidden=!!view.length;$('queue').hidden=!view.length;
+  const list=$('queue');list.replaceChildren();
+  let focus=null;
+  for(const r of view){
+    const btn=el('button','pick');btn.dataset.id=r.id;
+    btn.setAttribute('aria-current',String(r===current));
+    if(r===current)focus=btn;
+    const top=el('span','short');top.append(el('span','tiny',r.id+' / '+r.group));
+    if(decisions.has(r.id))top.append(el('span','tiny','✓ '+choice(decisions.get(r.id))));
+    btn.append(top,el('span','itemName',latin(r.focus)),el('span','label',route(r.next_check)));
+    btn.onclick=()=>pick(r);list.append(btn);
+  }
+  if(scroll&&focus){
+    const a=focus.getBoundingClientRect(),b=list.getBoundingClientRect();
+    if(a.top<b.top||a.bottom>b.bottom)list.scrollTop+=a.top-b.top-(b.height-a.height)/2;
+    if(a.left<b.left||a.right>b.right)list.scrollLeft+=a.left-b.left-(b.width-a.width)/2;
+  }
+}
+function evidence(){
+  const lines=groups[current.group], ordered=lines.map((line,i)=>[i+1,line]);
+  if(flip)ordered.reverse();
+  $('normal').setAttribute('aria-pressed',String(!flip));$('flipped').setAttribute('aria-pressed',String(flip));
+  const ul=$('statements');ul.replaceChildren();
+  for(const [offset,[i,s]] of ordered.entries()){
+    const li=el('li','statement'+(i===current.line?' current':''));
+    li.dataset.line=i;
+    const txt=el('div');txt.append(el('p','sentence',s));
+    if(latin(s)!==s)txt.append(el('p','gloss','EN · '+latin(s)));
+    if(flip)txt.append(el('p','gloss',say('Original line ','原文第 ')+i+say('',' 句')));
+    li.append(el('span','num',String(offset+1).padStart(2,'0')),txt);ul.append(li);
+  }
+  for(const [i,id] of ['forward','reverse'].entries()){
+    const run=current.reads[i], header=i?say('Reverse','逆序'):say('First','正序');
+    const result=run.answer??(run.stop==='length'?say('limit','达上限'):say('invalid','无效'));
+    text(id,header+' · '+result+(i&&run.line?' → L'+run.line:''));
+    $(id).classList.toggle('q',!run.answer);
+  }
+  text('agreement',current.effect
+    ?(current.line?say('Both point to L','均指向原文 L')+current.line:say('Both found no match','两次都未找到对应项'))
+    :say('No joint result','没有一致的可用结论'));
+}
+function actions(r){
+  const box=$('actions'),chosen=decisions.get(r.id);
+  text('explain',why(r.next_check));
+  text('selection',chosen?'✓ '+choice(chosen):say('No decision yet','还未选择'));
+  box.replaceChildren();
+  for(const key of choices){
+    const btn=el('button','',choice(key));btn.dataset.action=key;
+    btn.setAttribute('aria-pressed',String(chosen===key));
+    btn.onclick=()=>{
+      decisions.set(r.id,key);refresh(false);
+      if(current.id===r.id)$('actions').querySelector('[data-action="'+key+'"]')?.focus({preventScroll:true});
+    };
+    box.append(btn);
+  }
+  if(chosen){
+    const undo=el('button','clear',say('Clear','清除'));
+    undo.onclick=()=>{decisions.delete(r.id);refresh(false)};box.append(undo);
+  }
+  if(r.source){
+    const a=el('a','link',say('Open source ↗','查看原帖 ↗'));
+    a.href=r.source;a.target='_blank';a.rel='noopener noreferrer';a.title=r.source;box.append(a);
+  }
+}
+function describe(r){
+  const dl=$('details');dl.replaceChildren();
+  const read=run=>[run.answer??'—',run.stop,run.ms+' ms',run.inputTokens+' → '+run.outputTokens+' tokens'].join(' · ');
+  for(const [name,value] of [
+     [say('Item as supplied','输入原文'),r.focus],[say('Source','来源'),r.source||say('Practice','练习')],
+     [say('Source date UTC','来源时间 UTC'),r.as_of_utc],
+     [say('Local model','本地模型'),meta.weights.file+' @ '+meta.weights.revision],
+     ['SparkACEHarness',meta.harness],['Runtime',meta.platform+' · '+meta.host+' · '+meta.device],
+     [say('Run started','开始时间'),meta.started],[say('All reads incl. startup','全部阅读（含启动）'),meta.elapsedMs+' ms'],
+     [say('First read','首次阅读'),read(r.reads[0])],[say('Reverse read','逆序阅读'),read(r.reads[1])],
+     [say('Prompt','系统提示词'),meta.prompt],[say('Settings','生成参数'),JSON.stringify(meta.options)],
+     [say('Review key','复核标识'),r.review_key],[say('Source SHA-256','输入文件摘要'),meta.sourceSha256]]){
+    dl.append(el('dt','',name),el('dd','',value));
+  }
+}
+function refresh(scroll=true){
+  makeStats();showQueue(scroll);
+  $('desk').hidden=$('detail').hidden=!view.length;
+  if(!view.length)return;
+  const r=current,j=view.indexOf(r);
+  text('index',r.id+' / '+r.group);
+  text('route',route(r.next_check));$('route').className='tag '+r.next_check;
+  text('focus',latin(r.focus));text('translation',latin(r.focus)!==r.focus?r.focus:'');
+  text('where',(j+1)+' / '+view.length);
+  $('prev').disabled=j===0;$('next').disabled=j===view.length-1;
+  const box=$('siblings');box.replaceChildren();
+  const siblings=rows.filter(x=>x.group===r.group);
+  box.hidden=siblings.length===1;
+  if(!box.hidden)for(const row of siblings){
+    const btn=el('button','sibling');btn.setAttribute('aria-pressed',String(row===r));
+    btn.dataset.id=row.id;btn.onclick=()=>pick(row);
+    btn.append(el('span','name',latin(row.focus)),chip(row));
+    if(!view.includes(row))btn.title=say('Switch item and clear filters','切换工作项并取消筛选');
+    box.append(btn);
+  }
+  const sourceTag=r.practice?say('Practice','练习数据'):new URL(r.source).pathname.split('/').slice(1,3).join('/');
+  const author=r.source_role==='publisher'?say('Publisher','发布方'):say('Other writer','其他发言人');
+  text('byline',[author,sourceTag,r.as_of_utc.slice(0,10)+' UTC'].join(' · '));
+  evidence();actions(r);describe(r);
+}
+function download(filename,content,type){
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=el('a');a.href=url;a.download=filename;document.body.append(a);
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+}
+function notice(fn,warn=false){
+  showBanner=fn;text('message',fn());$('banner').classList.toggle('warning',warn);
+  $('banner').hidden=false;
+}
+async function loadFile(file){
+  try{
+    if(!file||file.size>65536)throw Error('File size');
+    const imported=JSON.parse(await file.text());
+    const result=mergeChoices(rows,decisions,imported);
+    decisions=result.decisions;
+    const brief=ids=>ids.length?' ('+ids.slice(0,6).join(', ')+(ids.length>6?'…':'')+')':'';
+    const {retained,stale,conflict,unknown}=result;
+    notice(()=>[
+      say('Applied ','已复用 ')+retained.length+brief(retained),
+      say('changed and skipped ','已变化，跳过 ')+stale.length+brief(stale),
+      say('current choices kept ','保留当前选择 ')+conflict.length+brief(conflict),
+      say('unknown IDs ','未找到 ')+unknown.length+brief(unknown)
+    ].join(' · '),Boolean(stale.length+conflict.length+unknown.length));
+    refresh();
+  }catch(e){notice(()=>say('Could not read this saved choices file. Your decisions are unchanged.',
+      '无法读取这份选择文件，请导入本页保存的 JSON。已有选择未变。'),true)}
+}
+$('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(file)await loadFile(file)};
+$('load').onclick=()=>$('file').click();
+$('save').onclick=()=>download('my-choices.json',JSON.stringify(exportChoices(rows,decisions),null,2)+'\n','application/json');
+$('csv').onclick=()=>download('review.csv',csvText(view,decisions),'text/csv;charset=utf-8');
+$('locale').onclick=()=>{
+  lang=lang==='en'?'zh':'en';renderLabels();refresh();
+  if(showBanner)text('message',showBanner());
+};
+$('prev').onclick=()=>pick(view[view.indexOf(current)-1]);
+$('next').onclick=()=>pick(view[view.indexOf(current)+1]);
+$('search').oninput=()=>refresh();$('filters').onchange=()=>refresh();
+$('reset').onclick=()=>{clearFilters();refresh()};
+$('normal').onclick=()=>{flip=false;evidence()};
+$('flipped').onclick=()=>{flip=true;evidence()};
+$('close').onclick=()=>{$('banner').hidden=true;showBanner=null};
+renderLabels();refresh();
+</script>
+</body>
+</html>

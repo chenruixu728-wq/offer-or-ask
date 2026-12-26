@@ -1,0 +1,34 @@
+[
+  {
+    "id": "Collections",
+    "role": "publisher",
+    "at": "2026-12-11T04:34:11Z",
+    "url": "https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7609947999",
+    "lines": [
+      "抖音、小红书的视频合集功能已经合并，对应作者可按每个平台 10 元的规则联系结算。",
+      "快手、B 站、百家号和头条的视频合集还没有合并的实现，仍欢迎提交。"
+    ],
+    "targets": [
+      {
+        "id": "U01",
+        "focus": "抖音视频合集"
+      }
+    ]
+  },
+  {
+    "id": "Articles",
+    "role": "publisher",
+    "at": "2026-12-11T04:34:09Z",
+    "url": "https://github.com/hanliang97/MatrixMedia/issues/92#issuecomment-7609947355",
+    "lines": [
+      "百家号文章发布的 #95 已经合并，原作者可以按 10 元的规则联系结算。",
+      "头条文章发布等其他平台还在等作者补充实机运行日志，合并后再结算。"
+    ],
+    "targets": [
+      {
+        "id": "U05",
+        "focus": "头条文章发布"
+      }
+    ]
+  }
+]
