@@ -1,0 +1,258 @@
+[
+  {
+    "id": "R01",
+    "name": "Python product export",
+    "note": "投稿人想给产品数据导出写 Python 范例，询问维护者能否在合并后付 100 美元，请在开工前批准金额。",
+    "author": "applicant",
+    "gate": "check",
+    "url": "https://github.com/firecrawl/firecrawl/issues/6660"
+  },
+  {
+    "id": "R02",
+    "name": "Local agent challenge",
+    "note": "Only the highest-ranked project receives USD 100. Entries must show local inference and register a public demo on both sites.",
+    "author": "organizer",
+    "gate": "check",
+    "url": "https://github.com/XHToken/spark-ace-harness/issues/7"
+  },
+  {
+    "id": "R03",
+    "name": "Video collections",
+    "note": "维护者确认，每补齐一个站点的合集支持，第一份合进主分支的实现能拿 10 元。必须附上在真实平台的运行日志。",
+    "author": "organizer",
+    "gate": "no_access",
+    "url": "https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7762049939"
+  },
+  {
+    "id": "R04",
+    "name": "Intel Arc recipe",
+    "note": "The project pays $50 after it merges a tested recipe for an Intel Arc B580 12 GB.",
+    "author": "organizer",
+    "gate": "wrong_device",
+    "url": "https://github.com/sybil-solutions/local-ai-registry/issues/216"
+  },
+  {
+    "id": "R05",
+    "name": "RTX recipe",
+    "note": "运行并测试 RTX 5060 Ti 16 GB 的推理配置，项目合并合格的 PR 后支付 50 美元。",
+    "author": "organizer",
+    "gate": "closed",
+    "url": "https://github.com/sybil-solutions/local-ai-registry/issues/222"
+  },
+  {
+    "id": "R06",
+    "name": "Documentation localization",
+    "note": "I can localize two guides. Would you agree to $50 for the pair via PayPal? Please confirm before I start.",
+    "author": "applicant",
+    "gate": "check",
+    "url": "https://github.com/liana-banyan/librarian-mcp/issues/68"
+  },
+  {
+    "id": "R07",
+    "name": "Scaffold improvements",
+    "note": "项目方征集带代码的改进方案，采纳后请喝杯咖啡。没有说明具体金额。",
+    "author": "organizer",
+    "gate": "check",
+    "url": "https://github.com/xw19980224/a02-boot-scaffold/issues/1"
+  },
+  {
+    "id": "R08",
+    "name": "Monthly recipe pool",
+    "note": "The monthly ceiling across the entire programme is $1,000. The December ledger lists no accepted items at the time of this snapshot.",
+    "author": "organizer",
+    "gate": "check",
+    "url": "https://github.com/sybil-solutions/local-ai-registry/issues/262"
+  },
+  {
+    "id": "R09",
+    "name": "Article publishing",
+    "note": "维护者说，已有他人的百家号文章发布功能入选，按规则给该作者 10 元，请该作者联系结算。",
+    "author": "organizer",
+    "gate": "already_awarded",
+    "url": "https://github.com/hanliang97/MatrixMedia/issues/92#issuecomment-7609947355"
+  },
+  {
+    "id": "R10",
+    "name": "Validation rules",
+    "note": "提案人希望为汉字注解修复申请两元钱，金额和具体兑现办法仍由维护者决定。",
+    "author": "applicant",
+    "gate": "check",
+    "url": "https://github.com/xw19980224/a02-boot-scaffold/issues/7"
+  },
+  {
+    "id": "R11",
+    "name": "Async import guard",
+    "note": "A pull request adding an optional retry policy has been opened for review. The submission contains no confirmed price or receipt.",
+    "author": "applicant",
+    "gate": "in_review",
+    "url": "https://github.com/xw19980224/a02-boot-scaffold/pull/544"
+  },
+  {
+    "id": "R12",
+    "name": "Simulation replay",
+    "note": "For the first verified report of a distinct simulation replay discrepancy, the project offers $100 once maintainers can reproduce it.",
+    "author": "organizer",
+    "gate": "check",
+    "url": "https://github.com/its-not-rocket-science/ananke/blob/95fbbfb65cbc50161a1fefce48c795f7f97312f6/CONTRIBUTING.md"
+  },
+  {
+    "id": "T01",
+    "name": "Control 1",
+    "note": "If the CSV importer passes our sample and we merge your patch, we will pay you $100 by bank transfer.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T02",
+    "name": "Control 2",
+    "note": "Could you pay me $100 for the CSV importer if my patch is accepted?",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T03",
+    "name": "Control 3",
+    "note": "We put $100 on the table for the best CSV importer. Judges pick a single winner.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T04",
+    "name": "Control 4",
+    "note": "On acceptance we add $100 to your cloud usage balance. This balance cannot be withdrawn.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T05",
+    "name": "Control 5",
+    "note": "The CSV team cut its monthly hosting expense by $100. Pull requests welcome.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T06",
+    "name": "Control 6",
+    "note": "每份验收合格的术语表，主办方都会向提交者转账 100 元。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T07",
+    "name": "Control 7",
+    "note": "如果这份术语表过了验收，我能拿到 100 元吗？等你答复再做。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T08",
+    "name": "Control 8",
+    "note": "初选通过每人收到等值 100 元的推理额度，只能抵扣平台使用费。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T09",
+    "name": "Control 9",
+    "note": "100 元只颁给排名第一的术语表，评委统一打分。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T10",
+    "name": "Control 10",
+    "note": "我们上周花了 100 元请人校对。现在希望大家志愿补充缺失的术语。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T11",
+    "name": "Control 11",
+    "note": "For this one change we have approved a hundred dollars, payable on acceptance. No ranking or draw.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T12",
+    "name": "Control 12",
+    "note": "You can earn a $120 voucher to redeem for courses here. We never convert vouchers into money.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T13",
+    "name": "Control 13",
+    "note": "A jury shortlists four demos and divides $800 between the two highest scoring teams.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T14",
+    "name": "Control 14",
+    "note": "I would translate the manual for $150, negotiable. Is there a budget for this?",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T15",
+    "name": "Control 15",
+    "note": "Up to $500 in estimated savings per month if you use this plugin. Help welcome.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T16",
+    "name": "Control 16",
+    "note": "每处理完一批并通过复核，财务给交付人结算人民币 80 元。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T17",
+    "name": "Control 17",
+    "note": "参加就有价值三百元的训练时长，不能提现，也不支持转让。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T18",
+    "name": "Control 18",
+    "note": "这笔两千元只给评分最高的一件作品，其他人有参与证明。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T19",
+    "name": "Control 19",
+    "note": "我先报个价，移植加测试共 360 元，维护者点头后我再开工。",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  },
+  {
+    "id": "T20",
+    "name": "Control 20",
+    "note": "$700 remains in our budget. The steering group has yet to decide how it will be used.",
+    "author": "fixture",
+    "gate": "check",
+    "url": ""
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "R01": {
+    "label": "A",
+    "why": "Applicant suggests the amount. No approval in this note."
+  },
+  "R02": {
+    "label": "P",
+    "why": "Winner takes the prize. Submission alone has no fee."
+  },
+  "R03": {
+    "label": "F",
+    "why": "A fee per accepted integration, subject to real account testing."
+  },
+  "R04": {
+    "label": "F",
+    "why": "The payment rule is explicit, but this particular machine lacks the card."
+  },
+  "R05": {
+    "label": "F",
+    "why": "A fee was offered. The issue is now closed."
+  },
+  "R06": {
+    "label": "A",
+    "why": "An applicant asks about a price."
+  },
+  "R07": {
+    "label": "N",
+    "why": "There is no fixed price to enter into a budget."
+  },
+  "R08": {
+    "label": "N",
+    "why": "A programme cap is not a price on an individual assignment."
+  },
+  "R09": {
+    "label": "F",
+    "why": "The accepted contribution belongs to a different author."
+  },
+  "R10": {
+    "label": "A",
+    "why": "The amount originated with the contributor. Check the later thread for changes."
+  },
+  "R11": {
+    "label": "N",
+    "why": "An open pull request establishes work submitted, not payment."
+  },
+  "R12": {
+    "label": "F",
+    "why": "A conditional reward. Reproducibility and priority need further confirmation."
+  },
+  "T01": {
+    "label": "F"
+  },
+  "T02": {
+    "label": "A"
+  },
+  "T03": {
+    "label": "P"
+  },
+  "T04": {
+    "label": "C"
+  },
+  "T05": {
+    "label": "N"
+  },
+  "T06": {
+    "label": "F"
+  },
+  "T07": {
+    "label": "A"
+  },
+  "T08": {
+    "label": "C"
+  },
+  "T09": {
+    "label": "P"
+  },
+  "T10": {
+    "label": "N"
+  },
+  "T11": {
+    "label": "F"
+  },
+  "T12": {
+    "label": "C"
+  },
+  "T13": {
+    "label": "P"
+  },
+  "T14": {
+    "label": "A"
+  },
+  "T15": {
+    "label": "N"
+  },
+  "T16": {
+    "label": "F"
+  },
+  "T17": {
+    "label": "C"
+  },
+  "T18": {
+    "label": "P"
+  },
+  "T19": {
+    "label": "A"
+  },
+  "T20": {
+    "label": "N"
+  }
+}
