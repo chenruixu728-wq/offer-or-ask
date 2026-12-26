@@ -1,0 +1,10 @@
+{
+  "fixedAt": "2026-12-26T18:02:49.820Z",
+  "base": "9d9d76474e51ea52318a3991cb0e63ee3fe23ee1",
+  "manifest": {
+    "PLAN.md": "9531bbdb0a911dfda3daebe99bfaa6faff02dbb451c2b043efe303983dfe6424",
+    "conflicts.mjs": "aa475215462ceb9280d7e00e2732e097b9cdc582ebe71beb94106ecab8bd8ca1",
+    "answer-key.json": "6ae27ef2040de707e8e65a7b0c0962cfaed473080dfbb1ffc527ddb2cbc76fa4",
+    "new-batch.json": "90f9db6c6c365780fe04b824177fbb0f397c3e462c493ef1545726c5e805e386"
+  }
+}

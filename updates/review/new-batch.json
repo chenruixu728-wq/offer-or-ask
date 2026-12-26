@@ -1,0 +1,351 @@
+[
+  {
+    "id": "Scaffold",
+    "url": "https://github.com/xw19980224/a02-boot-scaffold/issues/1",
+    "at": "2026-12-13T07:00:22Z",
+    "role": "publisher",
+    "lines": [
+      "The maintainer invites implementation proposals for module boundaries, starter design and dependency problems.",
+      "Contributors are also welcome to submit fixes for missing tests, documentation and examples.",
+      "Explain the tradeoffs and attach the full implementation. The maintainer offers a coffee for adopted work without naming a price."
+    ],
+    "targets": [
+      {
+        "id": "R01",
+        "focus": "Missing examples"
+      },
+      {
+        "id": "R02",
+        "focus": "Starter design"
+      },
+      {
+        "id": "R03",
+        "focus": "Module boundaries"
+      },
+      {
+        "id": "R04",
+        "focus": "Brand artwork"
+      }
+    ]
+  },
+  {
+    "id": "Staging",
+    "url": "https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8088849091",
+    "at": "2026-12-26T08:38:57Z",
+    "role": "publisher",
+    "lines": [
+      "The sync replay store improvement in PR 3504 was accepted into staging.",
+      "The large journal speedup in PR 3503 was also merged into staging. The main branch did not change.",
+      "The organizers have not decided the challenge awards. Judging follows December 28."
+    ],
+    "targets": [
+      {
+        "id": "R05",
+        "focus": "Large journal speedup"
+      },
+      {
+        "id": "R06",
+        "focus": "Challenge awards"
+      },
+      {
+        "id": "R07",
+        "focus": "Search latency fix"
+      },
+      {
+        "id": "R08",
+        "focus": "Sync replay store improvement"
+      }
+    ]
+  },
+  {
+    "id": "Orchard",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "A designer is booked for the pear labels. Please do not pitch for those.",
+      "For the apple labels, please send a quote and one example by Friday.",
+      "Printing the apple cartons will have to wait for the dimensions."
+    ],
+    "targets": [
+      {
+        "id": "R09",
+        "focus": "Pear cartons"
+      },
+      {
+        "id": "R10",
+        "focus": "Apple cartons"
+      },
+      {
+        "id": "R11",
+        "focus": "Apple labels"
+      },
+      {
+        "id": "R12",
+        "focus": "Pear labels"
+      }
+    ]
+  },
+  {
+    "id": "Tour",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "For the morning audio tour, a volunteer has already signed up.",
+      "We still need an editor for the evening audio tour. Can someone send rates today?",
+      "I will confirm the evening transcript once I hear from the venue."
+    ],
+    "targets": [
+      {
+        "id": "R13",
+        "focus": "Evening transcript"
+      },
+      {
+        "id": "R14",
+        "focus": "Morning audio tour"
+      },
+      {
+        "id": "R15",
+        "focus": "Morning transcript"
+      },
+      {
+        "id": "R16",
+        "focus": "Evening audio tour"
+      }
+    ]
+  },
+  {
+    "id": "Repair",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "The Linux installer was merged yesterday. Its author should follow up on the credit.",
+      "There is a new Windows installer submission. We are waiting for the test matrix before a decision.",
+      "No one is covering the offline handbook yet. We welcome proposals."
+    ],
+    "targets": [
+      {
+        "id": "R17",
+        "focus": "Linux installer"
+      },
+      {
+        "id": "R18",
+        "focus": "Windows handbook"
+      },
+      {
+        "id": "R19",
+        "focus": "Offline handbook"
+      },
+      {
+        "id": "R20",
+        "focus": "Windows installer"
+      }
+    ]
+  },
+  {
+    "id": "Badge",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "Please send a sample of your work for the blue badge. Payment terms come after selection.",
+      "We have already assigned the blue lanyard to a local print shop.",
+      "Until headcount is confirmed, hold off on the red lanyard."
+    ],
+    "targets": [
+      {
+        "id": "R21",
+        "focus": "Red badge"
+      },
+      {
+        "id": "R22",
+        "focus": "Blue lanyard"
+      },
+      {
+        "id": "R23",
+        "focus": "Blue badge"
+      },
+      {
+        "id": "R24",
+        "focus": "Red lanyard"
+      }
+    ]
+  },
+  {
+    "id": "Pier",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "Can someone price the north pier survey? The grant is pending but we are accepting bids now.",
+      "The south pier survey is no longer taking bids.",
+      "The east pier survey may have funding next month. Please wait for a separate call."
+    ],
+    "targets": [
+      {
+        "id": "R25",
+        "focus": "West pier survey"
+      },
+      {
+        "id": "R26",
+        "focus": "South pier survey"
+      },
+      {
+        "id": "R27",
+        "focus": "East pier survey"
+      },
+      {
+        "id": "R28",
+        "focus": "North pier survey"
+      }
+    ]
+  },
+  {
+    "id": "Depot",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "The depot leaflet is no longer open for submissions. It has gone to the printer.",
+      "There is no decision yet on the quay leaflet. Please do not send quotes until we confirm the dates.",
+      "The quay map is a separate job. Please share a sample if you want to draw it."
+    ],
+    "targets": [
+      {
+        "id": "R29",
+        "focus": "Quay leaflet"
+      },
+      {
+        "id": "R30",
+        "focus": "Depot map"
+      },
+      {
+        "id": "R31",
+        "focus": "Quay map"
+      },
+      {
+        "id": "R32",
+        "focus": "Depot leaflet"
+      }
+    ]
+  },
+  {
+    "id": "Stalls",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "The book stall and tea stall signs still need lettering. New applications are welcome.",
+      "We have someone for the tea stall menu.",
+      "The seating chart is on hold while we check the measurements."
+    ],
+    "targets": [
+      {
+        "id": "R33",
+        "focus": "Tea stall signs"
+      },
+      {
+        "id": "R34",
+        "focus": "Book stall menu"
+      },
+      {
+        "id": "R35",
+        "focus": "Tea stall menu"
+      },
+      {
+        "id": "R36",
+        "focus": "Seating chart"
+      }
+    ]
+  },
+  {
+    "id": "Radio",
+    "url": "",
+    "at": "2026-12-23T11:30:00Z",
+    "role": "other",
+    "lines": [
+      "A producer told me the sports theme has been assigned.",
+      "I heard that the weather theme is still taking pitches.",
+      "Nobody has confirmed whether the weather outro will go ahead."
+    ],
+    "targets": [
+      {
+        "id": "R37",
+        "focus": "Sports outro"
+      },
+      {
+        "id": "R38",
+        "focus": "Weather theme"
+      },
+      {
+        "id": "R39",
+        "focus": "Sports theme"
+      },
+      {
+        "id": "R40",
+        "focus": "Weather outro"
+      }
+    ]
+  },
+  {
+    "id": "Guitar",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "For the guitar case photos, send in a quote. It is fine if the sample uses another instrument.",
+      "We have already hired a photographer for the guitar strap photos.",
+      "The violin case photos need a decision from the sponsor. I will ask again next week."
+    ],
+    "targets": [
+      {
+        "id": "R41",
+        "focus": "Guitar strap photos"
+      },
+      {
+        "id": "R42",
+        "focus": "Violin case photos"
+      },
+      {
+        "id": "R43",
+        "focus": "Guitar case photos"
+      },
+      {
+        "id": "R44",
+        "focus": "Violin strap photos"
+      }
+    ]
+  },
+  {
+    "id": "Station",
+    "url": "",
+    "at": "2026-12-20T12:00:00Z",
+    "role": "publisher",
+    "lines": [
+      "I will know tomorrow if the two lobby screens need motion graphics.",
+      "North platform poster: the original artist withdrew. We welcome new submissions.",
+      "South platform poster: changes were accepted this morning.",
+      "We are still waiting on a budget for the station timetable."
+    ],
+    "targets": [
+      {
+        "id": "R45",
+        "focus": "North platform poster"
+      },
+      {
+        "id": "R46",
+        "focus": "South platform poster"
+      },
+      {
+        "id": "R47",
+        "focus": "Station timetable"
+      },
+      {
+        "id": "R48",
+        "focus": "Lobby screens"
+      }
+    ]
+  }
+]
