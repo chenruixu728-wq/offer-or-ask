@@ -27,13 +27,15 @@ wait 还在等批准、材料、审核或确认，没有明确邀请新人。询
 absent 没提到这个具体工作对象。说了别的项目或泛泛提总额都不算提到。
 答案只给小写类别和对应的一个编号，用一个空格分隔。找不到对应语句时只写 absent 0。不要解释。`
 };
-export const settingsFor = device => ({contextWindow:4096,outputTokenLimit:1024,device,
+instructions.extended=instructions.direct;
+export const settingsFor = (device,method) => ({contextWindow:4096,outputTokenLimit:method==='extended'?2304:1024,device,
   gpuLayers:device==='none'?0:99,threads:'auto',idleSeconds:240,kvCache:'f16',generationAcceleration:false});
 export const options = {temperature:0,seed:37,max_tokens:950,reasoning_effort:'low',
   chat_template_kwargs:{reasoning_effort:'low'}};
 
 export function decodeOptions(method) {
   if(method==='direct')return options;
+  if(method==='extended')return {...options,max_tokens:2250};
   return {temperature:0,seed:37,max_tokens:16,reasoning_effort:'none',
     chat_template_kwargs:{enable_thinking:false,reasoning_effort:'none'},
     grammar:'root ::= ("open " [1-6] | "taken " [1-6] | "wait " [1-6] | "absent 0")'};
@@ -72,7 +74,7 @@ export async function run(input,dest,method) {
   const pin=await json(join(home,'runtime.json'));
   const directory=join(home,'runtime',platform);
   const runtime=new LlamaRuntime({directory,root:join(dir,'local'),pin});
-  const settings=settingsFor(process.env.SPARK_DEVICE||'Vulkan0');
+  const settings=settingsFor(process.env.SPARK_DEVICE||'Vulkan0',method);
   const predictions=pinned.map(t=>({id:t.id}));
   const sourceSha256=await fileHash(join(dir,'bulletins.json'));
   const started=new Date().toISOString(),start=performance.now();

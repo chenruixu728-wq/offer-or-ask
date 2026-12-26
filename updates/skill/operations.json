@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "script": "bulletin.py",
+  "operations": {
+    "review": {
+      "description": "Join cited work items to two local Spark readings. Export a review page, a CSV with source sentences and a structured audit. No external actions.",
+      "function": "render",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "notes": {
+            "type": "string",
+            "const": "bulletins.json"
+          },
+          "trace": {
+            "type": "string",
+            "const": "trace.json"
+          },
+          "template": {
+            "type": "string",
+            "const": "page.html"
+          },
+          "board": {
+            "type": "string",
+            "const": "updates.html"
+          },
+          "queue": {
+            "type": "string",
+            "const": "queue.csv"
+          },
+          "ledger": {
+            "type": "string",
+            "const": "audit.json"
+          }
+        },
+        "required": [
+          "notes",
+          "trace",
+          "template",
+          "board",
+          "queue",
+          "ledger"
+        ],
+        "additionalProperties": false
+      },
+      "reads": [
+        "notes",
+        "trace",
+        "template"
+      ],
+      "writes": [
+        "board",
+        "queue",
+        "ledger"
+      ],
+      "args": [
+        {
+          "parameter": "notes",
+          "read": "json"
+        },
+        {
+          "parameter": "trace",
+          "read": "json"
+        },
+        {
+          "parameter": "template",
+          "read": "text"
+        },
+        {
+          "parameter": "board"
+        },
+        {
+          "parameter": "queue"
+        },
+        {
+          "parameter": "ledger"
+        }
+      ],
+      "summary_fields": [
+        "row_count",
+        "routes"
+      ]
+    }
+  }
+}
