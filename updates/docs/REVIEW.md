@@ -1,8 +1,20 @@
 # Which job is still open?
 
-[Watch the 2:14 walkthrough](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [Run and score it](RUN.md) · [中文](../../README.zh-CN.md)
+[Watch the 56-second English demo](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [Run and score it](RUN.md) · [中文](../../README.zh-CN.md)
 
 A freelancer sees a maintainer ask contributors to collect ¥10 and invite new work **in the same reply**. Reading the price correctly still leaves a practical question. Does it apply to the platform I can work on?
+
+## Follow the [video](one-reply.mp4)
+
+| Time | What to check |
+| --- | --- |
+| 0:00 | Which authors can claim the fee? Compare the two highlighted lines. |
+| 0:17 | Read `open 2` and `open 1` in the [saved trace](../demo/trace.json). Both refer to the original line 2. |
+| 0:28 | Inspect the three [file records](../demo/receipt.json) and the three-row export. |
+| 0:36 | Load the earlier decisions and see why U05 loses its previous choice. |
+| 0:43 | Inspect the two errors in the 32-item evaluation. |
+
+The video pairs synthetic English narration from OpenAI Sound with [English captions](one-reply.en.vtt). It shows the English readings of the Chinese inputs and a close-up of three columns from the downloaded CSV. The offline app keeps the original text, and the run records are unchanged.
 
 ## Try it in 45 seconds
 

@@ -2,7 +2,7 @@
 
 A maintainer offers ¥10 to the author of a merged feature, then invites new work on other platforms in the same reply. **Which job can I still apply for?**
 
-[Watch the 2:14 video](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [Read the illustrated demo](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [中文](README.zh-CN.md)
+[Watch the 56-second English demo](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [Read the illustrated demo](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [中文](README.zh-CN.md)
 
 **Try the update desk.** Extract the ZIP and open `updates/demo/updates.html` offline. Switch from Douyin to Kuaishou and watch the highlighted sentence change. Then select **Try two older decisions**. A reply that changed from “waiting for logs” to “merged” retires a saved choice. The other choice survives.
 
@@ -55,5 +55,7 @@ The [evaluation plan](tests/PLAN.md) and [expectations](tests/expected.json) pre
 Notes are original paraphrases of selected public messages with links, dated December 26, 2026 UTC. Each describes a message at a point in time. Open the linked thread to see subsequent updates. R11 is the participant's own open-source submission. All test cases are synthetic. There are no private client records, credentials or model weights in this project. HTML and CSV contain input text in full. Keep private runs out of public repositories.
 
 **HER Hack-Astron #10, open track.** [chenruixu728-wq](https://github.com/chenruixu728-wq) set the practical objective of finding paid work and authorized the project, local model download and submission. OpenAI Codex researched the public examples, wrote the code, prepared the evaluation and demo, ran the local tests and drafted the documentation. Spark performed the recorded classification step. No external model API was used by the runtime. No manual labelling or testing by the account holder is claimed.
+
+The demo uses synthetic English narration from OpenAI Sound. [English captions](updates/docs/one-reply.en.vtt) are available separately.
 
 The [Harness](https://github.com/XHToken/spark-ace-harness/tree/241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6) and [model](https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/tree/547ea7e236a6021ff027eab8e393f1bc38b6de81) are separately distributed under their upstream terms. This repository links to the sources and includes our own data, code, screenshots and measurements.

@@ -1,6 +1,6 @@
 # 这笔钱，是谁开的价？
 
-[观看 2 分 14 秒演示](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [下载完整包](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [逐步复核](updates/docs/REVIEW.md)
+[观看 56 秒英文配音演示](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [下载完整包](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [逐步复核](updates/docs/REVIEW.md)
 
 **同一条回复里，哪项还能接？** 维护者让抖音功能的原作者联系结算，又欢迎其他人提交快手版本。只看“10 元”就开工，很可能接错了任务。
 
