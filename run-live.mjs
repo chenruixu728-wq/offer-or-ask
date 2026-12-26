@@ -1,0 +1,13 @@
+import { mkdir,copyFile,access } from 'node:fs/promises';
+import { resolve,join } from 'node:path';
+import { checkRows, json, ROOT } from './lib/shared.mjs';
+import { infer } from './lib/inference.mjs';
+const [source=join(ROOT,'sample/notes.json'),out='runs/live'] = process.argv.slice(2);
+const dir=resolve(out);
+await access(source);
+await mkdir(resolve(dir,'..'),{recursive:true});
+await mkdir(dir);
+await copyFile(source,join(dir,'notes.json'));
+const rows=await json(join(dir,'notes.json'));
+checkRows(rows);
+await infer(rows,dir);

@@ -1,0 +1,11 @@
+/runs/
+/private/
+/node_modules/
+*.partial
+*.tmp
+.DS_Store
+__pycache__/
+.venv/
+*.gguf
+.env*
+
