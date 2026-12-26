@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Offer or Ask? | Which job is still open?</title>
+<meta name="description" content="One reply mentions a fee and invites more work. Local Spark reads it twice for each job. Follow the sentence behind each answer before spending an evening on it.">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#102f44;--muted:#496176;--paper:#f7f8f7;--panel:white;--line:#d5dfe5;--blue:#124ca1;--hot:#ef7d45;--accent:#9decd2;--tint:#e8f2f6;--dark:#092337;--accentText:#064f53;color-scheme:light;--sans:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif;--mono:'Cascadia Mono',Consolas,'SFMono-Regular',monospace}
+body.spark{--ink:#103e34;--muted:#4a665b;--paper:#f6f6ef;--line:#cedbd0;--blue:#186855;--hot:#ef7d45;--accent:#d4f578;--tint:#e1efdd;--dark:#0d3f34;--accentText:#145340}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;touch-action:manipulation;text-underline-offset:.2em}
+button{cursor:pointer;padding:0;margin:0;border:0;background:none;text-align:left}
+a:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #ec692f;outline-offset:3px}
+.wrap{width:min(1260px,92vw);margin:0 auto}
+header,.nav,.brand,.aux,.credit{display:flex;align-items:center;gap:16px}
+header{justify-content:space-between;min-height:82px;border-bottom:1px solid var(--line)}
+.brand{gap:12px;font-size:24px;letter-spacing:-.9px;font-weight:700}
+.brand svg{width:37px;height:37px}
+.spark .brand{font:700 25px Georgia;letter-spacing:-.9px}
+.nav{font-size:15px;font-weight:600;gap:25px}
+.nav a{text-decoration:none}
+.nav .zip{background:var(--dark);color:#fff;border-radius:9px;padding:10px 16px}
+.nav .zip:hover,.try-opt:hover,.jump:hover,.cap:hover{background:var(--tint);color:var(--ink)}
+main{margin:clamp(28px,4vw,52px) 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,2.28fr) minmax(275px,1fr);gap:clamp(23px,3.4vw,52px);align-items:start}
+.player{position:relative;width:100%;aspect-ratio:16/9;background:var(--dark);color:#fff;overflow:hidden;isolation:isolate;border-radius:16px;box-shadow:0 8px 22px -14px #233e4973}
+video,.poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+video{background:var(--dark)}
+.poster{background:var(--dark);color:white;display:flex;flex-direction:column;padding:5.8%;justify-content:space-between;align-items:start;container-type:inline-size;overflow:hidden}
+.poster[hidden]{display:none}
+.eyebrow{font:650 13px/1.3 var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+.poster .eyebrow{font-size:clamp(11px,1.95cqw,19px);letter-spacing:.12em;color:var(--accent)}
+.poster .art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.poster .big{display:block;font-size:8.2cqw;line-height:1.04;letter-spacing:-.047em;font-weight:650;max-width:68%;text-wrap:balance}
+.spark .poster .big{font:normal 8.6cqw/1.01 Georgia;letter-spacing:-.03em}
+.poster .play{display:flex;align-items:center;gap:1.7cqw;font-weight:600;font-size:clamp(13px,2.5cqw,25px)}
+.disc{border-radius:50%;width:7.2cqw;height:7.2cqw;min-width:33px;min-height:33px;display:grid;place-items:center;background:var(--accent);color:var(--dark);transition:transform .17s ease}
+.poster:hover .disc{transform:scale(1.09)}
+.poster:focus-visible{outline-offset:-7px}
+.disc svg{width:43%;height:43%;margin-left:5%}
+.aux{gap:15px;color:var(--muted);font-size:14px;margin:15px 0 0;flex-wrap:wrap;row-gap:7px}
+.aux a:first-of-type{margin-left:auto}
+.aux a{text-decoration:none;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}
+h1,h2{font-size:clamp(30px,2.7vw,41px);line-height:1.12;letter-spacing:-.045em;font-weight:650;text-wrap:balance}
+.spark h1,.spark h2{font:normal clamp(34px,3.1vw,47px)/1.07 Georgia;letter-spacing:-.037em}
+h1{margin:12px 0 13px}
+.side p,.section-intro p{color:var(--muted);max-width:52ch;font-size:16px}
+.chapters{margin-top:clamp(14px,1.6vw,24px)}
+.jump,.cap{display:grid;width:100%;align-items:center;grid-template-columns:auto 1fr auto;gap:15px;padding:14px 6px;min-height:48px;border-top:1px solid var(--line);font-weight:600;font-size:16px}
+.jump:last-child{border-bottom:1px solid var(--line)}
+.jump span,.cap span{font:600 14px var(--mono);color:var(--blue)}
+.jump i{font-style:normal;font-weight:400;font-size:19px;color:var(--muted)}
+.jump[aria-current=true]{color:var(--blue);background:var(--tint)}
+.try{padding:42px 0 40px;border-top:1px solid var(--line);margin-top:clamp(26px,4vw,58px);display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr);gap:4vw;align-items:start}
+h2{margin:9px 0 14px;font-size:clamp(28px,2.5vw,36px)}
+.spark h2{font-size:clamp(29px,2.8vw,38px)}
+.selector{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.try-opt{padding:9px 15px;min-height:44px;font-size:15px;border:1px solid var(--line);border-radius:9px;font-weight:600}
+.try-opt[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.evidence{border:1px solid var(--line);border-radius:14px;padding:24px;background:white}
+.verdict{font-size:23px;letter-spacing:-.5px;line-height:1.25;font-weight:650}
+.detail{font-size:16px;color:var(--muted);margin:10px 0 14px}
+.proofline{display:flex;gap:9px;flex-wrap:wrap}
+.tag{padding:5px 9px;border-radius:5px;font:600 14px/1.35 var(--mono);background:var(--tint);color:var(--accentText)}
+.evidence.warn .tag{background:#fff0df;color:#8e400f}
+.note{margin:16px 0 0;font-size:14px;color:var(--muted)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:22px 2px;font-weight:600}
+.cap{font-size:16px;font-weight:400;grid-template-columns:70px 1fr;gap:0}
+footer{border-top:1px solid var(--line);padding:27px 0 36px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+footer a{text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:1050px){.hero{grid-template-columns:minmax(0,1.87fr) minmax(273px,1fr);gap:26px}.jump{font-size:15px;gap:10px;padding:10px 4px}.side p{font-size:15px}.aux{gap:12px;font-size:13px}.nav{gap:17px}.chapters{margin-top:14px}.try{gap:3vw}.brand{font-size:21px}}
+@media(max-width:860px){.hero{display:block}.side{margin-top:30px}.side p{max-width:66ch;font-size:16px}.try{grid-template-columns:1fr;gap:20px}.chapters{margin-top:19px}.jump{min-height:52px;gap:16px}.side h1{font-size:32px}header{min-height:70px}.brand svg{width:32px;height:32px}.nav .guide{display:none}.wrap{width:min(94vw,726px)}.aux{margin-top:12px}.player{border-radius:12px}}
+@media(max-width:570px){body{font-size:16px}.wrap{width:91.6vw}.nav{font-size:14px;gap:12px}.nav .zip{padding:8px 10px}.nav .repo{display:none}.brand,.spark .brand{font-size:21px;gap:8px}.brand svg{width:30px;height:30px}header{min-height:66px}main{margin-top:19px}.poster .eyebrow{font-size:10px}.side{margin-top:25px}.aux{gap:11px}.aux a:first-of-type{margin-left:0}.aux .runtime{width:100%}.side p{line-height:1.52}.selector{display:grid;grid-template-columns:1fr 1fr;gap:7px}.try-opt{padding:8px 4px;text-align:center;font-size:14px}.evidence{padding:18px}.verdict{font-size:21px}.detail{font-size:15px}.try{padding:26px 0}.jump,.cap{font-size:15px}.cap{grid-template-columns:60px 1fr}summary{padding:19px 0}.credit{gap:7px}.poster .big{font-size:9cqw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.brand,.nav .zip,.poster .play{white-space:nowrap}
+@media(max-width:380px){.brand,.spark .brand{font-size:18px;gap:6px}.brand svg{width:26px;height:26px}.nav .zip{font-size:13px;padding:8px}.poster .play{font-size:12px}}
+@media(max-width:335px){.nav .zip{font-size:12px;padding:7px}.spark .brand{font-size:17px}.poster .play{font-size:11px}.selector{gap:5px}.try-opt{font-size:13px}}
+@media (forced-colors:active){.try-opt[aria-pressed=true]{outline:2px solid ButtonText}.poster,.nav .zip{border:1px solid ButtonText}}
+
+.poster{isolation:isolate}
+</style>
+</head>
+<body class="spark">
+<div class="wrap">
+<header>
+<div class="brand"><svg aria-hidden="true" class="logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#d2ef75"/><path d="M9 11h20M9 20h11M9 29h7m5-3 4 4 8-11" stroke-linejoin="round" fill="none" stroke-linecap="round" stroke-width="3.2" stroke="#103e34"/></svg> Offer or Ask?</div>
+<nav aria-label="Project" class="nav"><a class="guide" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/docs/REVIEW.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/offer-or-ask/tree/2c73e3210db4baf4cd95eeddf41222549f7c2991">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/offer-or-ask/archive/2c73e3210db4baf4cd95eeddf41222549f7c2991.zip">Download ZIP ↓</a></nav>
+</header>
+<main>
+<section class="hero" aria-label="Video and chapters">
+<div>
+<div class="player">
+<video id="film" src="Offer-or-Ask.mp4" preload="metadata" controls playsinline aria-label="Offer or Ask? English demonstration" aria-describedby="features" tabindex="0"></video>
+<button id="start" class="poster" aria-label="Play the 56-second English demo" hidden>
+<span class="eyebrow">One reply, four jobs</span>
+<span class="big">Who gets<br>the 10 yuan?</span>
+<span class="play"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2L22 12 3 22Z"/></svg></span> Play demo &nbsp;·&nbsp; 0:56</span>
+<svg aria-hidden="true" class="art" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-7 780 286)"><rect x="596" y="100" width="410" height="300" rx="30" fill="#468366"/><path d="M640 157h180M640 193h245" stroke="#9cb99e" stroke-width="12" stroke-linecap="round"/></g>
+<g transform="rotate(6 766 266)"><rect x="559" y="202" width="380" height="249" rx="28" fill="#f7f8ee"/><rect x="595" y="241" width="101" height="32" rx="16" fill="#d1dece"/><path d="M599 307h260M599 337h187" stroke="#85a99a" stroke-linecap="round" stroke-width="11"/><rect x="590" y="370" width="320" height="51" rx="12" fill="#d5f278"/><path d="M608 397l9 8 15-19" fill="none" stroke="#15513e" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M652 396h191" stroke="#15513e" stroke-linecap="round" stroke-width="9"/></g></svg>
+</button>
+</div>
+<div class="aux"><span id="features" class="runtime">English audio and captions</span><a download href="Offer-or-Ask.mp4">MP4 &nbsp;·&nbsp; 2.9 MB ↓</a><a href="#script">Transcript</a><a download href="Offer-or-Ask.en.vtt">VTT ↓</a></div>
+<div role="status" id="message" hidden class="note">Playback failed. Use the MP4 link above or download the project ZIP.</div>
+</div>
+<div class="side">
+<div class="eyebrow">Local Spark · Open track</div>
+<h1>Which job is still open?</h1>
+<p>One reply mentions a fee and invites more work. Local Spark reads it twice for each job. Follow the sentence behind each answer before spending an evening on it.</p>
+<nav class="chapters" aria-label="Jump to a chapter"><button class="jump" data-time="0.0"><span>0:00</span>Separate the two offers<i aria-hidden="true">↗</i></button><button class="jump" data-time="17.16"><span>0:17</span>Reverse the lines<i aria-hidden="true">↗</i></button><button class="jump" data-time="31.68"><span>0:32</span>Export three rows<i aria-hidden="true">↗</i></button><button class="jump" data-time="42.88"><span>0:43</span>See what went wrong<i aria-hidden="true">↗</i></button></nav>
+</div>
+</section>
+<section class="try" aria-labelledby="experiment">
+<div class="section-intro"><div class="eyebrow">Try a recorded example</div><h2 id="experiment">Same reply, different job.</h2><p>Pick a platform to see the saved model answers. The numbers refer to the order of the lines on each pass. Zero means that no line was selected.</p></div>
+<div><div class="selector" role="group" aria-label="Choose a platform"><button class="try-opt" aria-pressed="true">Douyin</button><button class="try-opt" aria-pressed="false">Kuaishou</button><button class="try-opt" aria-pressed="false">Bilibili</button><button class="try-opt" aria-pressed="false">WeChat Channels</button></div>
+<div id="result" aria-live="polite" aria-atomic="true"><div class="evidence warn"><h3 class="verdict" style="margin:0">The fee goes to an existing author.</h3><p class="detail">The Douyin implementation was already merged. The maintainer invited its author to collect 10 yuan.</p><div class="proofline"><span class="tag">First: taken 1</span><span class="tag">Reverse: taken 2</span><span class="tag">Source line 1</span></div></div><div class="evidence" hidden><h3 class="verdict" style="margin:0">A new submission was welcome.</h3><p class="detail">The invitation on line 2 included Kuaishou. After reversing the input, line 1 carries the same invitation. Check the source for later changes.</p><div class="proofline"><span class="tag">First: open 2</span><span class="tag">Reverse: open 1</span><span class="tag">Source line 2</span></div></div><div class="evidence" hidden><h3 class="verdict" style="margin:0">The invitation also named Bilibili.</h3><p class="detail">The second statement listed Bilibili alongside Kuaishou. It did not reserve the job or promise that someone would be paid.</p><div class="proofline"><span class="tag">First: open 2</span><span class="tag">Reverse: open 1</span><span class="tag">Source line 2</span></div></div><div class="evidence warn" hidden><h3 class="verdict" style="margin:0">The reply says nothing about this job.</h3><p class="detail">Neither line mentions WeChat Channels. A fee elsewhere in the thread is no evidence that this work will be paid.</p><div class="proofline"><span class="tag">First: absent 0</span><span class="tag">Reverse: absent 0</span><span class="tag">No source line</span></div></div></div>
+<p class="note">English paraphrases of a <a href="https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7609947999">public reply from 11 December</a>. The full run used Chinese input. These results describe that reply at the time.</p></div>
+</section>
+<details id="script"><summary>English transcript · jump to a line</summary><button class="cap" data-time="0.0"><span>0:00</span>Would you spend tonight coding for a job that’s already filled?</button><button class="cap" data-time="4.08"><span>0:04</span>This maintainer mentions ten yuan and asks for more work.</button><button class="cap" data-time="7.76"><span>0:08</span>Look closer. That fee is for the original author.</button><button class="cap" data-time="11.24"><span>0:11</span>Switch platforms, and the same reply invites a new submission.</button><button class="cap" data-time="15.16"><span>0:15</span>How do we tell them apart?</button><button class="cap" data-time="17.16"><span>0:17</span>Spark reads the note, one job at a time.</button><button class="cap" data-time="20.24"><span>0:20</span>Then it reads the same lines in reverse order.</button><button class="cap" data-time="23.44"><span>0:23</span>Line two becomes line one. Both answers point to the same invitation.</button><button class="cap" data-time="28.04"><span>0:28</span>The harness builds this review desk and checks the files.</button><button class="cap" data-time="31.68"><span>0:32</span>I can flag the source and export just three rows.</button><button class="cap" data-time="35.76"><span>0:36</span>A later reply confirms another job was accepted.</button><button class="cap" data-time="39.12"><span>0:39</span>The desk keeps one decision and drops the outdated one.</button><button class="cap" data-time="42.88"><span>0:43</span>On thirty-two fresh examples, both readings were right twenty-four times.</button><button class="cap" data-time="47.56"><span>0:48</span>Six went to review. Two mistakes slipped through.</button><button class="cap" data-time="51.12"><span>0:51</span>So check the source before you start the job.</button></details>
+</main>
+<footer><span class="credit">Offer or Ask? <span aria-hidden="true">/</span> <a href="https://github.com/chenruixu728-wq/offer-or-ask/tree/2c73e3210db4baf4cd95eeddf41222549f7c2991">chenruixu728-wq ↗</a></span><span><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/docs/REVIEW.md">Review guide</a> &nbsp;·&nbsp; Built with OpenAI Codex &nbsp;·&nbsp; Synthetic voice by OpenAI Sound</span></footer>
+</div>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const film=byId('film'),start=byId('start'),message=byId('message');
+function onFail(){start.hidden=true;message.hidden=false}
+film.addEventListener('error',onFail);
+if(film.error)onFail();else start.hidden=false;
+const jumps=[...document.querySelectorAll('.jump')];
+function update(){
+ const active=jumps.filter(b=>Number(b.dataset.time)<=film.currentTime+.01).pop();
+ for(const b of jumps)if(b===active&&!film.ended)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+}
+function play(time,seek){
+ start.hidden=true;
+ if(seek)film.currentTime=time;
+ film.play().catch(e=>{if(e.name!=='AbortError'&&e.name!=='NotAllowedError')onFail()});
+ if(seek)film.scrollIntoView({block:'nearest',behavior:'instant'});
+ film.focus({preventScroll:true});
+ update();
+}
+start.onclick=()=>play(0,false);
+film.addEventListener('timeupdate',()=>{if(start.hidden)update()});
+film.addEventListener('play',()=>{start.hidden=true;update()});
+film.addEventListener('ended',()=>{start.hidden=false;film.currentTime=0;for(const b of jumps)b.removeAttribute('aria-current')});
+for(const b of document.querySelectorAll('[data-time]'))b.onclick=()=>play(Number(b.dataset.time),true);
+const opts=[...document.querySelectorAll('.try-opt')],panels=[...document.querySelectorAll('.evidence')];
+for(const [i,b] of opts.entries())b.onclick=()=>{
+ opts.forEach((q,k)=>q.setAttribute('aria-pressed',String(i===k)));
+ panels.forEach((q,k)=>q.hidden=i!==k);
+};
+const transcript=byId('script');
+document.querySelector('a[href="#script"]').addEventListener('click',()=>{transcript.open=true});
+if(location.hash==='#script')transcript.open=true;
+</script>
+</body></html>
