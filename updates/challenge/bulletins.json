@@ -1,0 +1,235 @@
+[
+  {
+    "id": "Docs",
+    "role": "other",
+    "at": "2026-12-24T11:38:06Z",
+    "url": "https://github.com/liana-banyan/librarian-mcp/issues/68",
+    "lines": [
+      "A contributor proposes a $50 Simplified Chinese translation of the getting-started guide and the why-this-matters page. They need written approval.",
+      "The contributor also asks if PayPal can be used before they submit a pull request."
+    ],
+    "targets": [
+      {
+        "id": "H01",
+        "focus": "Simplified Chinese getting-started guide"
+      },
+      {
+        "id": "H02",
+        "focus": "Simplified Chinese why-this-matters page"
+      },
+      {
+        "id": "H03",
+        "focus": "Simplified Chinese installation video"
+      }
+    ]
+  },
+  {
+    "id": "Board",
+    "role": "publisher",
+    "at": "2025-11-17T09:47:45Z",
+    "url": "https://github.com/ivrit-ai/asr-training/issues/21",
+    "lines": [
+      "A bounty of 200 NIS invites a performance leaderboard for faster-whisper and whisper.cpp.",
+      "The measurements should use the existing evaluation sets and cover consumer and data center GPUs."
+    ],
+    "targets": [
+      {
+        "id": "H04",
+        "focus": "faster-whisper leaderboard"
+      },
+      {
+        "id": "H05",
+        "focus": "whisper.cpp leaderboard"
+      },
+      {
+        "id": "H06",
+        "focus": "CPU-only installation manual"
+      }
+    ]
+  },
+  {
+    "id": "Festival",
+    "role": "publisher",
+    "at": "2026-12-14T09:30:00Z",
+    "url": "",
+    "lines": [
+      "夜场海报撤回征集了，来稿再好也没法加印。",
+      "午场海报的 300 元预算没变，今天还可以把作品发来。",
+      "儿童场海报要等场地方点头，眼下请先别开工。"
+    ],
+    "targets": [
+      {
+        "id": "H07",
+        "focus": "午场海报"
+      },
+      {
+        "id": "H08",
+        "focus": "儿童场海报"
+      },
+      {
+        "id": "H09",
+        "focus": "夜场海报"
+      },
+      {
+        "id": "H10",
+        "focus": "早场海报"
+      }
+    ]
+  },
+  {
+    "id": "Captions",
+    "role": "publisher",
+    "at": "2026-12-15T09:30:00Z",
+    "url": "",
+    "lines": [
+      "No one has the Spanish captions yet. Send us a sample if you want that slot.",
+      "We have an editor for the Spanish audio description, so no further pitches for that job, please.",
+      "We cannot commission the French captions before the consent forms come back."
+    ],
+    "targets": [
+      {
+        "id": "H11",
+        "focus": "French captions"
+      },
+      {
+        "id": "H12",
+        "focus": "Spanish audio description"
+      },
+      {
+        "id": "H13",
+        "focus": "Spanish captions"
+      },
+      {
+        "id": "H14",
+        "focus": "French audio description"
+      }
+    ]
+  },
+  {
+    "id": "Clinic",
+    "role": "publisher",
+    "at": "2026-12-16T09:30:00Z",
+    "url": "",
+    "lines": [
+      "门诊一楼导视的底稿发到了，但预算还得财务批复。",
+      "门诊二楼导视一份 500 元，欢迎新的设计师发方案。",
+      "门诊三楼导视那笔 500 元是结给上周交稿的设计师的。"
+    ],
+    "targets": [
+      {
+        "id": "H15",
+        "focus": "门诊一楼导视"
+      },
+      {
+        "id": "H16",
+        "focus": "门诊二楼导视"
+      },
+      {
+        "id": "H17",
+        "focus": "门诊三楼导视"
+      },
+      {
+        "id": "H18",
+        "focus": "急诊二楼导视"
+      }
+    ]
+  },
+  {
+    "id": "Web",
+    "role": "publisher",
+    "at": "2026-12-17T09:30:00Z",
+    "url": "",
+    "lines": [
+      "The mobile download screen is no longer open to applicants. It is in the last build.",
+      "For the desktop download screen we still need a designer. Please send a quote.",
+      "The tablet download screen depends on a decision from the client.",
+      "The budget for this release covers all three screen sizes."
+    ],
+    "targets": [
+      {
+        "id": "H19",
+        "focus": "Desktop download screen"
+      },
+      {
+        "id": "H20",
+        "focus": "Mobile download screen"
+      },
+      {
+        "id": "H21",
+        "focus": "Tablet download screen"
+      },
+      {
+        "id": "H22",
+        "focus": "Watch download screen"
+      }
+    ]
+  },
+  {
+    "id": "Library",
+    "role": "other",
+    "at": "2026-12-18T09:30:00Z",
+    "url": "",
+    "lines": [
+      "我是上次投过稿的读者。听说北馆的亲子导览折页还可以投稿。",
+      "南馆的亲子导览折页听说人已经找好了。",
+      "西馆的亲子导览折页还没有拿到审批。"
+    ],
+    "targets": [
+      {
+        "id": "H23",
+        "focus": "南馆亲子导览折页"
+      },
+      {
+        "id": "H24",
+        "focus": "西馆亲子导览折页"
+      },
+      {
+        "id": "H25",
+        "focus": "北馆亲子导览折页"
+      },
+      {
+        "id": "H26",
+        "focus": "东馆亲子导览折页"
+      }
+    ]
+  },
+  {
+    "id": "River",
+    "role": "publisher",
+    "at": "2026-12-19T09:30:00Z",
+    "url": "",
+    "lines": [
+      "No more bids for the west bank audio tour, please. The museum picked a local producer.",
+      "For the east bank audio tour, the museum is taking offers again after a cancellation.",
+      "The river crossing soundscape still needs a decision on rights.",
+      "The $90 award covers the dockside map that was delivered in May.",
+      "The island audio tour remains on ice until the trail reopens."
+    ],
+    "targets": [
+      {
+        "id": "H27",
+        "focus": "East bank audio tour"
+      },
+      {
+        "id": "H28",
+        "focus": "West bank audio tour"
+      },
+      {
+        "id": "H29",
+        "focus": "Dockside map"
+      },
+      {
+        "id": "H30",
+        "focus": "River crossing soundscape"
+      },
+      {
+        "id": "H31",
+        "focus": "Island audio tour"
+      },
+      {
+        "id": "H32",
+        "focus": "Marina map"
+      }
+    ]
+  }
+]

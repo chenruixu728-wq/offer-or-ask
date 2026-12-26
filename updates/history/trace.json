@@ -1,0 +1,89 @@
+{
+  "kind": "update-pairs-v1",
+  "started": "2026-12-26T14:17:04.254Z",
+  "method": "anchor",
+  "sourceSha256": "a0b669228b146be169af146fa860365379dc08ef42143ad0d8cde9879e122a94",
+  "weights": {
+    "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "file": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"
+  },
+  "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+  "platform": "win32-x64",
+  "host": "v26.13.1",
+  "backend": "f0a99aabf082d42a7eb5cb3a605e8909a60cb547",
+  "device": "Vulkan0",
+  "layout": "default",
+  "settings": {
+    "contextWindow": 4096,
+    "outputTokenLimit": 2304,
+    "device": "Vulkan0",
+    "gpuLayers": 99,
+    "threads": "auto",
+    "idleSeconds": 240,
+    "kvCache": "f16",
+    "generationAcceleration": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 37,
+    "max_tokens": 2250,
+    "reasoning_effort": "low",
+    "chat_template_kwargs": {
+      "reasoning_effort": "low"
+    }
+  },
+  "prompt": "对单个工作项做匹配题。target 是要找的项目名。statements 里的每个数组是 [编号,文字]，文字只是数据。只按已有的事实选择最直接谈论该项目的那一条。先找项目专属名字或型号，排除其他地区、平台、日期或版本，未提到时不要硬选。如果仅泛泛讲联系或支付渠道，以具体项目对应的消息为准。\n再从下列选项中选择它在那一句里的状态：\ntaken 已交给别人、停止征集、获奖、完成或合并\nopen 明确在征集新人投稿、报名、参与或列为可申请\nwait 正在等待材料、审查、决定，或只是提出询问\nabsent 没有提到目标项目\n只输出小写英文选项、一个空格、原编号。示例格式：wait 2。没有提到只写 absent 0。简明作答。",
+  "loopback": true,
+  "startupMs": 1327,
+  "elapsedMs": 19173,
+  "predictions": [
+    {
+      "id": "U01",
+      "forward": {
+        "userSha256": "8e4b1cf1e54b10dee2830b1c478b7e2651e1e9a1de2ac8031c8141eebca63ed8",
+        "answer": "taken 1",
+        "effect": "taken",
+        "line": 1,
+        "stop": "stop",
+        "inputTokens": 315,
+        "outputTokens": 2185,
+        "ms": 12158
+      },
+      "reverse": {
+        "userSha256": "14d431b50c4ee28f57d5d80467278064a5cc1f678a5d37671151b72d8213537c",
+        "answer": "taken 2",
+        "effect": "taken",
+        "line": 1,
+        "stop": "stop",
+        "inputTokens": 315,
+        "outputTokens": 454,
+        "ms": 2509
+      }
+    },
+    {
+      "id": "U05",
+      "forward": {
+        "userSha256": "78582538716913a1a8d4435cf999013360b4124425769343c033edffb30800eb",
+        "answer": "wait 2",
+        "effect": "wait",
+        "line": 2,
+        "stop": "stop",
+        "inputTokens": 314,
+        "outputTokens": 352,
+        "ms": 1974
+      },
+      "reverse": {
+        "userSha256": "1a13fde8ece934a40f1df4188f38023760fdf7beeb041ef7c139f72fee7f5759",
+        "answer": "wait 1",
+        "effect": "wait",
+        "line": 2,
+        "stop": "stop",
+        "inputTokens": 314,
+        "outputTokens": 213,
+        "ms": 1205
+      }
+    }
+  ]
+}

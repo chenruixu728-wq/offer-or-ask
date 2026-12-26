@@ -1,5 +1,17 @@
 # 这笔钱，是谁开的价？
 
+[观看 2 分 14 秒演示](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [下载完整包](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [逐步复核](updates/docs/REVIEW.md)
+
+**同一条回复里，哪项还能接？** 维护者让抖音功能的原作者联系结算，又欢迎其他人提交快手版本。只看“10 元”就开工，很可能接错了任务。
+
+解压后打开 `updates/demo/updates.html`，点右上角「中文」。从抖音切换到快手，看高亮原句移到哪里。再点「试着导入两条旧决定」。头条那项已从等待日志变为合并，之前的「暂缓」会被跳过，另一条没变的决定仍会保留。
+
+![同一条回复里，快手仍接受投稿，抖音已有归属。正序和倒序指向同一句。](updates/docs/02-reverse-zh.png)
+
+在项目根目录执行 `node updates/check.mjs`，只需 Node 和 Python 即可核对留存的文件与 318 次模型输入、回答。开发样例 25 项，简单规则答对 24 项，模型两次均答对 21 项。另测 32 项，规则答对 11 项，模型两次均答对 24 项，6 项未能给出一致结论，另有 2 项两次都错。打开 `updates/challenge/updates.html` 可查 H14 和 H19。两批都很小，同一条回复下的多个项目也有关联，不能直接换算为真实接单成功率。
+
+## 初次筛选，先看谁在报价
+
 同样写着 100 美元，一条是投稿人希望拿到的报酬，一条要拿第一才有奖金，另一条则要求第一个交出合格成果。接单前，先看谁承诺付款、要过哪道验收、自己是否满足条件。
 
 [图文演示](docs/DEMO.md) · [下载完整包](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [复现实验](docs/RUN.md)

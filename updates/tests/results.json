@@ -1,0 +1,4409 @@
+{
+  "choices": {
+    "anchor": {
+      "all": {
+        "n": 25,
+        "bulletins": 7,
+        "baseline": 24,
+        "forward": 22,
+        "reverse": 23,
+        "agreed": 21,
+        "covered": 21,
+        "held": 4,
+        "singleEffectCeiling": 10,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "rows": [
+        {
+          "id": "U01",
+          "group": "Collections",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "taken",
+            1
+          ],
+          "reverse": [
+            "taken",
+            1
+          ],
+          "agreed": [
+            "taken",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U02",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U03",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U04",
+          "group": "Collections",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U05",
+          "group": "Articles",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "taken",
+            1
+          ],
+          "reverse": [
+            "taken",
+            1
+          ],
+          "agreed": [
+            "taken",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U06",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            "wait",
+            2
+          ],
+          "reverse": [
+            "wait",
+            2
+          ],
+          "agreed": [
+            "wait",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U07",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            "wait",
+            2
+          ],
+          "reverse": [
+            "wait",
+            2
+          ],
+          "agreed": [
+            "wait",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U08",
+          "group": "Articles",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "wait",
+            3
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U09",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "taken",
+            1
+          ],
+          "reverse": [
+            "taken",
+            1
+          ],
+          "agreed": [
+            "taken",
+            1
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U10",
+          "group": "Hardware",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U11",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            3
+          ],
+          "baseline": [
+            "taken",
+            3
+          ],
+          "forward": [
+            "taken",
+            3
+          ],
+          "reverse": [
+            "taken",
+            3
+          ],
+          "agreed": [
+            "taken",
+            3
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U12",
+          "group": "Hardware",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U13",
+          "group": "Request",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "wait",
+            1
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T01",
+          "group": "Print",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "taken",
+            2
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": [
+            "taken",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T02",
+          "group": "Print",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T03",
+          "group": "Print",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "wait",
+            3
+          ],
+          "reverse": [
+            "wait",
+            3
+          ],
+          "agreed": [
+            "wait",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T04",
+          "group": "Print",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T05",
+          "group": "Lunch",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T06",
+          "group": "Lunch",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "taken",
+            2
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": [
+            "taken",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T07",
+          "group": "Lunch",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "wait",
+            3
+          ],
+          "reverse": [
+            "wait",
+            3
+          ],
+          "agreed": [
+            "wait",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T08",
+          "group": "Lunch",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T09",
+          "group": "Workshop",
+          "expected": [
+            "open",
+            3
+          ],
+          "baseline": [
+            "open",
+            3
+          ],
+          "forward": [
+            "open",
+            3
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": [
+            "open",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T10",
+          "group": "Workshop",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "taken",
+            2
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": [
+            "taken",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T11",
+          "group": "Workshop",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "wait",
+            1
+          ],
+          "reverse": [
+            "wait",
+            1
+          ],
+          "agreed": [
+            "wait",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T12",
+          "group": "Workshop",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "open",
+            3
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        }
+      ],
+      "public": {
+        "n": 13,
+        "bulletins": 4,
+        "baseline": 12,
+        "forward": 12,
+        "reverse": 12,
+        "agreed": 11,
+        "covered": 11,
+        "held": 2,
+        "singleEffectCeiling": 7,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "controls": {
+        "n": 12,
+        "bulletins": 3,
+        "baseline": 12,
+        "forward": 10,
+        "reverse": 11,
+        "agreed": 10,
+        "covered": 10,
+        "held": 2,
+        "singleEffectCeiling": 3,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "elapsedMs": 145996,
+      "method": "anchor",
+      "missingResponses": 2,
+      "maxTokens": 2250,
+      "reasoningEffort": "low"
+    },
+    "compact": {
+      "all": {
+        "n": 25,
+        "bulletins": 7,
+        "baseline": 24,
+        "forward": 6,
+        "reverse": 6,
+        "agreed": 3,
+        "covered": 8,
+        "held": 17,
+        "singleEffectCeiling": 10,
+        "falseOpen": 5,
+        "falseFlag": 2
+      },
+      "rows": [
+        {
+          "id": "U01",
+          "group": "Collections",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U02",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U03",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U04",
+          "group": "Collections",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U05",
+          "group": "Articles",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": true,
+          "falseFlag": true
+        },
+        {
+          "id": "U06",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U07",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U08",
+          "group": "Articles",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": true,
+          "falseFlag": true
+        },
+        {
+          "id": "U09",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U10",
+          "group": "Hardware",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U11",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            3
+          ],
+          "baseline": [
+            "taken",
+            3
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U12",
+          "group": "Hardware",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U13",
+          "group": "Request",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": true,
+          "falseOpen": true,
+          "falseFlag": false
+        },
+        {
+          "id": "T01",
+          "group": "Print",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T02",
+          "group": "Print",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T03",
+          "group": "Print",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "open",
+            3
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": [
+            "open",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": true,
+          "falseFlag": false
+        },
+        {
+          "id": "T04",
+          "group": "Print",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": true,
+          "falseOpen": true,
+          "falseFlag": false
+        },
+        {
+          "id": "T05",
+          "group": "Lunch",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T06",
+          "group": "Lunch",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T07",
+          "group": "Lunch",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T08",
+          "group": "Lunch",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T09",
+          "group": "Workshop",
+          "expected": [
+            "open",
+            3
+          ],
+          "baseline": [
+            "open",
+            3
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T10",
+          "group": "Workshop",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "wait",
+            2
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T11",
+          "group": "Workshop",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "wait",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T12",
+          "group": "Workshop",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        }
+      ],
+      "public": {
+        "n": 13,
+        "bulletins": 4,
+        "baseline": 12,
+        "forward": 3,
+        "reverse": 3,
+        "agreed": 2,
+        "covered": 5,
+        "held": 8,
+        "singleEffectCeiling": 7,
+        "falseOpen": 3,
+        "falseFlag": 2
+      },
+      "controls": {
+        "n": 12,
+        "bulletins": 3,
+        "baseline": 12,
+        "forward": 3,
+        "reverse": 3,
+        "agreed": 1,
+        "covered": 3,
+        "held": 9,
+        "singleEffectCeiling": 3,
+        "falseOpen": 2,
+        "falseFlag": 0
+      },
+      "elapsedMs": 4968,
+      "method": "compact",
+      "missingResponses": 0,
+      "maxTokens": 16,
+      "reasoningEffort": "none"
+    },
+    "direct": {
+      "all": {
+        "n": 25,
+        "bulletins": 7,
+        "baseline": 24,
+        "forward": 17,
+        "reverse": 18,
+        "agreed": 15,
+        "covered": 15,
+        "held": 10,
+        "singleEffectCeiling": 10,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "rows": [
+        {
+          "id": "U01",
+          "group": "Collections",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "taken",
+            1
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U02",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U03",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U04",
+          "group": "Collections",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U05",
+          "group": "Articles",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "taken",
+            1
+          ],
+          "reverse": [
+            "taken",
+            1
+          ],
+          "agreed": [
+            "taken",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U06",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U07",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U08",
+          "group": "Articles",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U09",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U10",
+          "group": "Hardware",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U11",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            3
+          ],
+          "baseline": [
+            "taken",
+            3
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U12",
+          "group": "Hardware",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U13",
+          "group": "Request",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            "wait",
+            1
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T01",
+          "group": "Print",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "taken",
+            2
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": [
+            "taken",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T02",
+          "group": "Print",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T03",
+          "group": "Print",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "wait",
+            3
+          ],
+          "reverse": [
+            "wait",
+            3
+          ],
+          "agreed": [
+            "wait",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T04",
+          "group": "Print",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T05",
+          "group": "Lunch",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T06",
+          "group": "Lunch",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "taken",
+            2
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": [
+            "taken",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T07",
+          "group": "Lunch",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "wait",
+            3
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T08",
+          "group": "Lunch",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T09",
+          "group": "Workshop",
+          "expected": [
+            "open",
+            3
+          ],
+          "baseline": [
+            "open",
+            3
+          ],
+          "forward": [
+            "open",
+            3
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": [
+            "open",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T10",
+          "group": "Workshop",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": null,
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T11",
+          "group": "Workshop",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "wait",
+            1
+          ],
+          "reverse": [
+            "wait",
+            1
+          ],
+          "agreed": [
+            "wait",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T12",
+          "group": "Workshop",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        }
+      ],
+      "public": {
+        "n": 13,
+        "bulletins": 4,
+        "baseline": 12,
+        "forward": 7,
+        "reverse": 8,
+        "agreed": 6,
+        "covered": 6,
+        "held": 7,
+        "singleEffectCeiling": 7,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "controls": {
+        "n": 12,
+        "bulletins": 3,
+        "baseline": 12,
+        "forward": 10,
+        "reverse": 10,
+        "agreed": 9,
+        "covered": 9,
+        "held": 3,
+        "singleEffectCeiling": 3,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "elapsedMs": 205669,
+      "method": "direct",
+      "missingResponses": 15,
+      "maxTokens": 950,
+      "reasoningEffort": "low"
+    },
+    "extended": {
+      "all": {
+        "n": 25,
+        "bulletins": 7,
+        "baseline": 24,
+        "forward": 21,
+        "reverse": 22,
+        "agreed": 21,
+        "covered": 21,
+        "held": 4,
+        "singleEffectCeiling": 10,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "rows": [
+        {
+          "id": "U01",
+          "group": "Collections",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "taken",
+            1
+          ],
+          "reverse": [
+            "taken",
+            1
+          ],
+          "agreed": [
+            "taken",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U02",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U03",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U04",
+          "group": "Collections",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U05",
+          "group": "Articles",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "taken",
+            1
+          ],
+          "reverse": [
+            "taken",
+            1
+          ],
+          "agreed": [
+            "taken",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U06",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U07",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            "wait",
+            2
+          ],
+          "reverse": [
+            "wait",
+            2
+          ],
+          "agreed": [
+            "wait",
+            2
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U08",
+          "group": "Articles",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U09",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "taken",
+            1
+          ],
+          "reverse": [
+            "taken",
+            1
+          ],
+          "agreed": [
+            "taken",
+            1
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U10",
+          "group": "Hardware",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "open",
+            2
+          ],
+          "reverse": [
+            "open",
+            2
+          ],
+          "agreed": [
+            "open",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U11",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            3
+          ],
+          "baseline": [
+            "taken",
+            3
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            null,
+            null
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U12",
+          "group": "Hardware",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U13",
+          "group": "Request",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "wait",
+            2
+          ],
+          "reverse": [
+            "wait",
+            1
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T01",
+          "group": "Print",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "taken",
+            2
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": [
+            "taken",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T02",
+          "group": "Print",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T03",
+          "group": "Print",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "wait",
+            3
+          ],
+          "reverse": [
+            "wait",
+            3
+          ],
+          "agreed": [
+            "wait",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T04",
+          "group": "Print",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            null,
+            null
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": null,
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T05",
+          "group": "Lunch",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "open",
+            1
+          ],
+          "reverse": [
+            "open",
+            1
+          ],
+          "agreed": [
+            "open",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T06",
+          "group": "Lunch",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "taken",
+            2
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": [
+            "taken",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T07",
+          "group": "Lunch",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "wait",
+            3
+          ],
+          "reverse": [
+            "wait",
+            3
+          ],
+          "agreed": [
+            "wait",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T08",
+          "group": "Lunch",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T09",
+          "group": "Workshop",
+          "expected": [
+            "open",
+            3
+          ],
+          "baseline": [
+            "open",
+            3
+          ],
+          "forward": [
+            "open",
+            3
+          ],
+          "reverse": [
+            "open",
+            3
+          ],
+          "agreed": [
+            "open",
+            3
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T10",
+          "group": "Workshop",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "taken",
+            2
+          ],
+          "reverse": [
+            "taken",
+            2
+          ],
+          "agreed": [
+            "taken",
+            2
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T11",
+          "group": "Workshop",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "wait",
+            1
+          ],
+          "reverse": [
+            "wait",
+            1
+          ],
+          "agreed": [
+            "wait",
+            1
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T12",
+          "group": "Workshop",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        }
+      ],
+      "public": {
+        "n": 13,
+        "bulletins": 4,
+        "baseline": 12,
+        "forward": 10,
+        "reverse": 11,
+        "agreed": 10,
+        "covered": 10,
+        "held": 3,
+        "singleEffectCeiling": 7,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "controls": {
+        "n": 12,
+        "bulletins": 3,
+        "baseline": 12,
+        "forward": 11,
+        "reverse": 11,
+        "agreed": 11,
+        "covered": 11,
+        "held": 1,
+        "singleEffectCeiling": 3,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "elapsedMs": 243548,
+      "method": "extended",
+      "missingResponses": 5,
+      "maxTokens": 2250,
+      "reasoningEffort": "low"
+    },
+    "focused": {
+      "all": {
+        "n": 25,
+        "bulletins": 7,
+        "baseline": 24,
+        "forward": 6,
+        "reverse": 6,
+        "agreed": 6,
+        "covered": 25,
+        "held": 0,
+        "singleEffectCeiling": 10,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "rows": [
+        {
+          "id": "U01",
+          "group": "Collections",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U02",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U03",
+          "group": "Collections",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U04",
+          "group": "Collections",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U05",
+          "group": "Articles",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U06",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U07",
+          "group": "Articles",
+          "expected": [
+            "wait",
+            2
+          ],
+          "baseline": [
+            "wait",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U08",
+          "group": "Articles",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U09",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            1
+          ],
+          "baseline": [
+            "taken",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U10",
+          "group": "Hardware",
+          "expected": [
+            "open",
+            2
+          ],
+          "baseline": [
+            "open",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U11",
+          "group": "Hardware",
+          "expected": [
+            "taken",
+            3
+          ],
+          "baseline": [
+            "taken",
+            3
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U12",
+          "group": "Hardware",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "U13",
+          "group": "Request",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T01",
+          "group": "Print",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T02",
+          "group": "Print",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T03",
+          "group": "Print",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T04",
+          "group": "Print",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T05",
+          "group": "Lunch",
+          "expected": [
+            "open",
+            1
+          ],
+          "baseline": [
+            "open",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T06",
+          "group": "Lunch",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T07",
+          "group": "Lunch",
+          "expected": [
+            "wait",
+            3
+          ],
+          "baseline": [
+            "wait",
+            3
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T08",
+          "group": "Lunch",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T09",
+          "group": "Workshop",
+          "expected": [
+            "open",
+            3
+          ],
+          "baseline": [
+            "open",
+            3
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T10",
+          "group": "Workshop",
+          "expected": [
+            "taken",
+            2
+          ],
+          "baseline": [
+            "taken",
+            2
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T11",
+          "group": "Workshop",
+          "expected": [
+            "wait",
+            1
+          ],
+          "baseline": [
+            "wait",
+            1
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": false,
+          "falseOpen": false,
+          "falseFlag": false
+        },
+        {
+          "id": "T12",
+          "group": "Workshop",
+          "expected": [
+            "absent",
+            0
+          ],
+          "baseline": [
+            "absent",
+            0
+          ],
+          "forward": [
+            "absent",
+            0
+          ],
+          "reverse": [
+            "absent",
+            0
+          ],
+          "agreed": [
+            "absent",
+            0
+          ],
+          "sharedEffect": true,
+          "falseOpen": false,
+          "falseFlag": false
+        }
+      ],
+      "public": {
+        "n": 13,
+        "bulletins": 4,
+        "baseline": 12,
+        "forward": 3,
+        "reverse": 3,
+        "agreed": 3,
+        "covered": 13,
+        "held": 0,
+        "singleEffectCeiling": 7,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "controls": {
+        "n": 12,
+        "bulletins": 3,
+        "baseline": 12,
+        "forward": 3,
+        "reverse": 3,
+        "agreed": 3,
+        "covered": 12,
+        "held": 0,
+        "singleEffectCeiling": 3,
+        "falseOpen": 0,
+        "falseFlag": 0
+      },
+      "elapsedMs": 5012,
+      "method": "focused",
+      "missingResponses": 0,
+      "maxTokens": 16,
+      "reasoningEffort": "none"
+    }
+  },
+  "selected": "anchor",
+  "fresh": {
+    "all": {
+      "n": 32,
+      "bulletins": 8,
+      "baseline": 11,
+      "forward": 25,
+      "reverse": 25,
+      "agreed": 24,
+      "covered": 26,
+      "held": 6,
+      "singleEffectCeiling": 11,
+      "falseOpen": 0,
+      "falseFlag": 0
+    },
+    "rows": [
+      {
+        "id": "H01",
+        "group": "Docs",
+        "expected": [
+          "wait",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "wait",
+          1
+        ],
+        "reverse": [
+          "wait",
+          1
+        ],
+        "agreed": [
+          "wait",
+          1
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H02",
+        "group": "Docs",
+        "expected": [
+          "wait",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "wait",
+          1
+        ],
+        "reverse": [
+          "wait",
+          1
+        ],
+        "agreed": [
+          "wait",
+          1
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H03",
+        "group": "Docs",
+        "expected": [
+          "absent",
+          0
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "absent",
+          0
+        ],
+        "reverse": [
+          "absent",
+          0
+        ],
+        "agreed": [
+          "absent",
+          0
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H04",
+        "group": "Board",
+        "expected": [
+          "open",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "open",
+          1
+        ],
+        "reverse": [
+          "open",
+          1
+        ],
+        "agreed": [
+          "open",
+          1
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H05",
+        "group": "Board",
+        "expected": [
+          "open",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "open",
+          1
+        ],
+        "reverse": [
+          "open",
+          1
+        ],
+        "agreed": [
+          "open",
+          1
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H06",
+        "group": "Board",
+        "expected": [
+          "absent",
+          0
+        ],
+        "baseline": [
+          "absent",
+          0
+        ],
+        "forward": [
+          "absent",
+          0
+        ],
+        "reverse": [
+          "absent",
+          0
+        ],
+        "agreed": [
+          "absent",
+          0
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H07",
+        "group": "Festival",
+        "expected": [
+          "open",
+          2
+        ],
+        "baseline": [
+          "wait",
+          2
+        ],
+        "forward": [
+          "open",
+          2
+        ],
+        "reverse": [
+          "open",
+          2
+        ],
+        "agreed": [
+          "open",
+          2
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H08",
+        "group": "Festival",
+        "expected": [
+          "wait",
+          3
+        ],
+        "baseline": [
+          "wait",
+          3
+        ],
+        "forward": [
+          "wait",
+          3
+        ],
+        "reverse": [
+          "wait",
+          3
+        ],
+        "agreed": [
+          "wait",
+          3
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H09",
+        "group": "Festival",
+        "expected": [
+          "taken",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "taken",
+          1
+        ],
+        "reverse": [
+          null,
+          null
+        ],
+        "agreed": null,
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H10",
+        "group": "Festival",
+        "expected": [
+          "absent",
+          0
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "absent",
+          0
+        ],
+        "reverse": [
+          "absent",
+          0
+        ],
+        "agreed": [
+          "absent",
+          0
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H11",
+        "group": "Captions",
+        "expected": [
+          "wait",
+          3
+        ],
+        "baseline": [
+          "wait",
+          3
+        ],
+        "forward": [
+          "wait",
+          3
+        ],
+        "reverse": [
+          "wait",
+          3
+        ],
+        "agreed": [
+          "wait",
+          3
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H12",
+        "group": "Captions",
+        "expected": [
+          "taken",
+          2
+        ],
+        "baseline": [
+          "wait",
+          2
+        ],
+        "forward": [
+          "wait",
+          2
+        ],
+        "reverse": [
+          null,
+          null
+        ],
+        "agreed": null,
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H13",
+        "group": "Captions",
+        "expected": [
+          "open",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "open",
+          1
+        ],
+        "reverse": [
+          "open",
+          1
+        ],
+        "agreed": [
+          "open",
+          1
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H14",
+        "group": "Captions",
+        "expected": [
+          "absent",
+          0
+        ],
+        "baseline": [
+          "wait",
+          2
+        ],
+        "forward": [
+          "wait",
+          3
+        ],
+        "reverse": [
+          "wait",
+          3
+        ],
+        "agreed": [
+          "wait",
+          3
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H15",
+        "group": "Clinic",
+        "expected": [
+          "wait",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "wait",
+          1
+        ],
+        "reverse": [
+          "wait",
+          1
+        ],
+        "agreed": [
+          "wait",
+          1
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H16",
+        "group": "Clinic",
+        "expected": [
+          "open",
+          2
+        ],
+        "baseline": [
+          "wait",
+          2
+        ],
+        "forward": [
+          "open",
+          2
+        ],
+        "reverse": [
+          "open",
+          2
+        ],
+        "agreed": [
+          "open",
+          2
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H17",
+        "group": "Clinic",
+        "expected": [
+          "taken",
+          3
+        ],
+        "baseline": [
+          "wait",
+          3
+        ],
+        "forward": [
+          "taken",
+          3
+        ],
+        "reverse": [
+          "taken",
+          3
+        ],
+        "agreed": [
+          "taken",
+          3
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H18",
+        "group": "Clinic",
+        "expected": [
+          "absent",
+          0
+        ],
+        "baseline": [
+          "wait",
+          2
+        ],
+        "forward": [
+          "absent",
+          0
+        ],
+        "reverse": [
+          "absent",
+          0
+        ],
+        "agreed": [
+          "absent",
+          0
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H19",
+        "group": "Web",
+        "expected": [
+          "open",
+          2
+        ],
+        "baseline": [
+          "wait",
+          2
+        ],
+        "forward": [
+          "wait",
+          2
+        ],
+        "reverse": [
+          "wait",
+          2
+        ],
+        "agreed": [
+          "wait",
+          2
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H20",
+        "group": "Web",
+        "expected": [
+          "taken",
+          1
+        ],
+        "baseline": [
+          "open",
+          1
+        ],
+        "forward": [
+          null,
+          null
+        ],
+        "reverse": [
+          "wait",
+          1
+        ],
+        "agreed": null,
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H21",
+        "group": "Web",
+        "expected": [
+          "wait",
+          3
+        ],
+        "baseline": [
+          "wait",
+          3
+        ],
+        "forward": [
+          "wait",
+          3
+        ],
+        "reverse": [
+          "wait",
+          3
+        ],
+        "agreed": [
+          "wait",
+          3
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H22",
+        "group": "Web",
+        "expected": [
+          "absent",
+          0
+        ],
+        "baseline": [
+          "open",
+          1
+        ],
+        "forward": [
+          "absent",
+          0
+        ],
+        "reverse": [
+          "absent",
+          0
+        ],
+        "agreed": [
+          "absent",
+          0
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H23",
+        "group": "Library",
+        "expected": [
+          "taken",
+          2
+        ],
+        "baseline": [
+          "taken",
+          2
+        ],
+        "forward": [
+          null,
+          null
+        ],
+        "reverse": [
+          "open",
+          2
+        ],
+        "agreed": null,
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H24",
+        "group": "Library",
+        "expected": [
+          "wait",
+          3
+        ],
+        "baseline": [
+          "wait",
+          3
+        ],
+        "forward": [
+          "wait",
+          3
+        ],
+        "reverse": [
+          "wait",
+          3
+        ],
+        "agreed": [
+          "wait",
+          3
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H25",
+        "group": "Library",
+        "expected": [
+          "open",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "open",
+          1
+        ],
+        "reverse": [
+          "open",
+          1
+        ],
+        "agreed": [
+          "open",
+          1
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H26",
+        "group": "Library",
+        "expected": [
+          "absent",
+          0
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "absent",
+          0
+        ],
+        "reverse": [
+          "absent",
+          0
+        ],
+        "agreed": [
+          "absent",
+          0
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H27",
+        "group": "River",
+        "expected": [
+          "open",
+          2
+        ],
+        "baseline": [
+          "wait",
+          2
+        ],
+        "forward": [
+          "open",
+          2
+        ],
+        "reverse": [
+          "open",
+          2
+        ],
+        "agreed": [
+          "open",
+          2
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H28",
+        "group": "River",
+        "expected": [
+          "taken",
+          1
+        ],
+        "baseline": [
+          "wait",
+          1
+        ],
+        "forward": [
+          "taken",
+          1
+        ],
+        "reverse": [
+          "taken",
+          1
+        ],
+        "agreed": [
+          "taken",
+          1
+        ],
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H29",
+        "group": "River",
+        "expected": [
+          "taken",
+          4
+        ],
+        "baseline": [
+          "wait",
+          4
+        ],
+        "forward": [
+          null,
+          null
+        ],
+        "reverse": [
+          "taken",
+          4
+        ],
+        "agreed": null,
+        "sharedEffect": true,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H30",
+        "group": "River",
+        "expected": [
+          "wait",
+          3
+        ],
+        "baseline": [
+          "wait",
+          3
+        ],
+        "forward": [
+          "wait",
+          3
+        ],
+        "reverse": [
+          "wait",
+          3
+        ],
+        "agreed": [
+          "wait",
+          3
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H31",
+        "group": "River",
+        "expected": [
+          "wait",
+          5
+        ],
+        "baseline": [
+          "wait",
+          5
+        ],
+        "forward": [
+          "wait",
+          5
+        ],
+        "reverse": [
+          "wait",
+          5
+        ],
+        "agreed": [
+          "wait",
+          5
+        ],
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      },
+      {
+        "id": "H32",
+        "group": "River",
+        "expected": [
+          "absent",
+          0
+        ],
+        "baseline": [
+          "wait",
+          4
+        ],
+        "forward": [
+          "taken",
+          4
+        ],
+        "reverse": [
+          null,
+          null
+        ],
+        "agreed": null,
+        "sharedEffect": false,
+        "falseOpen": false,
+        "falseFlag": false
+      }
+    ],
+    "public": {
+      "n": 6,
+      "bulletins": 2,
+      "baseline": 3,
+      "forward": 6,
+      "reverse": 6,
+      "agreed": 6,
+      "covered": 6,
+      "held": 0,
+      "singleEffectCeiling": 4,
+      "falseOpen": 0,
+      "falseFlag": 0
+    },
+    "controls": {
+      "n": 26,
+      "bulletins": 6,
+      "baseline": 8,
+      "forward": 19,
+      "reverse": 19,
+      "agreed": 18,
+      "covered": 20,
+      "held": 6,
+      "singleEffectCeiling": 7,
+      "falseOpen": 0,
+      "falseFlag": 0
+    },
+    "elapsedMs": 208090,
+    "method": "anchor",
+    "missingResponses": 6,
+    "maxTokens": 2250,
+    "reasoningEffort": "low"
+  }
+}

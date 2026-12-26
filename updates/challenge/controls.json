@@ -1,0 +1,9 @@
+{
+  "emptyExport": "empty.csv is empty.",
+  "changedInput": "The input or execution contract changed while awaiting approval.",
+  "outputsOnChangedInput": 0,
+  "damagedCSV": {
+    "harnessStructure": "accepted",
+    "independentFields": "rejected"
+  }
+}

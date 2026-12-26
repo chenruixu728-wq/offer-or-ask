@@ -24,6 +24,11 @@ button:disabled{opacity:.48;cursor:default}button.primary{background:var(--deep)
 button.primary:not(:disabled):hover{background:var(--green);color:white}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b57024;outline-offset:2px}
 [hidden]{display:none!important}
+#example{display:inline-block;color:var(--green);background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;padding:0 4px 0 0;min-height:24px;font-size:13px}
+#past{margin-top:13px;padding:11px 13px;border:1px solid #e6cd93;border-radius:9px;background:#fff5da;color:#68491b;font-size:14px;line-height:1.55}
+#past a{font-weight:650;color:#70410f;text-underline-offset:3px}
+#past .small{margin-top:3px;color:#79552c}
+.lead{max-width:810px}
 h1,h2,h3,p,button,code,small,.wrap{overflow-wrap:anywhere}
 header{background:var(--deep);color:white}
 .bar,main,.foot{width:min(1324px,94%);margin:auto}
@@ -54,7 +59,7 @@ h1{font:normal clamp(2rem,3.1vw,2.95rem)/1.1 var(--serif);letter-spacing:-1.6px}
 #count{font-variant-numeric:tabular-nums}
 input,select{width:100%;min-width:0;border:1px solid #cbd5cc;background:white;border-radius:8px;padding:8px 10px;font-size:14px}
 input::placeholder{color:#63736d}
-#queue{padding:6px;overflow:auto;max-height:min(60vh,612px);scrollbar-width:thin;scrollbar-color:#c0cec1 transparent}
+#queue{padding:6px;overflow:auto;max-height:min(55vh,562px);scrollbar-width:thin;scrollbar-color:#c0cec1 transparent}
 .pick{border-color:transparent;border-radius:9px;display:block;width:100%;text-align:left;padding:10px 12px;background:transparent}
 .pick .itemName{font-weight:600;font-size:14px;display:block;margin:4px 0 1px;line-height:1.4}
 .pick .tiny{font-size:11px}.pick .label{font-size:12px;line-height:1.3;color:var(--sub);font-weight:500}
@@ -116,6 +121,19 @@ footer{justify-content:space-between;align-items:flex-start;gap:18px;padding:18p
 @media(max-width:790px){.grid{display:block}.side{position:static;margin-bottom:12px}.bar,main,.foot{width:94%}#queue{display:flex;max-height:none;gap:4px;overflow-x:auto;scroll-snap-type:x proximity}.pick{width:185px;flex:0 0 185px;scroll-snap-align:start}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px;gap:7px}.filters .short{grid-column:1/-1}.filters select,.filters input{font-size:14px;padding:6px}.bar{flex-wrap:wrap;gap:9px}.tools{gap:5px}.tools button{font-size:12px;min-height:32px;padding:7px 9px}.heading{align-items:flex-start;gap:12px;flex-direction:column}.stats{gap:19px}.stat{display:flex;align-items:center;gap:7px;padding:0;border:none;font-size:12px}.stat strong{font-size:19px}.logotype{font-size:21px}.brand-square{width:30px;height:30px}.focus-title{gap:8px}.focus-title>div:first-child{flex:1;min-width:0}.statement{gap:8px;padding:9px 8px}.sentence{font-size:14px}.readings{gap:5px}.readout{font-size:12px}.sibling{padding:9px}h1{font-size:30px;letter-spacing:-1px}.actions a{margin-left:0}.tabs button{min-height:31px}#detail dl{display:block}#detail dd{margin:3px 0 10px}}
 @media(max-width:450px){.bar{display:block}.tools{margin-top:10px;gap:4px;justify-content:space-between}.tools button{padding:7px 7px}.heading{margin-top:14px}.lead{font-size:13px}.stats{gap:12px;flex-wrap:wrap}.stat{gap:5px}.inside,.decision{padding:13px}.stepper button{width:34px;min-width:34px}.focus-title{align-items:flex-start}.sibling .name{font-size:13px}.sibling .tiny{display:none}.sibling .tag{font-size:11px}.statement{grid-template-columns:23px 1fr}.statement .num{width:22px;height:23px;line-height:23px}.tabs{width:100%}.tabs button{flex:1}.actions button,.actions a{flex:1 1 43%}#where{display:none}#queue{padding:4px}.pick{width:166px;flex-basis:166px}.pick .itemName{font-size:13px}footer{gap:8px}}
 @media print{header,.side,.tools,.tabs,.stepper,#banner,footer,.actions,details{display:none!important}.grid{display:block}.paper{border:0;box-shadow:none}.inside,main,.decision{width:100%;padding-inline:0}.heading{display:block}.stats{margin-top:15px}#desk{overflow:visible}.statement{break-inside:avoid}}
+.maker{background:#f6f9f3;border-top:1px solid var(--rule);padding:9px 14px}
+.maker button{min-height:34px;color:var(--green);background:transparent;border:0;padding:4px 0;display:flex;width:100%}
+dialog{max-width:min(700px,96vw);width:100%;border:1px solid var(--rule);border-radius:16px;background:var(--paper);color:var(--ink);padding:20px 24px;max-height:94vh;box-shadow:0 16px 80px #102e2444}
+dialog::backdrop{background:#0a211da8}
+dialog h2{font-size:21px;letter-spacing:-.4px}
+dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog label{display:block;margin:10px 0 3px;font-weight:600;font-size:13px}
+dialog .small{margin:7px 0}
+dialog input,dialog textarea,dialog select{font:14px/1.5 var(--sans);padding:7px 10px}
+dialog textarea{width:100%;max-width:100%;resize:vertical;border:1px solid #cbd5cc;border-radius:8px;background:white;color:var(--ink);display:block}
+dialog code{display:block;overflow-wrap:anywhere;letter-spacing:0;background:#f0f3ee;padding:9px 12px;border-radius:7px;margin:6px 0 12px;color:var(--deep)}
+#formAlert{color:var(--rust);font-size:13px;margin:8px 0}
+@media(max-width:790px){.maker{padding:0 10px}.maker button{min-height:32px}dialog{padding:12px}dialog .row{grid-template-columns:1fr;gap:0}dialog label{margin-top:7px}dialog input,dialog textarea,dialog select{font-size:16px}}
 </style>
 </head>
 <body>
@@ -124,7 +142,7 @@ footer{justify-content:space-between;align-items:flex-start;gap:18px;padding:18p
  <div class="tools"><button id="locale">中文</button><button id="load"></button><input hidden type="file" id="file" accept=".json,application/json"><button id="csv"></button><button id="save" class="save"></button></div>
 </div></header>
 <main>
- <div class="heading"><div><h1 id="hero"></h1><p class="lead" id="intro"></p></div><div class="stats" id="stats"></div></div>
+ <div class="heading"><div><h1 id="hero"></h1><p class="lead"><span id="intro"></span> <button id="example" hidden></button></p></div><div class="stats" id="stats"></div></div>
  <div id="banner" role="status" hidden><span id="message"></span><button id="close" aria-label="Dismiss">✕</button></div>
  <div class="grid">
   <aside class="side paper">
@@ -134,6 +152,7 @@ footer{justify-content:space-between;align-items:flex-start;gap:18px;padding:18p
    </div>
    <div id="queue"></div>
    <div id="empty" hidden><span id="emptyMsg"></span><button id="reset"></button></div>
+   <div class="maker"><button id="prepare"></button></div>
   </aside>
   <div>
    <article class="paper" id="desk">
@@ -143,6 +162,7 @@ footer{justify-content:space-between;align-items:flex-start;gap:18px;padding:18p
       <div class="stepper"><span id="where"></span><button id="prev">←</button><button id="next">→</button></div>
      </div>
      <div id="siblings" class="siblings"></div>
+     <div id="past" hidden></div>
      <section class="biz">
       <div class="short source-head"><div><h3 id="sourceTitle"></h3><div class="small wrap" id="byline"></div></div>
        <div class="tabs"><button id="normal"></button><button id="flipped"></button></div>
@@ -162,8 +182,25 @@ footer{justify-content:space-between;align-items:flex-start;gap:18px;padding:18p
  </div>
  <footer><span id="footNote"></span><span>Local · Spark-X2.6-1.7B · SparkACEHarness</span></footer>
 </main>
+<dialog id="editor" aria-labelledby="editTitle">
+ <div class="short"><h2 id="editTitle"></h2><button id="dismiss">✕</button></div>
+ <p id="editInfo" class="small"></p>
+ <div class="row">
+  <div><label for="noteID" id="nameHead"></label><input id="noteID" maxlength="32" spellcheck="false" autocomplete="off"></div>
+  <div><label for="when" id="whenHead"></label><input type="datetime-local" step="1" id="when"></div>
+ </div>
+ <label for="sourceLink" id="linkHead"></label><input id="sourceLink" maxlength="350" spellcheck="false" autocomplete="off" placeholder="https://github.com/…/issues/…">
+ <label for="role" id="roleHead"></label>
+ <select id="role"><option value="other" id="other"></option><option value="publisher" id="verified"></option></select>
+ <label for="sentences" id="lineHead"></label><textarea id="sentences" rows="4" spellcheck="false"></textarea>
+ <label for="targets" id="itemHead"></label><textarea id="targets" rows="3" spellcheck="false"></textarea>
+ <p id="format" class="small"></p><p id="formAlert" role="alert"></p>
+ <code>node updates/run.mjs live bulletin.json runs/my-update</code>
+ <div class="short"><button id="newNote"></button><button class="primary" id="build"></button></div>
+</dialog>
 <noscript>Enable JavaScript to read this local report, or open queue.csv alongside it.</noscript>
 <script id="data" type="application/json">__UPDATES_JSON__</script>
+<script id="example-data" type="application/json">{"sourceSha256":"b27edebc2f329f4e6c65b42318178e8486e1f18094575074dc233d4e72fac4d5","laterKey":"e7f53d9b974fa6e9252d90636fcd188ec96ca53f5c4117ac2d56e5394fd919f3","source":"https://github.com/hanliang97/MatrixMedia/issues/92#issuecomment-7609947355","line":"头条文章发布等其他平台还在等作者补充实机运行日志，合并后再结算。","sample":{"format":"offer-or-ask/decisions/v1","records":[{"id":"U01","review_key":"fccff5bd4f810f1a672df2fcf62c44d01eec550bf9e777e94534f1eef5f3968e","action":"skip"},{"id":"U05","review_key":"06b5d03bd74fc09837e5a0f0e22c505ff82cf8f5bc67d5876c20b6e1e4bfbb0e","action":"wait"}]}}</script>
 <script id="review-state">
 'use strict';
 const choices=['check','ask','wait','skip'];
@@ -238,6 +275,9 @@ const examples=new Map(Object.entries({
   "菜名校对": "Proofreading dish names",
   "门头摄影": "Storefront photos"
 }));
+const earlier=JSON.parse($('example-data').textContent);
+const isDemo=meta.sourceSha256===earlier.sourceSha256 && rows.find(r=>r.id==='U05')?.review_key===earlier.laterKey;
+let showPast=false;
 const params=new URLSearchParams(location.hash.slice(1));
 let lang=params.get('lang')==='zh'?'zh':'en',flip=false,decisions=new Map();
 let current=rows.find(r=>r.id===params.get('id'))||rows[0];
@@ -280,7 +320,9 @@ const filters=()=>[
  ['chosen',say('My decisions','我已选择'),r=>decisions.has(r.id)],
  ['todo',say('No decision yet','我还没选'),r=>!decisions.has(r.id)]];
 function chip(r){
-  return el('span','tag '+(r.effect??'invalid'),label(r.effect)+(r.line?' · L'+r.line:''));
+  const caution=r.effect==='open'&&r.next_check!=='recheck';
+  return el('span','tag '+(caution?'writer':r.effect??'invalid'),
+    (caution?route(r.next_check):label(r.effect))+(r.line?' · L'+r.line:''));
 }
 function makeStats(){
   const box=$('stats');box.replaceChildren();
@@ -290,15 +332,17 @@ function makeStats(){
   }
 }
 function renderLabels(){
+  draftLabels();
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   const labels={
     sectionName:say('Update desk','进展复核'),
     hero:say('Which job is still open?','同一条回复，哪项还能接？'),
-    intro:say('Pick a job. Compare two readings of the same note, then choose your next step.','点选工作项，对照同一条消息的两次阅读结果，再决定下一步。'),
+    intro:say('Compare two readings of the same note. Choose your next step.','选一项工作，对照两次阅读结果，再决定下一步。'),
+    example:say('Try two older decisions →','试着导入两条旧决定 →'),
     locale:say('中文','English'),load:say('Load choices','导入选择'),save:say('Save choices','保存选择'),
     queueTitle:say('Watchlist','跟踪清单'),emptyMsg:say('No matching items.','没有匹配的工作项。'),
     reset:say('Show all','查看全部'),normal:say('Original order','原顺序'),
-    flipped:say('Reverse order','逆序'),sourceTitle:say('Evidence in the note','消息依据'),
+    flipped:say('Reverse order','逆序'),sourceTitle:isDemo?say('Evidence in the paraphrase','消息依据（转述）'):say('Evidence in the note','消息依据'),
     decisionTitle:say('My next step','我的下一步'),
     privacy:say('Choices stay in this tab until saved. Reload a saved JSON file to reuse matching decisions.','选择仅留在本页。请先保存 JSON，再导入到后续报告中复用仍匹配的选择。'),
     detailTitle:say('Local run details & review key','查看本地运行明细和复核标识'),
@@ -416,6 +460,14 @@ function refresh(scroll=true){
   if(!view.length)return;
   const r=current,j=view.indexOf(r);
   text('index',r.id+' / '+r.group);
+  $('example').hidden=!isDemo;
+  $('past').hidden=!(isDemo&&showPast&&r.id==='U05');
+  if(!$('past').hidden){
+    const oldLink=el('a','',say('11 Dec · Earlier reply ↗','12 月 11 日 · 较早回复 ↗'));
+    oldLink.href=earlier.source;oldLink.target='_blank';oldLink.rel='noopener noreferrer';
+    $('past').replaceChildren(oldLink,document.createTextNode('  '+earlier.line),
+      el('p','small',say('The author still owed a run log. Two days later #99 was merged. The sample “Wait” choice no longer matches this item.','两天后 #99 已合并。示例里原先的「暂缓」决定已失效，请重新判断。')));
+  }
   text('route',route(r.next_check));$('route').className='tag '+r.next_check;
   text('focus',latin(r.focus));text('translation',latin(r.focus)!==r.focus?r.focus:'');
   text('where',(j+1)+' / '+view.length);
@@ -440,25 +492,100 @@ function download(filename,content,type){
   const a=el('a');a.href=url;a.download=filename;document.body.append(a);
   a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
 }
+function draftLabels(){
+  const labels={
+    prepare:say('+ Prepare another note','＋ 准备下一条消息'),
+    editTitle:say('Prepare a local input','准备本地输入文件'),
+    editInfo:say('Edit a copy of the selected note, or start blank. Only this note will be saved. Verify its date and writer again.',
+      '编辑当前消息的副本，或新建空白消息。只下载这一条，请重新核实时间和发言人。'),
+    nameHead:say('Note ID','消息编号'),whenHead:say('Source date and time · UTC','来源时间 · UTC'),
+    linkHead:say('GitHub issue or PR link · leave blank to practise','GitHub 议题或 PR 链接 · 留空为练习'),
+    roleHead:say('Who wrote the update?','这条消息是谁发的？'),
+    other:say('Contributor or uncertain','投稿者或不确定'),
+    verified:say('I verified the publisher','我确认是发包方'),
+    lineHead:say('Statements · one per line, 2 to 6 lines','原句 · 每行一句，共 2–6 句'),
+    itemHead:say('Work items · one ID and name per line, e.g. A1 Kuaishou','工作项 · 每行填写编号、空格、名称，如 A1 快手合集'),
+    format:say('Keep IDs stable to compare decisions. Save the JSON in the project root. With Spark and the Harness installed, run this command in a terminal. Choose a fresh output directory.',
+      '沿用原编号即可复核旧选择。将 JSON 放在项目根目录，按文档安装 Spark 和 Harness 后，在终端运行下方命令。每次使用新输出目录。'),
+    newNote:say('Start blank','新建空白消息'),build:say('Download bulletin.json','下载 bulletin.json')
+  };
+  for(const [key,line] of Object.entries(labels))text(key,line);
+  $('dismiss').setAttribute('aria-label',say('Close','关闭'));
+}
+function fillDraft(r){
+  const when=r?r.as_of_utc:new Date().toISOString();
+  $('when').value=when.slice(0,19);$('role').value='other';
+  $('noteID').value=r?r.group:'Note1';$('sourceLink').value=r?r.source:'';
+  $('sentences').value=r?groups[r.group].join('\n'):'';
+  $('targets').value=r?rows.filter(x=>x.group===r.group).map(t=>t.id+' '+t.focus).join('\n'):'';
+  text('formAlert','');
+}
+function draft(){
+  const requireField=(ok,id,en,zh)=>{
+    if(!ok){$(id).focus();throw Error(say(en,zh))}
+  };
+  const id=$('noteID').value.trim(),url=$('sourceLink').value.trim(),when=$('when').value;
+  const good=s=>/^[A-Za-z0-9_-]{1,32}$/.test(s);
+  requireField(good(id),'noteID','Use 1–32 letters A–Z, digits, _ or - for an ID.','编号请用 1–32 位英文字母、数字、下划线或短横线。');
+  requireField(/^[0-9]{4}-/.test(when)&&!Number.isNaN(Date.parse(when+'Z')),'when','Select a UTC date and time.','请选择 UTC 日期和时间。');
+  const at=new Date(when+'Z').toISOString().slice(0,19)+'Z';
+  requireField(!url||(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:issues|pull)\/[1-9]\d*(?:#(?:issuecomment|discussion_r)-?\d+)?$/.test(url)&&new URL(url).href===url),
+    'sourceLink','Use the full GitHub issue, pull request or comment URL, or leave it blank.','请填 GitHub 议题、PR 或评论的完整链接，或留空。');
+  const size=s=>new TextEncoder().encode(s).length;
+  const short=(s,n)=>s&&size(s)<=n&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\ud800-\udfff]/u.test(s);
+  const list=id=>$(id).value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const lines=list('sentences');
+  requireField(lines.length>=2&&lines.length<=6&&new Set(lines).size===lines.length&&
+    lines.every(s=>short(s,400))&&size(lines.join(''))<=1600,'sentences',
+    'Use 2–6 distinct plain statements. Limit 400 UTF-8 bytes each and 1,600 in total.',
+    '请填 2–6 条不同的纯文本，每条最多 400 个 UTF-8 字节，总计最多 1,600 字节。');
+  const seen=new Set();
+  const targets=list('targets').map(s=>{
+    const m=/^(\S+)\s+(.+)$/.exec(s);
+    requireField(m&&good(m[1])&&!seen.has(m[1])&&short(m[2],180),'targets',
+      'Give each item a unique short ID, then a space and up to 180 UTF-8 bytes of text.',
+      '每行用唯一编号、空格和不超过 180 个 UTF-8 字节的项目名称。');
+    seen.add(m[1]);return {id:m[1],focus:m[2]};
+  });
+  requireField(targets.length&&targets.length<=120,'targets','Use 1–120 work items.','请填 1–120 个工作项。');
+  return [{id,role:$('role').value,at,url,lines,targets}];
+}
+$('prepare').onclick=()=>{draftLabels();fillDraft(current);$('editor').showModal()};
+$('newNote').onclick=()=>{fillDraft(null);$('sentences').focus()};
+$('dismiss').onclick=()=>$('editor').close();
+$('build').onclick=()=>{
+  try{
+    const obj=draft();
+    download('bulletin.json',JSON.stringify(obj,null,2)+'\n','application/json');
+    text('formAlert',say('Input prepared. This report still shows the previous run.','输入文件已生成，本页仍显示上次运行结果。'));
+  }catch(e){text('formAlert',e.message)}
+};
 function notice(fn,warn=false){
   showBanner=fn;text('message',fn());$('banner').classList.toggle('warning',warn);
   $('banner').hidden=false;
 }
+function applySaved(imported){
+  const result=mergeChoices(rows,decisions,imported);
+  decisions=result.decisions;
+  const brief=ids=>ids.length?' ('+ids.slice(0,6).join(', ')+(ids.length>6?'…':'')+')':'';
+  const {retained,stale,conflict,unknown}=result;
+  if(isDemo&&stale.includes('U05')&&imported.records.some(r=>r.id==='U05'&&r.review_key===earlier.sample.records[1].review_key)){
+    showPast=true;clearFilters();current=rows.find(r=>r.id==='U05');flip=false;
+  }
+  notice(()=>[
+    say('Applied ','已复用 ')+retained.length+brief(retained),
+    say('changed and skipped ','已变化，跳过 ')+stale.length+brief(stale),
+    say('current choices kept ','保留当前选择 ')+conflict.length+brief(conflict),
+    say('unknown IDs ','未找到 ')+unknown.length+brief(unknown)
+  ].join(' · '),Boolean(stale.length+conflict.length+unknown.length));
+  refresh();
+}
+$('example').onclick=()=>{if(isDemo)applySaved(earlier.sample)};
 async function loadFile(file){
   try{
     if(!file||file.size>65536)throw Error('File size');
     const imported=JSON.parse(await file.text());
-    const result=mergeChoices(rows,decisions,imported);
-    decisions=result.decisions;
-    const brief=ids=>ids.length?' ('+ids.slice(0,6).join(', ')+(ids.length>6?'…':'')+')':'';
-    const {retained,stale,conflict,unknown}=result;
-    notice(()=>[
-      say('Applied ','已复用 ')+retained.length+brief(retained),
-      say('changed and skipped ','已变化，跳过 ')+stale.length+brief(stale),
-      say('current choices kept ','保留当前选择 ')+conflict.length+brief(conflict),
-      say('unknown IDs ','未找到 ')+unknown.length+brief(unknown)
-    ].join(' · '),Boolean(stale.length+conflict.length+unknown.length));
-    refresh();
+    applySaved(imported);
   }catch(e){notice(()=>say('Could not read this saved choices file. Your decisions are unchanged.',
       '无法读取这份选择文件，请导入本页保存的 JSON。已有选择未变。'),true)}
 }

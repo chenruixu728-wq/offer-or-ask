@@ -1,0 +1,1310 @@
+{
+  "version": 1,
+  "groups": {
+    "Docs": [
+      "A contributor proposes a $50 Simplified Chinese translation of the getting-started guide and the why-this-matters page. They need written approval.",
+      "The contributor also asks if PayPal can be used before they submit a pull request."
+    ],
+    "Board": [
+      "A bounty of 200 NIS invites a performance leaderboard for faster-whisper and whisper.cpp.",
+      "The measurements should use the existing evaluation sets and cover consumer and data center GPUs."
+    ],
+    "Festival": [
+      "夜场海报撤回征集了，来稿再好也没法加印。",
+      "午场海报的 300 元预算没变，今天还可以把作品发来。",
+      "儿童场海报要等场地方点头，眼下请先别开工。"
+    ],
+    "Captions": [
+      "No one has the Spanish captions yet. Send us a sample if you want that slot.",
+      "We have an editor for the Spanish audio description, so no further pitches for that job, please.",
+      "We cannot commission the French captions before the consent forms come back."
+    ],
+    "Clinic": [
+      "门诊一楼导视的底稿发到了，但预算还得财务批复。",
+      "门诊二楼导视一份 500 元，欢迎新的设计师发方案。",
+      "门诊三楼导视那笔 500 元是结给上周交稿的设计师的。"
+    ],
+    "Web": [
+      "The mobile download screen is no longer open to applicants. It is in the last build.",
+      "For the desktop download screen we still need a designer. Please send a quote.",
+      "The tablet download screen depends on a decision from the client.",
+      "The budget for this release covers all three screen sizes."
+    ],
+    "Library": [
+      "我是上次投过稿的读者。听说北馆的亲子导览折页还可以投稿。",
+      "南馆的亲子导览折页听说人已经找好了。",
+      "西馆的亲子导览折页还没有拿到审批。"
+    ],
+    "River": [
+      "No more bids for the west bank audio tour, please. The museum picked a local producer.",
+      "For the east bank audio tour, the museum is taking offers again after a cancellation.",
+      "The river crossing soundscape still needs a decision on rights.",
+      "The $90 award covers the dockside map that was delivered in May.",
+      "The island audio tour remains on ice until the trail reopens."
+    ]
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "group": "Docs",
+      "focus": "Simplified Chinese getting-started guide",
+      "as_of_utc": "2026-12-24T11:38:06Z",
+      "source_role": "other",
+      "practice": false,
+      "next_check": "writer",
+      "effect": "wait",
+      "line": 1,
+      "source_sentence": "A contributor proposes a $50 Simplified Chinese translation of the getting-started guide and the why-this-matters page. They need written approval.",
+      "forward": "wait 1",
+      "reverse": "wait 2",
+      "source": "https://github.com/liana-banyan/librarian-mcp/issues/68",
+      "review_key": "960c6891c620d14306a28fac0c68b0685ea61890f2dba62677fff808d05c26c1",
+      "reads": [
+        {
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "ms": 4514,
+          "inputTokens": 326,
+          "outputTokens": 812,
+          "userSha256": "0217145e20976679600c4773dbad75d12899f05a9f079177b2484e0b8c2e5ceb"
+        },
+        {
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "ms": 4838,
+          "inputTokens": 326,
+          "outputTokens": 880,
+          "userSha256": "2f085c519c90c4440cba28036175c6fa655a03b10a2ef6f159e61b00b28da539"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "group": "Docs",
+      "focus": "Simplified Chinese why-this-matters page",
+      "as_of_utc": "2026-12-24T11:38:06Z",
+      "source_role": "other",
+      "practice": false,
+      "next_check": "writer",
+      "effect": "wait",
+      "line": 1,
+      "source_sentence": "A contributor proposes a $50 Simplified Chinese translation of the getting-started guide and the why-this-matters page. They need written approval.",
+      "forward": "wait 1",
+      "reverse": "wait 2",
+      "source": "https://github.com/liana-banyan/librarian-mcp/issues/68",
+      "review_key": "6326f290116be88c1135d6c4eaac682d2ba8b2280a85d83bbc772a67811a7301",
+      "reads": [
+        {
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "ms": 5066,
+          "inputTokens": 329,
+          "outputTokens": 916,
+          "userSha256": "c230bd7e11eadf96331a4e10cdaa692c433dedcb7a27852a2bf84a8f16ce86e7"
+        },
+        {
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "ms": 1356,
+          "inputTokens": 329,
+          "outputTokens": 235,
+          "userSha256": "5da13570288e0fbc11e9042103a35c57fd14a515a99bae7a5dc8c316bf7ea0bb"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "group": "Docs",
+      "focus": "Simplified Chinese installation video",
+      "as_of_utc": "2026-12-24T11:38:06Z",
+      "source_role": "other",
+      "practice": false,
+      "next_check": "writer",
+      "effect": "absent",
+      "line": 0,
+      "source_sentence": "",
+      "forward": "absent 0",
+      "reverse": "absent 0",
+      "source": "https://github.com/liana-banyan/librarian-mcp/issues/68",
+      "review_key": "19b3eb9b626cfe91943024e81e7340f834a8add8b0641dfb94f497711f33420b",
+      "reads": [
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 1102,
+          "inputTokens": 324,
+          "outputTokens": 193,
+          "userSha256": "aaef9b1d7cdd4a73823c659fab7d97532974f6259ab66b7de389e39b8fa5c286"
+        },
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 4027,
+          "inputTokens": 324,
+          "outputTokens": 728,
+          "userSha256": "348d73ff17f6d07f664f1b9ed4e7446bc722ac9d41bb9dfe249fd2866971d5f1"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "group": "Board",
+      "focus": "faster-whisper leaderboard",
+      "as_of_utc": "2025-11-17T09:47:45Z",
+      "source_role": "publisher",
+      "practice": false,
+      "next_check": "recheck",
+      "effect": "open",
+      "line": 1,
+      "source_sentence": "A bounty of 200 NIS invites a performance leaderboard for faster-whisper and whisper.cpp.",
+      "forward": "open 1",
+      "reverse": "open 2",
+      "source": "https://github.com/ivrit-ai/asr-training/issues/21",
+      "review_key": "78c06b4acc98d4a0e5127865aced9c7e2e1b709aea59ae1be6141ee6bd147f0b",
+      "reads": [
+        {
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "ms": 3067,
+          "inputTokens": 317,
+          "outputTokens": 559,
+          "userSha256": "6e3fb2b9f15374e7f035ce470145e8e9edf0ef4840b9786848833cdfbe935840"
+        },
+        {
+          "answer": "open 2",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "ms": 4608,
+          "inputTokens": 317,
+          "outputTokens": 838,
+          "userSha256": "25d14a746d661bc36561fecd5650a09df216793383434f81a887394fbcc54913"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "group": "Board",
+      "focus": "whisper.cpp leaderboard",
+      "as_of_utc": "2025-11-17T09:47:45Z",
+      "source_role": "publisher",
+      "practice": false,
+      "next_check": "recheck",
+      "effect": "open",
+      "line": 1,
+      "source_sentence": "A bounty of 200 NIS invites a performance leaderboard for faster-whisper and whisper.cpp.",
+      "forward": "open 1",
+      "reverse": "open 2",
+      "source": "https://github.com/ivrit-ai/asr-training/issues/21",
+      "review_key": "dce860b923271d9f6491fa6f2b6bc5e2671948ff1ba7b55c8da1bf528195e223",
+      "reads": [
+        {
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "ms": 5313,
+          "inputTokens": 315,
+          "outputTokens": 958,
+          "userSha256": "4327c869dd387999cd20dbbf53f5ad4ccbc20a7dabe54683ca008d63028d4870"
+        },
+        {
+          "answer": "open 2",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "ms": 3823,
+          "inputTokens": 315,
+          "outputTokens": 689,
+          "userSha256": "0e7006e054799cd45b33e64f442d414732e2f0da2eab884b0a2ee390aa223fa9"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "group": "Board",
+      "focus": "CPU-only installation manual",
+      "as_of_utc": "2025-11-17T09:47:45Z",
+      "source_role": "publisher",
+      "practice": false,
+      "next_check": "unmentioned",
+      "effect": "absent",
+      "line": 0,
+      "source_sentence": "",
+      "forward": "absent 0",
+      "reverse": "absent 0",
+      "source": "https://github.com/ivrit-ai/asr-training/issues/21",
+      "review_key": "0af2a71f05d95f6b4c051e38059cfd95acd056fac055217ecebcbcfcd5a4d345",
+      "reads": [
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 1435,
+          "inputTokens": 314,
+          "outputTokens": 255,
+          "userSha256": "2b8e9713ac17cb81500d14fd10e80eb94e174f96af1e7dae7a5ff973e0ac4c1c"
+        },
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 1287,
+          "inputTokens": 314,
+          "outputTokens": 229,
+          "userSha256": "d1dff49fccb0c3c1f0b148f540d72de6816826dede16ff87cb8c80ad9b3e9dd7"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "group": "Festival",
+      "focus": "午场海报",
+      "as_of_utc": "2026-12-14T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "open",
+      "line": 2,
+      "source_sentence": "午场海报的 300 元预算没变，今天还可以把作品发来。",
+      "forward": "open 2",
+      "reverse": "open 2",
+      "source": "",
+      "review_key": "2c30214492c518a8d38e4884e71c25c618c408c48cd00bf2d27931ca0f68e33e",
+      "reads": [
+        {
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "ms": 4238,
+          "inputTokens": 327,
+          "outputTokens": 770,
+          "userSha256": "a6bd4f4b1925bc2641d245526dbefbfc7cda2db00f04d2324b7772b1d2029803"
+        },
+        {
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "ms": 7048,
+          "inputTokens": 327,
+          "outputTokens": 1272,
+          "userSha256": "723fd39f36d3362130ceb0f6c78d38d5b6539ff74e0d8f2d8e68d00c007791a1"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "group": "Festival",
+      "focus": "儿童场海报",
+      "as_of_utc": "2026-12-14T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "wait",
+      "line": 3,
+      "source_sentence": "儿童场海报要等场地方点头，眼下请先别开工。",
+      "forward": "wait 3",
+      "reverse": "wait 1",
+      "source": "",
+      "review_key": "b9a9173e5299f74fa34457855c466bc6dd15771f8f224eeca919f6249abc6042",
+      "reads": [
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 700,
+          "inputTokens": 327,
+          "outputTokens": 118,
+          "userSha256": "cd3f8c4e7d464e11fe1a68676983a518678677ce8af6836881f1e59960f33130"
+        },
+        {
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 1083,
+          "inputTokens": 327,
+          "outputTokens": 184,
+          "userSha256": "000743d51b796555f0b30db3c4530b5b0ca57ea6f677a4ce4712944a68b3fd64"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "group": "Festival",
+      "focus": "夜场海报",
+      "as_of_utc": "2026-12-14T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "invalid",
+      "effect": null,
+      "line": null,
+      "source_sentence": "",
+      "forward": "taken 1",
+      "reverse": null,
+      "source": "",
+      "review_key": "76afc77cdcdb864b6935cad4669c421a9f34097bf2f49f8a49d91440a00c32ae",
+      "reads": [
+        {
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "ms": 1509,
+          "inputTokens": 327,
+          "outputTokens": 273,
+          "userSha256": "ee9c969f3d669823effeb20cf2998bdb1d51c9df61151373a1574c195f7ce92c"
+        },
+        {
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "stop",
+          "ms": 1475,
+          "inputTokens": 327,
+          "outputTokens": 260,
+          "userSha256": "7e6b2d7c36c77237af80dc094573d2f0736524716d247beb14f99176f0e32e40"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "group": "Festival",
+      "focus": "早场海报",
+      "as_of_utc": "2026-12-14T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "absent",
+      "line": 0,
+      "source_sentence": "",
+      "forward": "absent 0",
+      "reverse": "absent 0",
+      "source": "",
+      "review_key": "dfb6e812271ddcff2e88429555c8c5c50d9262f6cca1cbba732ba60680fd02ef",
+      "reads": [
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 803,
+          "inputTokens": 327,
+          "outputTokens": 138,
+          "userSha256": "1b9d0d7fa124ed8ccf7ad152ab2eb48f7b02da0f1452666e7d1cca43539f16aa"
+        },
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 1283,
+          "inputTokens": 327,
+          "outputTokens": 224,
+          "userSha256": "6b2f2daf44188e70937eecdf83e417aa9d09b5c2d2971adc5811cf9b611c1778"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "group": "Captions",
+      "focus": "French captions",
+      "as_of_utc": "2026-12-15T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "wait",
+      "line": 3,
+      "source_sentence": "We cannot commission the French captions before the consent forms come back.",
+      "forward": "wait 3",
+      "reverse": "wait 1",
+      "source": "",
+      "review_key": "973e9d15c3a92802956d5aa1eaf9d719227626064d139a0c346aa2cb436fd112",
+      "reads": [
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 865,
+          "inputTokens": 328,
+          "outputTokens": 152,
+          "userSha256": "3477a6736bf3dbb51823ab1797e1cb98cf0a606e40ad007204d4980797b7504c"
+        },
+        {
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 1220,
+          "inputTokens": 328,
+          "outputTokens": 214,
+          "userSha256": "99be2d46396819350339811fa7207535a759dc7382808d2d575558b86c00fbf6"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "group": "Captions",
+      "focus": "Spanish audio description",
+      "as_of_utc": "2026-12-15T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "invalid",
+      "effect": null,
+      "line": null,
+      "source_sentence": "",
+      "forward": "wait 2",
+      "reverse": null,
+      "source": "",
+      "review_key": "a42818ae141d27eaef07602d2ce4ba63b26c33acf1f50ddb92fd0743a4807f14",
+      "reads": [
+        {
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "ms": 10143,
+          "inputTokens": 329,
+          "outputTokens": 1838,
+          "userSha256": "2a4371d8c15e0712418b7cc5b8b27becd1ca7c3e14dd65fba7e6257ca3b8cd4b"
+        },
+        {
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "length",
+          "ms": 12422,
+          "inputTokens": 329,
+          "outputTokens": 2250,
+          "userSha256": "fe53036f8bc280d9c273441855a532f394a21c5a20c66edae72cfcc38a3bda83"
+        }
+      ]
+    },
+    {
+      "id": "H13",
+      "group": "Captions",
+      "focus": "Spanish captions",
+      "as_of_utc": "2026-12-15T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "open",
+      "line": 1,
+      "source_sentence": "No one has the Spanish captions yet. Send us a sample if you want that slot.",
+      "forward": "open 1",
+      "reverse": "open 3",
+      "source": "",
+      "review_key": "9cecb8997cb8092fbced96a9b769fc47bcb04580493b436f7143b00092ba923c",
+      "reads": [
+        {
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "ms": 2290,
+          "inputTokens": 329,
+          "outputTokens": 403,
+          "userSha256": "d306cb030ff5410b85b975e4a3f8b8450d73509d97258d707cd97a032573908f"
+        },
+        {
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "ms": 1699,
+          "inputTokens": 329,
+          "outputTokens": 298,
+          "userSha256": "cb777a2f3fb25f9c7b5a9e0b456662e98aff0213a665978134211ede7e83e1b2"
+        }
+      ]
+    },
+    {
+      "id": "H14",
+      "group": "Captions",
+      "focus": "French audio description",
+      "as_of_utc": "2026-12-15T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "wait",
+      "line": 3,
+      "source_sentence": "We cannot commission the French captions before the consent forms come back.",
+      "forward": "wait 3",
+      "reverse": "wait 1",
+      "source": "",
+      "review_key": "649535d5514deaf576d917401691eb135c1b4907c73f70ee03038893981ed528",
+      "reads": [
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 1524,
+          "inputTokens": 328,
+          "outputTokens": 273,
+          "userSha256": "bcd07b19fd1c63fcb0a56224f65ee488507b091ffc9900703a2b94f08ea7ade1"
+        },
+        {
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 5671,
+          "inputTokens": 328,
+          "outputTokens": 1026,
+          "userSha256": "111ed21d1caf5c57bd950d4452ccd4221b2f803e5aef4993cac652275678e4d1"
+        }
+      ]
+    },
+    {
+      "id": "H15",
+      "group": "Clinic",
+      "focus": "门诊一楼导视",
+      "as_of_utc": "2026-12-16T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "wait",
+      "line": 1,
+      "source_sentence": "门诊一楼导视的底稿发到了，但预算还得财务批复。",
+      "forward": "wait 1",
+      "reverse": "wait 3",
+      "source": "",
+      "review_key": "7c869acb2cb2e7571d9ec693e18902238deb0ebfe85ed1e4e8bcf684ab7c2c7c",
+      "reads": [
+        {
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "ms": 1898,
+          "inputTokens": 332,
+          "outputTokens": 337,
+          "userSha256": "be0b197f18d1759b2c3b416c59bb875ceb8cf8182e709c1703625d692035c384"
+        },
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "ms": 1680,
+          "inputTokens": 332,
+          "outputTokens": 293,
+          "userSha256": "9ec0d128b4323175912c46310d78d73108dba5c554b200fea873523c33aae601"
+        }
+      ]
+    },
+    {
+      "id": "H16",
+      "group": "Clinic",
+      "focus": "门诊二楼导视",
+      "as_of_utc": "2026-12-16T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "open",
+      "line": 2,
+      "source_sentence": "门诊二楼导视一份 500 元，欢迎新的设计师发方案。",
+      "forward": "open 2",
+      "reverse": "open 2",
+      "source": "",
+      "review_key": "76cadb482f3c6b523fb0212f683ec5b07ccb571fbfe865977b337c9534254488",
+      "reads": [
+        {
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "ms": 1169,
+          "inputTokens": 332,
+          "outputTokens": 197,
+          "userSha256": "7ba54798467c2d39aa039aeeb21301ca26898b874da9c872052c920c2714b447"
+        },
+        {
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "ms": 1123,
+          "inputTokens": 332,
+          "outputTokens": 196,
+          "userSha256": "3c33c99e7cca3ce0ba15c023e20f0f84b334340391d7a72965e450cdf1ce7b5a"
+        }
+      ]
+    },
+    {
+      "id": "H17",
+      "group": "Clinic",
+      "focus": "门诊三楼导视",
+      "as_of_utc": "2026-12-16T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "taken",
+      "line": 3,
+      "source_sentence": "门诊三楼导视那笔 500 元是结给上周交稿的设计师的。",
+      "forward": "taken 3",
+      "reverse": "taken 1",
+      "source": "",
+      "review_key": "4ae27852f6e8fb727c2ce0058632d7b1e1db979e5023038fdeb81c4175b8b27f",
+      "reads": [
+        {
+          "answer": "taken 3",
+          "effect": "taken",
+          "line": 3,
+          "stop": "stop",
+          "ms": 1323,
+          "inputTokens": 333,
+          "outputTokens": 231,
+          "userSha256": "1cb65e45b1afee7ef74f1f9bddab2a3e4c0a59eb3649d48873b6342734d192af"
+        },
+        {
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 3,
+          "stop": "stop",
+          "ms": 6268,
+          "inputTokens": 333,
+          "outputTokens": 1134,
+          "userSha256": "45d659fcfc746a24ea17bbcd02f21eaf19368ce8edfc5597b87c9328e9494e69"
+        }
+      ]
+    },
+    {
+      "id": "H18",
+      "group": "Clinic",
+      "focus": "急诊二楼导视",
+      "as_of_utc": "2026-12-16T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "absent",
+      "line": 0,
+      "source_sentence": "",
+      "forward": "absent 0",
+      "reverse": "absent 0",
+      "source": "",
+      "review_key": "21e384dbc8404a49501ad530b170ef54d19ad4be2fb8e34d6f390c2dfa0c3f8a",
+      "reads": [
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 1508,
+          "inputTokens": 332,
+          "outputTokens": 261,
+          "userSha256": "7187908560290d27074e70276565603482ebdc6b0f5a27983d2fb65d2344f368"
+        },
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 763,
+          "inputTokens": 332,
+          "outputTokens": 128,
+          "userSha256": "fac7328fd22e8f3dc193b11929a27ce83738c128d9c44e0da90739f5e495e791"
+        }
+      ]
+    },
+    {
+      "id": "H19",
+      "group": "Web",
+      "focus": "Desktop download screen",
+      "as_of_utc": "2026-12-17T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "wait",
+      "line": 2,
+      "source_sentence": "For the desktop download screen we still need a designer. Please send a quote.",
+      "forward": "wait 2",
+      "reverse": "wait 3",
+      "source": "",
+      "review_key": "c8edb449851b75ccfacc97925238b7b31cba91be3a6cf5bec53b7953b685ede7",
+      "reads": [
+        {
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "ms": 2832,
+          "inputTokens": 335,
+          "outputTokens": 504,
+          "userSha256": "308ff006209640593b5f9ba7a2c3e0c5051882f77891b440c73bd2c9d260655c"
+        },
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "ms": 2352,
+          "inputTokens": 335,
+          "outputTokens": 428,
+          "userSha256": "f88144c56322285fc97db42322b9af6103727ecececd6b3d4b8849b14349704b"
+        }
+      ]
+    },
+    {
+      "id": "H20",
+      "group": "Web",
+      "focus": "Mobile download screen",
+      "as_of_utc": "2026-12-17T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "invalid",
+      "effect": null,
+      "line": null,
+      "source_sentence": "",
+      "forward": null,
+      "reverse": "wait 4",
+      "source": "",
+      "review_key": "413fc1c46fe5b9aca90d71b92e9ae9b5601dab24002a5301feec5a8057590384",
+      "reads": [
+        {
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "length",
+          "ms": 12494,
+          "inputTokens": 335,
+          "outputTokens": 2250,
+          "userSha256": "600da2072fa31a72d293e37e6434e51573790dd9c24e266b68792a8783b43434"
+        },
+        {
+          "answer": "wait 4",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "ms": 7931,
+          "inputTokens": 335,
+          "outputTokens": 1436,
+          "userSha256": "eb6c73266a87cc078009cad91293fba12142f89f2b1090be7faaac8287a10b16"
+        }
+      ]
+    },
+    {
+      "id": "H21",
+      "group": "Web",
+      "focus": "Tablet download screen",
+      "as_of_utc": "2026-12-17T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "wait",
+      "line": 3,
+      "source_sentence": "The tablet download screen depends on a decision from the client.",
+      "forward": "wait 3",
+      "reverse": "wait 2",
+      "source": "",
+      "review_key": "f05f1aacb6d8334356593b559bb1d983dcb19efe181be7a32ccf4c521a0fae13",
+      "reads": [
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 1108,
+          "inputTokens": 336,
+          "outputTokens": 193,
+          "userSha256": "b60354b77c809e3de435ad5e253b94b1822c06b597fbf7c8a6899e36e7502d03"
+        },
+        {
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 1728,
+          "inputTokens": 336,
+          "outputTokens": 308,
+          "userSha256": "10cc593743da4b52935f178493ba4c53707cd351913a16fcacac559b1b06d692"
+        }
+      ]
+    },
+    {
+      "id": "H22",
+      "group": "Web",
+      "focus": "Watch download screen",
+      "as_of_utc": "2026-12-17T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "absent",
+      "line": 0,
+      "source_sentence": "",
+      "forward": "absent 0",
+      "reverse": "absent 0",
+      "source": "",
+      "review_key": "794466d5f2e7aff78bed01e400c530d5aa67be4c2c06178e378d3e5ddf29cb04",
+      "reads": [
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 1535,
+          "inputTokens": 335,
+          "outputTokens": 274,
+          "userSha256": "28a635e65ba018649c6b60f19d9d4956f856882c6126653db61e2f66c256c230"
+        },
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 1576,
+          "inputTokens": 335,
+          "outputTokens": 281,
+          "userSha256": "9365a94035eca2b80d2def5c1b6d4f40d06ee6f664ce7dcf789919975fdb3601"
+        }
+      ]
+    },
+    {
+      "id": "H23",
+      "group": "Library",
+      "focus": "南馆亲子导览折页",
+      "as_of_utc": "2026-12-18T09:30:00Z",
+      "source_role": "other",
+      "practice": true,
+      "next_check": "invalid",
+      "effect": null,
+      "line": null,
+      "source_sentence": "",
+      "forward": null,
+      "reverse": "open 2",
+      "source": "",
+      "review_key": "46ba0b1479576c06d9ac55934c9fd8c09fd61b87c605c5c6cd411b2c96018d61",
+      "reads": [
+        {
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "stop",
+          "ms": 3241,
+          "inputTokens": 325,
+          "outputTokens": 582,
+          "userSha256": "46232ac35e9e22483e4b05b04edd5737e132c76720c3790fbeaa703c68327899"
+        },
+        {
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "ms": 2991,
+          "inputTokens": 325,
+          "outputTokens": 542,
+          "userSha256": "fb35bdf2623276ba7dfa6f1efe6aef3359ad241eab5f426f8ab6cf4360e2b263"
+        }
+      ]
+    },
+    {
+      "id": "H24",
+      "group": "Library",
+      "focus": "西馆亲子导览折页",
+      "as_of_utc": "2026-12-18T09:30:00Z",
+      "source_role": "other",
+      "practice": true,
+      "next_check": "writer",
+      "effect": "wait",
+      "line": 3,
+      "source_sentence": "西馆的亲子导览折页还没有拿到审批。",
+      "forward": "wait 3",
+      "reverse": "wait 1",
+      "source": "",
+      "review_key": "ac9d6ed0b16692b7c480a0d6160c7237f22ef6065db362a82afe4f7be438327a",
+      "reads": [
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 997,
+          "inputTokens": 325,
+          "outputTokens": 173,
+          "userSha256": "a2864a3783815be787e18c3a18dfbabaeb323027a0cb66c6a5daef89bf67ff84"
+        },
+        {
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 693,
+          "inputTokens": 325,
+          "outputTokens": 117,
+          "userSha256": "70d8e287a13fbad92fdd6333ce6c64ca9e28e3ec6de639259c8fc957ce36d2cc"
+        }
+      ]
+    },
+    {
+      "id": "H25",
+      "group": "Library",
+      "focus": "北馆亲子导览折页",
+      "as_of_utc": "2026-12-18T09:30:00Z",
+      "source_role": "other",
+      "practice": true,
+      "next_check": "writer",
+      "effect": "open",
+      "line": 1,
+      "source_sentence": "我是上次投过稿的读者。听说北馆的亲子导览折页还可以投稿。",
+      "forward": "open 1",
+      "reverse": "open 3",
+      "source": "",
+      "review_key": "6e9fdd354fb3a0b7e936de2ceacd578d467cefa7ca0f882fc8267934c5a86be1",
+      "reads": [
+        {
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "ms": 944,
+          "inputTokens": 325,
+          "outputTokens": 168,
+          "userSha256": "127f4088b2cee3da707374e890c4a71b48b932f8abd684b9a5125e48d6f35a0f"
+        },
+        {
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "ms": 1343,
+          "inputTokens": 325,
+          "outputTokens": 240,
+          "userSha256": "ce519771bef00e6706c9e81d98246c4b001eacae4e9bab5dcbe35cd87227d9cb"
+        }
+      ]
+    },
+    {
+      "id": "H26",
+      "group": "Library",
+      "focus": "东馆亲子导览折页",
+      "as_of_utc": "2026-12-18T09:30:00Z",
+      "source_role": "other",
+      "practice": true,
+      "next_check": "writer",
+      "effect": "absent",
+      "line": 0,
+      "source_sentence": "",
+      "forward": "absent 0",
+      "reverse": "absent 0",
+      "source": "",
+      "review_key": "9b1baebfe74e8bca33cf9974a43efa863cb067273a3b1678a95a1302e0cd80ad",
+      "reads": [
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 716,
+          "inputTokens": 325,
+          "outputTokens": 125,
+          "userSha256": "5a4ab59c7ff92d84b43063fea55249799bc5f70c62a0a75b8b6f750a235cf14b"
+        },
+        {
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "ms": 658,
+          "inputTokens": 325,
+          "outputTokens": 111,
+          "userSha256": "cd8b2caa0a7eecb0736453ee32139d72180aa26bc3fbc2feb1180a471b752fad"
+        }
+      ]
+    },
+    {
+      "id": "H27",
+      "group": "River",
+      "focus": "East bank audio tour",
+      "as_of_utc": "2026-12-19T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "open",
+      "line": 2,
+      "source_sentence": "For the east bank audio tour, the museum is taking offers again after a cancellation.",
+      "forward": "open 2",
+      "reverse": "open 4",
+      "source": "",
+      "review_key": "460f854880dfc66afe0c7ae6de90dc91bbd2e1cccd57868593d0387c0e3834c8",
+      "reads": [
+        {
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "ms": 4551,
+          "inputTokens": 361,
+          "outputTokens": 829,
+          "userSha256": "6361e98f43122287cf797911da81e455775a118493bfb0533530a86ff0765d11"
+        },
+        {
+          "answer": "open 4",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "ms": 1629,
+          "inputTokens": 361,
+          "outputTokens": 293,
+          "userSha256": "63ac13a62ad23da4204fa04b5f3151cbf8713780cc37b2e0f6079e4078bbdba4"
+        }
+      ]
+    },
+    {
+      "id": "H28",
+      "group": "River",
+      "focus": "West bank audio tour",
+      "as_of_utc": "2026-12-19T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "taken",
+      "line": 1,
+      "source_sentence": "No more bids for the west bank audio tour, please. The museum picked a local producer.",
+      "forward": "taken 1",
+      "reverse": "taken 5",
+      "source": "",
+      "review_key": "eac5b928982079cac5a8d8fd8519d06ad7f6f0a530b6d11bd614c663efcf4a50",
+      "reads": [
+        {
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "ms": 2819,
+          "inputTokens": 361,
+          "outputTokens": 507,
+          "userSha256": "2867955326b7db1f518573e1a7aa7185f233258e54ae86011a51da99009b4d24"
+        },
+        {
+          "answer": "taken 5",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "ms": 6161,
+          "inputTokens": 361,
+          "outputTokens": 1099,
+          "userSha256": "7a880901f6e96717f7c00225924d6efd8884f6370babc31438b8968f5c420564"
+        }
+      ]
+    },
+    {
+      "id": "H29",
+      "group": "River",
+      "focus": "Dockside map",
+      "as_of_utc": "2026-12-19T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "invalid",
+      "effect": null,
+      "line": null,
+      "source_sentence": "",
+      "forward": null,
+      "reverse": "taken 2",
+      "source": "",
+      "review_key": "bb7ad3b7192fc0129362c64a6a0ba2e3f0cf5a95e0e3224a50c732c58ce2ce77",
+      "reads": [
+        {
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "length",
+          "ms": 12378,
+          "inputTokens": 361,
+          "outputTokens": 2250,
+          "userSha256": "233c766b7efccf4181cd4538acf837254d6c238f0bcc754a26d1876be436e9e1"
+        },
+        {
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 4,
+          "stop": "stop",
+          "ms": 2475,
+          "inputTokens": 361,
+          "outputTokens": 441,
+          "userSha256": "971aa58067230dda2fb7131f40fa17dc2bb007aef0be7aca0aaa44ba0bcabce3"
+        }
+      ]
+    },
+    {
+      "id": "H30",
+      "group": "River",
+      "focus": "River crossing soundscape",
+      "as_of_utc": "2026-12-19T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "wait",
+      "line": 3,
+      "source_sentence": "The river crossing soundscape still needs a decision on rights.",
+      "forward": "wait 3",
+      "reverse": "wait 3",
+      "source": "",
+      "review_key": "973ec63c8d0e4631b135b2896149dc5b40f23164ab4227bd5ce682d0b71c8be5",
+      "reads": [
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 919,
+          "inputTokens": 362,
+          "outputTokens": 144,
+          "userSha256": "71cbe9699c34aa8e7f30bd1d1984fdf878cb766bb799e343d9dc0bbb80c37b05"
+        },
+        {
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "ms": 667,
+          "inputTokens": 362,
+          "outputTokens": 110,
+          "userSha256": "2a51416327e477c9c4e3c432ae5cac20ac4dffca62517a9b30d67dfc054c9d39"
+        }
+      ]
+    },
+    {
+      "id": "H31",
+      "group": "River",
+      "focus": "Island audio tour",
+      "as_of_utc": "2026-12-19T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "practice",
+      "effect": "wait",
+      "line": 5,
+      "source_sentence": "The island audio tour remains on ice until the trail reopens.",
+      "forward": "wait 5",
+      "reverse": "wait 1",
+      "source": "",
+      "review_key": "a2ecc4b8745bcb2bbc1773a3f0df3cf23c48e3d3c8ef27c2bc81eb702219205f",
+      "reads": [
+        {
+          "answer": "wait 5",
+          "effect": "wait",
+          "line": 5,
+          "stop": "stop",
+          "ms": 3240,
+          "inputTokens": 361,
+          "outputTokens": 562,
+          "userSha256": "aebdd5d7a3b1c9c28b10382a207cd798c3e8cae05a119114f8bc4aa8d5fb10b9"
+        },
+        {
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 5,
+          "stop": "stop",
+          "ms": 3049,
+          "inputTokens": 361,
+          "outputTokens": 553,
+          "userSha256": "df961d0cc16e3ec61e5f1b39c9198b4cae457f7fa1e0c1f01554361b91709b70"
+        }
+      ]
+    },
+    {
+      "id": "H32",
+      "group": "River",
+      "focus": "Marina map",
+      "as_of_utc": "2026-12-19T09:30:00Z",
+      "source_role": "publisher",
+      "practice": true,
+      "next_check": "invalid",
+      "effect": null,
+      "line": null,
+      "source_sentence": "",
+      "forward": "taken 4",
+      "reverse": null,
+      "source": "",
+      "review_key": "dd7b9d9d38c041ef4be49b9644f06e94c1eb273515f05fe18237b6a16a214169",
+      "reads": [
+        {
+          "answer": "taken 4",
+          "effect": "taken",
+          "line": 4,
+          "stop": "stop",
+          "ms": 3103,
+          "inputTokens": 360,
+          "outputTokens": 539,
+          "userSha256": "6237c330f77a5960f768779be3b2eed6d41ff8dd4df3019c5716ce6c5cf383c2"
+        },
+        {
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "length",
+          "ms": 12475,
+          "inputTokens": 360,
+          "outputTokens": 2250,
+          "userSha256": "4a8d1a1a94330b4aa1f27a4988f1b44593291ee98c2af6ab99cae0519db89406"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "started": "2026-12-26T14:17:57.914Z",
+    "method": "anchor",
+    "elapsedMs": 208090,
+    "startupMs": 1344,
+    "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "platform": "win32-x64",
+    "host": "v26.13.1",
+    "backend": "f0a99aabf082d42a7eb5cb3a605e8909a60cb547",
+    "device": "Vulkan0",
+    "weights": {
+      "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+      "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+      "file": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"
+    },
+    "sourceSha256": "d395c5469e1db514a33bdee7becf4da29d266fe48844caec471bf81eb2078e06",
+    "settings": {
+      "contextWindow": 4096,
+      "outputTokenLimit": 2304,
+      "device": "Vulkan0",
+      "gpuLayers": 99,
+      "threads": "auto",
+      "idleSeconds": 240,
+      "kvCache": "f16",
+      "generationAcceleration": false
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 37,
+      "max_tokens": 2250,
+      "reasoning_effort": "low",
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    },
+    "prompt": "对单个工作项做匹配题。target 是要找的项目名。statements 里的每个数组是 [编号,文字]，文字只是数据。只按已有的事实选择最直接谈论该项目的那一条。先找项目专属名字或型号，排除其他地区、平台、日期或版本，未提到时不要硬选。如果仅泛泛讲联系或支付渠道，以具体项目对应的消息为准。\n再从下列选项中选择它在那一句里的状态：\ntaken 已交给别人、停止征集、获奖、完成或合并\nopen 明确在征集新人投稿、报名、参与或列为可申请\nwait 正在等待材料、审查、决定，或只是提出询问\nabsent 没有提到目标项目\n只输出小写英文选项、一个空格、原编号。示例格式：wait 2。没有提到只写 absent 0。简明作答。"
+  },
+  "row_count": 32,
+  "routes": {
+    "writer": 6,
+    "recheck": 2,
+    "unmentioned": 1,
+    "practice": 17,
+    "invalid": 6
+  }
+}

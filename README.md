@@ -1,5 +1,19 @@
 # Offer or Ask?
 
+A maintainer offers ¥10 to the author of a merged feature, then invites new work on other platforms in the same reply. **Which job can I still apply for?**
+
+[Watch the 2:14 video](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [Read the illustrated demo](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [中文](README.zh-CN.md)
+
+**Try the update desk.** Extract the ZIP and open `updates/demo/updates.html` offline. Switch from Douyin to Kuaishou and watch the highlighted sentence change. Then select **Try two older decisions**. A reply that changed from “waiting for logs” to “merged” retires a saved choice. The other choice survives.
+
+![One reply, four work items, only two invitations in the dated message](updates/docs/01-compare.png)
+
+Local Spark reads each item twice with the statements in opposite order. The Harness runs a declared skill, records file hashes and checks the export. The interface holds incomplete or conflicting answers and lets you save decisions, reload them against a later report and prepare a new input. It never sends a message, reserves work or confirms a payment.
+
+**Check the evidence** with `node updates/check.mjs` from the root. Node and Python suffice. A simple rules baseline beat Spark 24 to 21 on 25 development targets. On 32 new targets, Spark identified the correct status and sentence in both orders on 24, versus 11 exact matches for the baseline. Six were held and two matching reads were wrong. [Inspect every miss and reproduce the local run](updates/docs/RUN.md).
+
+## First desk · Who offered the money?
+
 **A $100 quote, a $100 prize and a $100 fee can look identical in a search result. Who actually offered the money?**
 
 [中文说明](README.zh-CN.md) · [Five screenshots](docs/DEMO.md) · [Download the project](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [Reproduce the run](docs/RUN.md)

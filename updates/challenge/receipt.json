@@ -1,0 +1,99 @@
+{
+  "receipt": {
+    "version": 1,
+    "inputs": [
+      {
+        "path": "bulletins.json",
+        "sha256": "d395c5469e1db514a33bdee7becf4da29d266fe48844caec471bf81eb2078e06"
+      },
+      {
+        "path": "trace.json",
+        "sha256": "ac6094c501d19b782f0338bcce849651d5c936eaf34fae7ebf334f5f318780d3"
+      },
+      {
+        "path": "page.html",
+        "sha256": "521f5c72155cd4af65a07e7c5b9c82727ca4e7d039b5dafba0c7f594c14ef839"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "updates.html",
+        "sha256": "0817f73ed075253c4be5045f2f2d5c9caf2ed68a528676f2862afc1901bb798a"
+      },
+      {
+        "path": "queue.csv",
+        "sha256": "40cbbf2f9b86810a23db4778863df8b510a81bce3f5971ebe27eb9713ef4e92f"
+      },
+      {
+        "path": "audit.json",
+        "sha256": "336a078d23f803cf4a52184b360787f5d390dc9964ebaabad762603d912e4813"
+      }
+    ],
+    "executor": [
+      {
+        "path": "operations.json",
+        "sha256": "193c50db3f8ce7aa2676b7181176e96c7ef07043aef82aadabe628cf44b9d860"
+      },
+      {
+        "path": "bulletin.py",
+        "sha256": "15242dd62b59fb74162e50662ca1acb32e92800e667a09793af405ae79a211d0"
+      },
+      {
+        "path": "execute.py",
+        "sha256": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"
+      },
+      {
+        "path": "tabular.py",
+        "sha256": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+      }
+    ],
+    "operation": "review",
+    "parameters": {
+      "notes": "bulletins.json",
+      "trace": "trace.json",
+      "template": "page.html",
+      "board": "updates.html",
+      "queue": "queue.csv",
+      "ledger": "audit.json"
+    },
+    "mutations": []
+  },
+  "calls": [
+    {
+      "tool": "read",
+      "files": [
+        "bulletins.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "trace.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "page.html"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "updates.html",
+        "queue.csv",
+        "audit.json"
+      ]
+    }
+  ],
+  "count": 32,
+  "routes": {
+    "writer": 6,
+    "recheck": 2,
+    "unmentioned": 1,
+    "practice": 17,
+    "invalid": 6
+  },
+  "deliveryCheck": "queue.csv passed",
+  "contentCheck": "page, ledger, source lines and CSV reopened"
+}

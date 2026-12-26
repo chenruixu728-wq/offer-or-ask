@@ -1,0 +1,33 @@
+﻿id,focus,as_of_utc,source_role,practice,next_check,effect,line,source_sentence,forward,reverse,source,review_key
+H01,Simplified Chinese getting-started guide,2026-12-24T11:38:06Z,other,False,writer,wait,1,A contributor proposes a $50 Simplified Chinese translation of the getting-started guide and the why-this-matters page. They need written approval.,wait 1,wait 2,https://github.com/liana-banyan/librarian-mcp/issues/68,960c6891c620d14306a28fac0c68b0685ea61890f2dba62677fff808d05c26c1
+H02,Simplified Chinese why-this-matters page,2026-12-24T11:38:06Z,other,False,writer,wait,1,A contributor proposes a $50 Simplified Chinese translation of the getting-started guide and the why-this-matters page. They need written approval.,wait 1,wait 2,https://github.com/liana-banyan/librarian-mcp/issues/68,6326f290116be88c1135d6c4eaac682d2ba8b2280a85d83bbc772a67811a7301
+H03,Simplified Chinese installation video,2026-12-24T11:38:06Z,other,False,writer,absent,0,,absent 0,absent 0,https://github.com/liana-banyan/librarian-mcp/issues/68,19b3eb9b626cfe91943024e81e7340f834a8add8b0641dfb94f497711f33420b
+H04,faster-whisper leaderboard,2025-11-17T09:47:45Z,publisher,False,recheck,open,1,A bounty of 200 NIS invites a performance leaderboard for faster-whisper and whisper.cpp.,open 1,open 2,https://github.com/ivrit-ai/asr-training/issues/21,78c06b4acc98d4a0e5127865aced9c7e2e1b709aea59ae1be6141ee6bd147f0b
+H05,whisper.cpp leaderboard,2025-11-17T09:47:45Z,publisher,False,recheck,open,1,A bounty of 200 NIS invites a performance leaderboard for faster-whisper and whisper.cpp.,open 1,open 2,https://github.com/ivrit-ai/asr-training/issues/21,dce860b923271d9f6491fa6f2b6bc5e2671948ff1ba7b55c8da1bf528195e223
+H06,CPU-only installation manual,2025-11-17T09:47:45Z,publisher,False,unmentioned,absent,0,,absent 0,absent 0,https://github.com/ivrit-ai/asr-training/issues/21,0af2a71f05d95f6b4c051e38059cfd95acd056fac055217ecebcbcfcd5a4d345
+H07,午场海报,2026-12-14T09:30:00Z,publisher,True,practice,open,2,午场海报的 300 元预算没变，今天还可以把作品发来。,open 2,open 2,,2c30214492c518a8d38e4884e71c25c618c408c48cd00bf2d27931ca0f68e33e
+H08,儿童场海报,2026-12-14T09:30:00Z,publisher,True,practice,wait,3,儿童场海报要等场地方点头，眼下请先别开工。,wait 3,wait 1,,b9a9173e5299f74fa34457855c466bc6dd15771f8f224eeca919f6249abc6042
+H09,夜场海报,2026-12-14T09:30:00Z,publisher,True,invalid,,,,taken 1,,,76afc77cdcdb864b6935cad4669c421a9f34097bf2f49f8a49d91440a00c32ae
+H10,早场海报,2026-12-14T09:30:00Z,publisher,True,practice,absent,0,,absent 0,absent 0,,dfb6e812271ddcff2e88429555c8c5c50d9262f6cca1cbba732ba60680fd02ef
+H11,French captions,2026-12-15T09:30:00Z,publisher,True,practice,wait,3,We cannot commission the French captions before the consent forms come back.,wait 3,wait 1,,973e9d15c3a92802956d5aa1eaf9d719227626064d139a0c346aa2cb436fd112
+H12,Spanish audio description,2026-12-15T09:30:00Z,publisher,True,invalid,,,,wait 2,,,a42818ae141d27eaef07602d2ce4ba63b26c33acf1f50ddb92fd0743a4807f14
+H13,Spanish captions,2026-12-15T09:30:00Z,publisher,True,practice,open,1,No one has the Spanish captions yet. Send us a sample if you want that slot.,open 1,open 3,,9cecb8997cb8092fbced96a9b769fc47bcb04580493b436f7143b00092ba923c
+H14,French audio description,2026-12-15T09:30:00Z,publisher,True,practice,wait,3,We cannot commission the French captions before the consent forms come back.,wait 3,wait 1,,649535d5514deaf576d917401691eb135c1b4907c73f70ee03038893981ed528
+H15,门诊一楼导视,2026-12-16T09:30:00Z,publisher,True,practice,wait,1,门诊一楼导视的底稿发到了，但预算还得财务批复。,wait 1,wait 3,,7c869acb2cb2e7571d9ec693e18902238deb0ebfe85ed1e4e8bcf684ab7c2c7c
+H16,门诊二楼导视,2026-12-16T09:30:00Z,publisher,True,practice,open,2,门诊二楼导视一份 500 元，欢迎新的设计师发方案。,open 2,open 2,,76cadb482f3c6b523fb0212f683ec5b07ccb571fbfe865977b337c9534254488
+H17,门诊三楼导视,2026-12-16T09:30:00Z,publisher,True,practice,taken,3,门诊三楼导视那笔 500 元是结给上周交稿的设计师的。,taken 3,taken 1,,4ae27852f6e8fb727c2ce0058632d7b1e1db979e5023038fdeb81c4175b8b27f
+H18,急诊二楼导视,2026-12-16T09:30:00Z,publisher,True,practice,absent,0,,absent 0,absent 0,,21e384dbc8404a49501ad530b170ef54d19ad4be2fb8e34d6f390c2dfa0c3f8a
+H19,Desktop download screen,2026-12-17T09:30:00Z,publisher,True,practice,wait,2,For the desktop download screen we still need a designer. Please send a quote.,wait 2,wait 3,,c8edb449851b75ccfacc97925238b7b31cba91be3a6cf5bec53b7953b685ede7
+H20,Mobile download screen,2026-12-17T09:30:00Z,publisher,True,invalid,,,,,wait 4,,413fc1c46fe5b9aca90d71b92e9ae9b5601dab24002a5301feec5a8057590384
+H21,Tablet download screen,2026-12-17T09:30:00Z,publisher,True,practice,wait,3,The tablet download screen depends on a decision from the client.,wait 3,wait 2,,f05f1aacb6d8334356593b559bb1d983dcb19efe181be7a32ccf4c521a0fae13
+H22,Watch download screen,2026-12-17T09:30:00Z,publisher,True,practice,absent,0,,absent 0,absent 0,,794466d5f2e7aff78bed01e400c530d5aa67be4c2c06178e378d3e5ddf29cb04
+H23,南馆亲子导览折页,2026-12-18T09:30:00Z,other,True,invalid,,,,,open 2,,46ba0b1479576c06d9ac55934c9fd8c09fd61b87c605c5c6cd411b2c96018d61
+H24,西馆亲子导览折页,2026-12-18T09:30:00Z,other,True,writer,wait,3,西馆的亲子导览折页还没有拿到审批。,wait 3,wait 1,,ac9d6ed0b16692b7c480a0d6160c7237f22ef6065db362a82afe4f7be438327a
+H25,北馆亲子导览折页,2026-12-18T09:30:00Z,other,True,writer,open,1,我是上次投过稿的读者。听说北馆的亲子导览折页还可以投稿。,open 1,open 3,,6e9fdd354fb3a0b7e936de2ceacd578d467cefa7ca0f882fc8267934c5a86be1
+H26,东馆亲子导览折页,2026-12-18T09:30:00Z,other,True,writer,absent,0,,absent 0,absent 0,,9b1baebfe74e8bca33cf9974a43efa863cb067273a3b1678a95a1302e0cd80ad
+H27,East bank audio tour,2026-12-19T09:30:00Z,publisher,True,practice,open,2,"For the east bank audio tour, the museum is taking offers again after a cancellation.",open 2,open 4,,460f854880dfc66afe0c7ae6de90dc91bbd2e1cccd57868593d0387c0e3834c8
+H28,West bank audio tour,2026-12-19T09:30:00Z,publisher,True,practice,taken,1,"No more bids for the west bank audio tour, please. The museum picked a local producer.",taken 1,taken 5,,eac5b928982079cac5a8d8fd8519d06ad7f6f0a530b6d11bd614c663efcf4a50
+H29,Dockside map,2026-12-19T09:30:00Z,publisher,True,invalid,,,,,taken 2,,bb7ad3b7192fc0129362c64a6a0ba2e3f0cf5a95e0e3224a50c732c58ce2ce77
+H30,River crossing soundscape,2026-12-19T09:30:00Z,publisher,True,practice,wait,3,The river crossing soundscape still needs a decision on rights.,wait 3,wait 3,,973ec63c8d0e4631b135b2896149dc5b40f23164ab4227bd5ce682d0b71c8be5
+H31,Island audio tour,2026-12-19T09:30:00Z,publisher,True,practice,wait,5,The island audio tour remains on ice until the trail reopens.,wait 5,wait 1,,a2ecc4b8745bcb2bbc1773a3f0df3cf23c48e3d3c8ef27c2bc81eb702219205f
+H32,Marina map,2026-12-19T09:30:00Z,publisher,True,invalid,,,,taken 4,,,dd7b9d9d38c041ef4be49b9644f06e94c1eb273515f05fe18237b6a16a214169

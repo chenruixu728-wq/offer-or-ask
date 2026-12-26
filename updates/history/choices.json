@@ -1,0 +1,15 @@
+{
+  "format": "offer-or-ask/decisions/v1",
+  "records": [
+    {
+      "id": "U01",
+      "review_key": "fccff5bd4f810f1a672df2fcf62c44d01eec550bf9e777e94534f1eef5f3968e",
+      "action": "skip"
+    },
+    {
+      "id": "U05",
+      "review_key": "06b5d03bd74fc09837e5a0f0e22c505ff82cf8f5bc67d5876c20b6e1e4bfbb0e",
+      "action": "wait"
+    }
+  ]
+}
