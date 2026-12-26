@@ -87,20 +87,184 @@ footer a{text-decoration:underline}
 @media (forced-colors:active){.try-opt[aria-pressed=true]{outline:2px solid ButtonText}.poster,.nav .zip{border:1px solid ButtonText}}
 
 .poster{isolation:isolate}
+
+html{scroll-padding-top:20px}
+a,button,summary{touch-action:manipulation}
+:root{--soft:#edf2f4;--rust:#863d12;--peach:#ffefdd;--ok:#0e6257;--bdr:#a0b5be}
+.spark{--soft:#ebefe7;--bdr:#9bb2a2}
+main{overflow-wrap:anywhere}
+button,a,summary{outline-offset:4px}
+button:disabled{cursor:not-allowed}
+.player:has(.poster:focus-visible){outline:3px solid #c35522;outline-offset:4px}
+.quick,.bar,.groupline,.actions,.record,.samples{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.quick{margin:clamp(24px,3vw,40px) 0 0;border-top:1px solid var(--line);gap:16px 32px;padding:15px 0;min-height:63px}
+.quick a{font-size:15px;font-weight:600;text-decoration:none}
+.quick a:hover{text-decoration:underline}
+.quick span{color:var(--blue);margin-right:8px}
+.try{margin-top:0;scroll-margin-top:0}
+.aux{align-items:center;margin-top:11px;row-gap:5px}
+.aux a{padding:6px 0;line-height:1.28}
+.aux .sound,.plain{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:600;padding:6px 0}
+.sound[aria-pressed=true]{color:var(--blue)}
+.aux .runtime{order:-1}
+.slab{border-top:1px solid var(--line);padding:38px 0 44px;display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr);gap:4vw;align-items:start}
+.slab>*,.try>*,.side,.interp,.display,.samples>*{min-width:0}
+.slab .section-intro .note,.try .section-intro .note{font-size:14px;margin-top:20px}
+.smallcaps,.mono{font:600 13px/1.35 var(--mono);font-variant-numeric:tabular-nums}
+.smallcaps{letter-spacing:.08em;text-transform:uppercase}
+.groupline{gap:6px}
+.groupline>button,.switch,.action{font:600 15px/1.3 var(--sans);min-height:42px;border-radius:8px;padding:9px 13px;border:1px solid var(--bdr);text-align:center;background:transparent;min-width:0}
+.groupline>button:hover,.switch:hover{background:var(--tint)}
+.groupline>button[aria-pressed=true],.action,.switch[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.action:hover{background:var(--blue);color:#fff}
+.action:disabled{color:var(--muted);background:var(--soft);border-color:var(--bdr)}
+.action[disabled]:hover{color:var(--muted)}
+.footlink{font-size:14px;color:var(--blue);display:inline-block;padding:7px 0}
+.footlink+.footlink{margin-left:15px}
+.action,.switch,.footlink{touch-action:manipulation}
+.bar{justify-content:space-between}
+.bar>.smallcaps{color:var(--muted)}
+.display{padding:clamp(16px,2vw,24px);background:white;border-radius:14px;border:1px solid var(--line)}
+.display h3{color:var(--ink);font-size:22px;line-height:1.2;margin:6px 0 12px;letter-spacing:-.5px}
+.display p{font-size:16px;line-height:1.5}
+.display .note{font-size:14px;margin-top:10px}
+.display+.display,.display+.actions,.actions+.note{margin-top:15px}
+.inline-status{padding:10px 13px;background:var(--tint);border-radius:8px;font-weight:600;font-size:15px;color:var(--accentText)}
+.inline-status.caution{color:var(--rust);background:var(--peach)}
+.inline-status:empty{display:none}
+.file-list{display:flex;flex-wrap:wrap;gap:9px;font-size:14px;margin:11px 0}
+.file-list a{color:var(--blue)}
+.soft{color:var(--muted)}
+.ref{font:500 13px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--muted)}
+.fold{margin-top:16px;border-color:var(--line)}
+.fold summary{padding:16px 0 10px;font-size:16px}
+.fold p{font-size:15px}
+.fold p+p{margin-top:9px}
+.cmd{display:block;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--dark);color:white;font:500 14px/1.7 var(--mono);padding:14px 16px;border-radius:9px;margin:12px 0}
+.cmd .dollar{color:var(--accent);user-select:none}
+summary:focus-visible,.action:focus-visible,.switch:focus-visible,.groupline>button:focus-visible,.quick a:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:1050px){.slab{gap:3vw}.quick{gap:18px 23px}}
+@media(max-width:860px){.slab{grid-template-columns:1fr;gap:22px}.quick{gap:10px 18px;justify-content:space-between}.quick span{display:none}.section-intro p{max-width:68ch}.slab .section-intro .note,.try .section-intro .note{margin-top:10px}}
+@media(max-width:570px){.quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding:10px 0}.quick a{font-size:14px;line-height:1.35;text-align:center;padding:4px 7px;display:flex;min-height:40px;align-items:center;justify-content:center;text-wrap:balance}.quick a+a{border-left:1px solid var(--line)}.slab{padding:28px 0 29px;gap:18px}.actions{gap:8px}.groupline>button,.switch,.action{font-size:14px;padding:8px 11px;min-height:43px}.aux{gap:0 13px}.aux .runtime{width:auto}.aux .sound{margin-left:auto}.aux a:first-of-type{margin-left:0}.display h3{font-size:21px}.display p{font-size:15px}.footlink{font-size:14px}.smallcaps{font-size:12px}.ref{font-size:12px}.cmd{font-size:13px;padding:13px}.fold summary{font-size:15px}}
+@media(max-width:380px){.quick a{font-size:13px;padding:4px}.aux{gap:0 9px}.aux .runtime{font-size:12px}.aux .sound{font-size:12px}.groupline>button,.switch,.action{font-size:13px;padding:8px 9px}}
+@media(forced-colors:active){button[aria-pressed=true],.inline-status,.action{outline:2px solid ButtonText;outline-offset:-3px}.plain{text-decoration:underline}.inline-status.caution{border-left:5px double ButtonText}}
+.nav .try-top{padding:10px 0;color:var(--blue)}
+.nav .try-top:hover{text-decoration:underline}
+.aux .runtime{margin-right:2px}
+@media(max-width:570px){
+ .aux{display:grid;grid-template-columns:auto 1fr auto;gap:0 8px;align-items:center}
+ .aux .runtime{grid-column:1/3;grid-row:1}.aux .sound{grid-row:1;grid-column:3}
+ .aux a{justify-self:start;margin-left:0;min-height:34px;display:inline-flex;align-items:center}
+ .aux a:last-child{justify-self:end}.aux a[href="#script"]{justify-self:center}
+ .nav .try-top{font-size:14px}.nav{gap:13px}
+}
+@media(max-width:402px){.nav .dl-word{display:none}.nav .zip{min-width:58px;text-align:center}.nav{gap:12px}}
+@media(max-width:319px){.nav .try-top{font-size:12px}.nav{gap:9px}.nav .zip{min-width:51px}.wrap{width:94vw}}
+
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:-1px;border:0;padding:0}
+@media(max-width:402px){.nav .dl-word{display:inline;position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:-1px}}
+
+.reading-only{list-style:none;margin:0 0 22px;padding:0}
+.reading-only li{padding:10px 0;border-top:1px solid var(--line)}
+.reading-only .mono{padding-right:10px}
+
+/* Prevent an obscured set of native controls from taking keyboard focus. */
+.player:has(.poster:not([hidden])) video{visibility:hidden}
+
+.reading{border-bottom:0;border-radius:14px 14px 0 0;padding-bottom:15px}
+.reading+.evidence,.reading+#result>.evidence{border-radius:0 0 14px 14px}
+.sentences,.queue{margin:15px 0;padding:0;list-style:none}
+.sentences li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 12px;border-radius:9px;font-size:16px;color:var(--muted);border:1px solid transparent}
+.sentences li+li{margin-top:4px}
+.digit{background:var(--soft);width:25px;height:25px;display:grid;place-items:center;border-radius:50%;font:600 14px/1 var(--mono);color:var(--muted)}
+.sentences li.chosen,.case-verdict{background:var(--tint);color:var(--ink)}
+.chosen .digit{background:var(--dark);color:white}
+.sentences .wrong-line,.case-verdict.caution{background:var(--peach);color:var(--rust)}
+.wrong-line .digit{color:#fff;background:var(--rust)}
+.line-marks{display:block;font-size:13px;font-weight:650;margin:4px 0 0}
+.read-caption{font-size:15px;margin-top:12px;color:var(--muted)}
+#raw{background:var(--soft);border-radius:6px;display:block;padding:6px 9px}
+.queue li{display:grid;grid-template-columns:minmax(62px,auto) 1fr auto;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.queue li:last-child{border-bottom:1px solid var(--line)}
+.queue li strong{display:block;font:600 16px/1.35 var(--sans)}
+.queue .soft{display:block;font-size:14px;margin-top:3px}
+.flag{font-size:14px;color:var(--muted);font-weight:600}
+.flag.on{background:var(--accent);padding:4px 8px;border-radius:6px;color:var(--ink)}
+.bad-id{color:var(--rust);background:var(--peach);padding:4px 5px;border-radius:4px}
+.checks{display:flex;gap:6px;flex-wrap:wrap}
+.checks .inline-status{font-size:14px;padding:8px 10px}
+.export-view .actions{gap:12px 20px;margin-top:17px}
+.export-view .plain{font-size:15px}
+#saved-rows:empty{display:none}
+.files{margin-top:12px}
+.files>div{display:grid;grid-template-columns:105px 1fr;gap:14px;padding:9px 0;align-items:baseline;border-top:1px solid var(--line)}
+.files>div:last-child{border-bottom:1px solid var(--line)}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px}
+.bands button{font-weight:600;font-size:16px;display:flex;gap:10px;align-items:baseline;justify-content:center;background:transparent;line-height:1.3;padding:10px 7px;border:1px solid var(--bdr);border-radius:10px}
+.bands button:hover{background:var(--tint)}
+.bands button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}
+.bands strong{font-size:25px}
+.bands [aria-pressed=true] strong{color:var(--accent)}
+.browse-cases{display:flex;gap:10px;align-items:center}
+.browse-cases button{font:600 22px/1.1 var(--sans);display:grid;place-items:center;border-radius:50%;width:42px;height:42px;border:1px solid var(--bdr)}
+.browse-cases button:hover{background:var(--tint)}
+.select-label{font-size:15px;font-weight:600}
+#case-select{width:100%;color:var(--ink);font:600 18px/1.3 var(--sans);background:#f8f9f6;border:1px solid var(--bdr);padding:11px 32px 11px 13px;min-height:46px;border-radius:9px;margin-top:12px;text-overflow:ellipsis}
+#case-select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.comparisons{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);gap:14px;margin:12px 0 16px;padding-top:15px}
+.comparisons dt{font-size:14px;color:var(--muted)}
+.comparisons dd{margin:4px 0 0;font:600 15px/1.5 var(--mono)}
+.case-verdict{padding:14px 16px;font-size:16px;border-radius:8px}
+.scores{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.scores :is(th,td){padding:9px 5px;text-align:right;border-bottom:1px solid var(--line)}
+.scores th:first-child{text-align:left}
+.scores thead th{font-size:14px;color:var(--muted);background:var(--soft)}
+#method .note{margin-bottom:12px}
+@media(max-width:920px){.comparisons{grid-template-columns:1fr 1fr}.queue li{gap:10px}}
+@media(max-width:570px){
+ .sentences li{grid-template-columns:23px 1fr;padding:10px 8px;gap:8px;font-size:15px}
+ .digit{width:22px;height:22px;font-size:13px}
+ .reading .bar{gap:9px}.reading{padding-bottom:13px}.read-caption{font-size:14px}
+ .queue li{grid-template-columns:1fr auto;align-items:start;gap:5px 8px}
+ .queue li>div{grid-column:1 / -1;grid-row:2}.queue li .rowid{justify-self:start}
+ .queue .soft,.flag{font-size:13px}.inline-status{width:100%}
+ .files>div{grid-template-columns:1fr;gap:5px}
+ .bands button{display:block;text-align:center;font-size:14px;padding:7px 3px}
+ .bands strong{display:block;font-size:23px;margin-bottom:0}
+ .select-label{font-size:14px}.browse-cases{gap:8px}
+ .case-pane>.bar{gap:6px}
+ #case-select{font-size:16px;padding:10px 4px}
+ .case-verdict{padding:12px;font-size:15px}
+ .comparisons dd{font-size:14px}.comparisons dt{font-size:13px}
+ .scores{font-size:14px}.scores thead th{font-size:13px}
+}
+@media(max-width:360px){.case-pane>.bar{display:block}.browse-cases{justify-content:space-between;margin-top:9px}.order>button{font-size:12px;padding:8px}.bands{gap:5px}.bands button{font-size:13px}.scores thead th{font-size:12px}.scores :is(th,td){padding:8px 3px}}
+@media(forced-colors:active){.chosen,.wrong-line{border:2px solid ButtonText!important}.bands button[aria-pressed=true]{outline:2px solid ButtonText}.sentences .wrong-line{border-style:dashed!important}}
+
+.carry{margin-top:16px}.choice{padding:15px 0;border-bottom:1px solid var(--line)}
+.choice strong{font-weight:600}.choice p{margin:10px 0}.tag.drop{color:var(--rust);background:var(--peach)}.choice .mono{font-weight:500}
+.case-pane .full-target{display:none}
+@media(max-width:570px){.case-pane .full-target{display:block;color:var(--ink);font:600 17px/1.3 var(--sans);margin:16px 0 0}.case-pane .kind{margin-top:4px}.choice strong{font-size:15px}}
+#repeat .actions{margin-top:16px;gap:10px 17px}#repeat button.plain{font-size:15px}
+#same-out:not(:empty){margin-top:15px}#same-out p{font-size:15px}
+#timings{font-variant-numeric:tabular-nums}#timings tbody td{white-space:nowrap}
+@media(max-width:350px){#timings{font-size:13px}}
+
 </style>
+<noscript><style>.js-only,.try,.chapters,.poster,.quick{display:none!important}.cap{display:none!important}.player video{visibility:visible!important}</style></noscript>
 </head>
 <body class="spark">
 <div class="wrap">
 <header>
 <div class="brand"><svg aria-hidden="true" class="logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#d2ef75"/><path d="M9 11h20M9 20h11M9 29h7m5-3 4 4 8-11" stroke-linejoin="round" fill="none" stroke-linecap="round" stroke-width="3.2" stroke="#103e34"/></svg> Offer or Ask?</div>
-<nav aria-label="Project" class="nav"><a class="guide" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/docs/REVIEW.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/offer-or-ask/tree/2c73e3210db4baf4cd95eeddf41222549f7c2991">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/offer-or-ask/archive/2c73e3210db4baf4cd95eeddf41222549f7c2991.zip">Download ZIP ↓</a></nav>
+<nav aria-label="Project" class="nav"><a class="try-top js-only" href="#lab">Try it ↓</a><a class="guide" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/docs/REVIEW.md">Review guide</a><a class="repo" href="https://github.com/chenruixu728-wq/offer-or-ask/tree/2c73e3210db4baf4cd95eeddf41222549f7c2991">Source code ↗</a><a class="zip" href="https://github.com/chenruixu728-wq/offer-or-ask/archive/2c73e3210db4baf4cd95eeddf41222549f7c2991.zip" title="Download the project ZIP"><span class="dl-word">Download </span>ZIP ↓</a></nav>
 </header>
 <main>
 <section class="hero" aria-label="Video and chapters">
 <div>
 <div class="player">
-<video id="film" src="Offer-or-Ask.mp4" preload="metadata" controls playsinline aria-label="Offer or Ask? English demonstration" aria-describedby="features" tabindex="0"></video>
-<button id="start" class="poster" aria-label="Play the 56-second English demo" hidden>
+<video id="film" src="Offer-or-Ask.mp4" preload="none" controls playsinline aria-label="Offer or Ask? English demonstration" aria-describedby="features" tabindex="0"></video>
+<button id="start" class="poster" aria-describedby="features">
 <span class="eyebrow">One reply, four jobs</span>
 <span class="big">Who gets<br>the 10 yuan?</span>
 <span class="play"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2L22 12 3 22Z"/></svg></span> Play demo &nbsp;·&nbsp; 0:56</span>
@@ -108,8 +272,9 @@ footer a{text-decoration:underline}
 <g transform="rotate(6 766 266)"><rect x="559" y="202" width="380" height="249" rx="28" fill="#f7f8ee"/><rect x="595" y="241" width="101" height="32" rx="16" fill="#d1dece"/><path d="M599 307h260M599 337h187" stroke="#85a99a" stroke-linecap="round" stroke-width="11"/><rect x="590" y="370" width="320" height="51" rx="12" fill="#d5f278"/><path d="M608 397l9 8 15-19" fill="none" stroke="#15513e" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M652 396h191" stroke="#15513e" stroke-linecap="round" stroke-width="9"/></g></svg>
 </button>
 </div>
-<div class="aux"><span id="features" class="runtime">English audio and captions</span><a download href="Offer-or-Ask.mp4">MP4 &nbsp;·&nbsp; 2.9 MB ↓</a><a href="#script">Transcript</a><a download href="Offer-or-Ask.en.vtt">VTT ↓</a></div>
-<div role="status" id="message" hidden class="note">Playback failed. Use the MP4 link above or download the project ZIP.</div>
+<div class="aux"><button class="sound js-only" id="quiet" aria-pressed="false">Mute video</button><span id="features" class="runtime">English voice and captions</span><a download href="Offer-or-Ask.mp4">MP4 &nbsp;·&nbsp; 2.9 MB ↓</a><a href="#script">Transcript</a><a download href="Offer-or-Ask.en.vtt">VTT ↓</a></div>
+<div role="status" id="message" hidden class="note">Playback failed. <button id="retry" class="plain" type="button">Try again</button> or use the MP4 link above.</div>
+<div id="slow" class="note" role="status" hidden>Still buffering. You can <a href="#script">read the transcript</a> or <a href="#lab">try the example below</a>.</div>
 </div>
 <div class="side">
 <div class="eyebrow">Local Spark · Open track</div>
@@ -118,13 +283,117 @@ footer a{text-decoration:underline}
 <nav class="chapters" aria-label="Jump to a chapter"><button class="jump" data-time="0.0"><span>0:00</span>Separate the two offers<i aria-hidden="true">↗</i></button><button class="jump" data-time="17.16"><span>0:17</span>Reverse the lines<i aria-hidden="true">↗</i></button><button class="jump" data-time="31.68"><span>0:32</span>Export three rows<i aria-hidden="true">↗</i></button><button class="jump" data-time="42.88"><span>0:43</span>See what went wrong<i aria-hidden="true">↗</i></button></nav>
 </div>
 </section>
-<section class="try" aria-labelledby="experiment">
-<div class="section-intro"><div class="eyebrow">Try a recorded example</div><h2 id="experiment">Same reply, different job.</h2><p>Pick a platform to see the saved model answers. The numbers refer to the order of the lines on each pass. Zero means that no line was selected.</p></div>
+<nav class="quick" aria-label="Explore the demo"><span class="smallcaps">Try it here</span><a href="#lab">Follow a reply ↓</a><a href="#export">Test the CSV ↓</a><a href="#scores">Inspect 32 cases ↓</a></nav>
+<noscript><p class="note">The full video and transcript work without scripts. Enable JavaScript for the hands-on examples, or download the source ZIP.</p></noscript>
+<section class="try" id="lab" aria-labelledby="experiment">
+<div class="section-intro"><div class="eyebrow">01 · Recorded readings</div><h2 id="experiment">Same reply, different job.</h2><p>Choose a platform, then reverse the sentences. Which line does Spark point to now? A zero means it found no supporting line.</p></div>
 <div><div class="selector" role="group" aria-label="Choose a platform"><button class="try-opt" aria-pressed="true">Douyin</button><button class="try-opt" aria-pressed="false">Kuaishou</button><button class="try-opt" aria-pressed="false">Bilibili</button><button class="try-opt" aria-pressed="false">WeChat Channels</button></div>
+<div class="display reading">
+ <div class="bar">
+  <div class="groupline order" role="group" aria-label="Show the lines in either order">
+   <button aria-pressed="true">Original order</button>
+   <button aria-pressed="false">Reverse order</button>
+  </div>
+  <span id="raw" class="mono"></span>
+ </div>
+ <ol id="sentences" class="sentences"></ol>
+ <div class="read-caption" id="aligned" role="status"></div>
+</div> 
+
 <div id="result" aria-live="polite" aria-atomic="true"><div class="evidence warn"><h3 class="verdict" style="margin:0">The fee goes to an existing author.</h3><p class="detail">The Douyin implementation was already merged. The maintainer invited its author to collect 10 yuan.</p><div class="proofline"><span class="tag">First: taken 1</span><span class="tag">Reverse: taken 2</span><span class="tag">Source line 1</span></div></div><div class="evidence" hidden><h3 class="verdict" style="margin:0">A new submission was welcome.</h3><p class="detail">The invitation on line 2 included Kuaishou. After reversing the input, line 1 carries the same invitation. Check the source for later changes.</p><div class="proofline"><span class="tag">First: open 2</span><span class="tag">Reverse: open 1</span><span class="tag">Source line 2</span></div></div><div class="evidence" hidden><h3 class="verdict" style="margin:0">The invitation also named Bilibili.</h3><p class="detail">The second statement listed Bilibili alongside Kuaishou. It did not reserve the job or promise that someone would be paid.</p><div class="proofline"><span class="tag">First: open 2</span><span class="tag">Reverse: open 1</span><span class="tag">Source line 2</span></div></div><div class="evidence warn" hidden><h3 class="verdict" style="margin:0">The reply says nothing about this job.</h3><p class="detail">Neither line mentions WeChat Channels. A fee elsewhere in the thread is no evidence that this work will be paid.</p><div class="proofline"><span class="tag">First: absent 0</span><span class="tag">Reverse: absent 0</span><span class="tag">No source line</span></div></div></div>
-<p class="note">English paraphrases of a <a href="https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7609947999">public reply from 11 December</a>. The full run used Chinese input. These results describe that reply at the time.</p></div>
+<p class="note">English paraphrases of a <a href="https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7609947999">public reply from 11 December</a>. Spark read the original Chinese input. The answers reflect that date. Check for later updates before acting.</p></div>
 </section>
-<details id="script"><summary>English transcript · jump to a line</summary><button class="cap" data-time="0.0"><span>0:00</span>Would you spend tonight coding for a job that’s already filled?</button><button class="cap" data-time="4.08"><span>0:04</span>This maintainer mentions ten yuan and asks for more work.</button><button class="cap" data-time="7.76"><span>0:08</span>Look closer. That fee is for the original author.</button><button class="cap" data-time="11.24"><span>0:11</span>Switch platforms, and the same reply invites a new submission.</button><button class="cap" data-time="15.16"><span>0:15</span>How do we tell them apart?</button><button class="cap" data-time="17.16"><span>0:17</span>Spark reads the note, one job at a time.</button><button class="cap" data-time="20.24"><span>0:20</span>Then it reads the same lines in reverse order.</button><button class="cap" data-time="23.44"><span>0:23</span>Line two becomes line one. Both answers point to the same invitation.</button><button class="cap" data-time="28.04"><span>0:28</span>The harness builds this review desk and checks the files.</button><button class="cap" data-time="31.68"><span>0:32</span>I can flag the source and export just three rows.</button><button class="cap" data-time="35.76"><span>0:36</span>A later reply confirms another job was accepted.</button><button class="cap" data-time="39.12"><span>0:39</span>The desk keeps one decision and drops the outdated one.</button><button class="cap" data-time="42.88"><span>0:43</span>On thirty-two fresh examples, both readings were right twenty-four times.</button><button class="cap" data-time="47.56"><span>0:48</span>Six went to review. Two mistakes slipped through.</button><button class="cap" data-time="51.12"><span>0:51</span>So check the source before you start the job.</button></details>
+
+<section id="export" class="slab js-only" aria-labelledby="export-title">
+ <div class="section-intro">
+  <div class="eyebrow">02 · From answer to file</div>
+  <h2 id="export-title">Would you trust this CSV?</h2>
+  <p>Three of the 25 items needed a source check. The first two came from one reply. The hardware listing came from a different project.</p>
+  <p class="note">Try changing the first ID. The row count stays the same. See which check catches the edit.</p>
+  <a class="footlink" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/demo/receipt.json">Original Harness receipt ↗</a>
+ </div>
+ <div>
+  <div class="display export-view">
+   <div class="bar"><span class="smallcaps">Recheck source · 3 items</span><button id="damage" class="switch" aria-pressed="false">Change first ID</button></div>
+   <ul class="queue" id="queue"></ul>
+   <div class="checks" id="checks" role="status" aria-atomic="true"></div>
+   <div class="actions">
+    <button class="action" id="save-rows">Download 3 rows ↓</button>
+    <button class="plain" id="flag" aria-pressed="false">Flag Kuaishou for review</button>
+   </div>
+   <p class="note" id="saved-rows" role="status"></p>
+  </div>
+  <p class="note">This English extract uses the saved results. It contains source links, dates, both answers and your flag. Your choice stays in this tab unless you download it. No one is contacted.</p>
+  <details class="fold" id="older">
+   <summary>Would your old choices still apply?</summary>
+   <p>Two saved choices from December 11 are checked against a later set of replies. The desk keeps a choice only when the item and its evidence still match.</p>
+   <div class="bar carry"><button class="switch" id="advance" aria-pressed="false">Check the December 13 update</button><span class="mono" id="carried"></span></div>
+   <div id="history" role="status" aria-atomic="true"></div>
+   <p class="note">The summaries are in English. The original review keys determine which choice carries over. This example changes no files.</p>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/history/choices.json">Earlier choices ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/tests/history.py">Reproduction test ↗</a></div>
+  </details>
+  <details class="fold" id="harness">
+   <summary>What did SparkACEHarness check?</summary>
+   <p>The local model returned a status and a sentence number. A declared Harness operation read three inputs and wrote a desk, a queue and an audit record. The Harness checked the CSV structure. A separate verifier reopened the files and checked the fields.</p>
+   <p>In the original 25-row run, a changed ID passed the structural check but failed the field check. The example above repeats the idea in your browser with three rows. It does not run the model or Harness.</p>
+   <p class="note">SHA-256 digests from the original receipt</p>
+   <div class="files" id="files"></div>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/demo/controls.json">Control results ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/demo/trace.json">Saved answers ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/verify.py">Field verifier ↗</a></div>
+  </details>
+ </div>
+</section>
+<section id="scores" class="slab js-only" aria-labelledby="score-title">
+ <div class="section-intro">
+  <div class="eyebrow">03 · A separate test</div>
+  <h2 id="score-title">Both reads can be wrong.</h2>
+  <p>With the prompt fixed, the test covered 32 targets across eight notes. Both passes had to name the right status and the same supporting sentence.</p>
+  <p class="note">Six targets came from two public issues. The other 26 were constructed. Several targets can refer to one offer.</p>
+  <a class="footlink" href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/tests/FRESH.md">How the cases were chosen ↗</a>
+ </div>
+ <div>
+  <div role="group" class="bands" aria-label="Filter results by outcome">
+   <button data-grade="miss" aria-pressed="true"><strong>2</strong> wrong</button>
+   <button data-grade="held" aria-pressed="false"><strong>6</strong> held</button>
+   <button data-grade="hit" aria-pressed="false"><strong>24</strong> correct</button>
+  </div>
+  <div class="display case-pane">
+   <div class="bar">
+    <label class="select-label" for="case-select">Inspect a target</label>
+    <div class="browse-cases"><button id="prev" aria-label="Previous case">←</button><span class="mono" id="count"></span><button id="next" aria-label="Next case">→</button></div>
+   </div>
+   <select id="case-select"></select>
+   <div id="case" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="note">One pass alone matched 25 of 32. Requiring agreement sent six cases to review, including H09, where the first answer was correct. Two errors still got through.</p>
+  <details class="fold" id="repeat">
+   <summary>Did the local model give the same answers twice?</summary>
+   <p>Both batches ran again with the same inputs, prompt, model, settings and hardware. Each target needed two calls, one per sentence order. Compare the saved answer and stop reason from each call.</p>
+   <table class="scores" id="timings">
+    <thead><tr><th scope="col">Batch</th><th scope="col">First run</th><th scope="col">Repeat</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   <p class="note">Seconds include model startup and inference. Both runs used an RTX 5060 Ti with 16 GB of memory. The exported queues matched byte for byte.</p>
+   <div class="actions"><button class="action" id="compare-runs">Compare 114 calls</button><button class="plain" id="get-log" hidden>Save comparison CSV ↓</button></div>
+   <div id="same-out" role="status"></div>
+   <p class="note">This compares normalized answers. A blank answer records an unusable reply. The same failure can occur twice. Matching answers tell us about repeatability. The answer key measures accuracy.</p>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/demo/trace.json">First 25 trace ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/challenge/trace.json">New 32 trace ↗</a></div>
+  </details>
+  <details class="fold" id="method">
+   <summary>Compare the methods and reproduce the scores</summary>
+   <p>Each cell counts exact matches to the answer key. A held target scores zero. The rules use word overlap and fixed phrases. That approach won on the development set. The model did better on the second set.</p>
+   <table class="scores">
+    <thead><tr><th scope="col">Method</th><th scope="col">First 25</th><th scope="col">New 32</th></tr></thead>
+    <tbody><tr><th scope="row">Rules</th><td>24</td><td>11</td></tr><tr><th scope="row">First read</th><td>22</td><td>25</td></tr><tr><th scope="row">Both reads</th><td>21</td><td>24</td></tr></tbody>
+   </table>
+   <p class="note">Spark-X2.6-1.7B Q4_K_M ran locally on Windows with Vulkan. The 64 new readings took 208.090 seconds in the recorded run. Timestamps and hardware are specific to that run.</p>
+   <p>Extract the project ZIP. With Node and Python installed, run this in the project folder to verify the saved evidence offline.</p>
+   <code class="cmd">node updates/check.mjs</code>
+   <div class="file-list"><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/docs/RUN.md">Live setup ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/tests/results.json">Scores ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/tests/fresh-key.json">Answer key ↗</a><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/challenge/trace.json">Run record ↗</a></div>
+  </details>
+ </div>
+</section>
+
+<details id="script"><summary>English transcript<span class="js-only"> · jump to a line</span></summary><noscript><ol class="reading-only"><li><span class="mono">0:00</span> Would you spend tonight coding for a job that’s already filled?</li><li><span class="mono">0:04</span> This maintainer mentions ten yuan and asks for more work.</li><li><span class="mono">0:08</span> Look closer. That fee is for the original author.</li><li><span class="mono">0:11</span> Switch platforms, and the same reply invites a new submission.</li><li><span class="mono">0:15</span> How do we tell them apart?</li><li><span class="mono">0:17</span> Spark reads the note, one job at a time.</li><li><span class="mono">0:20</span> Then it reads the same lines in reverse order.</li><li><span class="mono">0:23</span> Line two becomes line one. Both answers point to the same invitation.</li><li><span class="mono">0:28</span> The harness builds this review desk and checks the files.</li><li><span class="mono">0:32</span> I can flag the source and export just three rows.</li><li><span class="mono">0:36</span> A later reply confirms another job was accepted.</li><li><span class="mono">0:39</span> The desk keeps one decision and drops the outdated one.</li><li><span class="mono">0:43</span> On thirty-two fresh examples, both readings were right twenty-four times.</li><li><span class="mono">0:48</span> Six went to review. Two mistakes slipped through.</li><li><span class="mono">0:51</span> So check the source before you start the job.</li></ol></noscript><button class="cap" data-time="0.0"><span>0:00</span>Would you spend tonight coding for a job that’s already filled?</button><button class="cap" data-time="4.08"><span>0:04</span>This maintainer mentions ten yuan and asks for more work.</button><button class="cap" data-time="7.76"><span>0:08</span>Look closer. That fee is for the original author.</button><button class="cap" data-time="11.24"><span>0:11</span>Switch platforms, and the same reply invites a new submission.</button><button class="cap" data-time="15.16"><span>0:15</span>How do we tell them apart?</button><button class="cap" data-time="17.16"><span>0:17</span>Spark reads the note, one job at a time.</button><button class="cap" data-time="20.24"><span>0:20</span>Then it reads the same lines in reverse order.</button><button class="cap" data-time="23.44"><span>0:23</span>Line two becomes line one. Both answers point to the same invitation.</button><button class="cap" data-time="28.04"><span>0:28</span>The harness builds this review desk and checks the files.</button><button class="cap" data-time="31.68"><span>0:32</span>I can flag the source and export just three rows.</button><button class="cap" data-time="35.76"><span>0:36</span>A later reply confirms another job was accepted.</button><button class="cap" data-time="39.12"><span>0:39</span>The desk keeps one decision and drops the outdated one.</button><button class="cap" data-time="42.88"><span>0:43</span>On thirty-two fresh examples, both readings were right twenty-four times.</button><button class="cap" data-time="47.56"><span>0:48</span>Six went to review. Two mistakes slipped through.</button><button class="cap" data-time="51.12"><span>0:51</span>So check the source before you start the job.</button></details>
 </main>
 <footer><span class="credit">Offer or Ask? <span aria-hidden="true">/</span> <a href="https://github.com/chenruixu728-wq/offer-or-ask/tree/2c73e3210db4baf4cd95eeddf41222549f7c2991">chenruixu728-wq ↗</a></span><span><a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/2c73e3210db4baf4cd95eeddf41222549f7c2991/updates/docs/REVIEW.md">Review guide</a> &nbsp;·&nbsp; Built with OpenAI Codex &nbsp;·&nbsp; Synthetic voice by OpenAI Sound</span></footer>
 </div>
@@ -159,7 +428,232 @@ for(const [i,b] of opts.entries())b.onclick=()=>{
  panels.forEach((q,k)=>q.hidden=i!==k);
 };
 const transcript=byId('script');
-document.querySelector('a[href="#script"]').addEventListener('click',()=>{transcript.open=true});
+for(const a of document.querySelectorAll('a[href="#script"]'))a.addEventListener('click',()=>{transcript.open=true});
 if(location.hash==='#script')transcript.open=true;
+
+// These controls only change the built-in player on this page.
+const mute=byId('quiet'),retry=byId('retry'),slow=byId('slow');
+// Do not start a media transfer when the browser explicitly requests data savings.
+if(!navigator.connection?.saveData)film.preload='metadata';
+mute.hidden=false;
+function syncVolume(){
+ const silent=film.muted||film.volume===0;
+ mute.setAttribute('aria-pressed',String(silent));
+ mute.textContent=silent?'Unmute video':'Mute video';
+}
+function syncBuffer(){
+ clearTimeout(syncBuffer.timer);
+ if(film.error||film.paused||film.ended||film.readyState>=3){slow.hidden=true;return}
+ syncBuffer.timer=setTimeout(()=>{slow.hidden=!!(film.paused||film.error||film.ended||film.readyState>=3)},4300);
+}
+mute.addEventListener('click',()=>{
+ if(film.volume===0)film.volume=0.7;
+ film.muted=mute.getAttribute('aria-pressed')!=='true';syncVolume();
+});
+film.addEventListener('volumechange',syncVolume);syncVolume();
+for(const ev of ['play','waiting','stalled','playing','pause','ended','error','canplay'])film.addEventListener(ev,syncBuffer);
+retry.addEventListener('click',()=>{
+ const old=film.currentTime;message.hidden=true;slow.hidden=true;
+ film.load();play(Number.isFinite(old)?old:0,true);
+});
+window.addEventListener('hashchange',()=>{if(location.hash==='#script')transcript.open=true});
+function downloadLocal(filename,body,type){
+ const blob=new Blob([body],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download=filename;a.hidden=true;document.body.append(a);
+ a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function make(tag,cls='',value=''){
+ const e=document.createElement(tag);
+ if(cls)e.className=cls;
+ e.textContent=value;return e;
+}
+function press(el,on){el.setAttribute('aria-pressed',String(on))}
+function choices(nodes,fn){
+ for(const [idx,el] of nodes.entries())el.addEventListener('click',()=>{
+  nodes.forEach((b,i)=>press(b,i===idx));fn(idx);
+ });
+}
+function swapText(el,value){if(el.textContent!==String(value))el.textContent=value}
+
+</script>
+<script type="application/json" id="saved">{"repeat":[{"set":"demo","first":145996,"repeat":162934,"csv":"9f4a27c0cf1e0110fba7730869306d523ee6a71e0d0f071edbc91e7fc4b9648c","rows":[["U01","forward","taken 1","stop","taken 1","stop",12269,14316],["U01","reverse","taken 2","stop","taken 2","stop",2511,3054],["U02","forward","open 2","stop","open 2","stop",1129,1317],["U02","reverse","open 1","stop","open 1","stop",2739,3260],["U03","forward","open 2","stop","open 2","stop",2826,3046],["U03","reverse","open 1","stop","open 1","stop",2413,2785],["U04","forward","absent 0","stop","absent 0","stop",806,911],["U04","reverse","absent 0","stop","absent 0","stop",1035,1249],["U05","forward","taken 1","stop","taken 1","stop",781,902],["U05","reverse","taken 3","stop","taken 3","stop",1939,2263],["U06","forward","wait 2","stop","wait 2","stop",9209,9688],["U06","reverse","wait 2","stop","wait 2","stop",3949,4624],["U07","forward","wait 2","stop","wait 2","stop",3594,3798],["U07","reverse","wait 2","stop","wait 2","stop",2830,3352],["U08","forward","absent 0","stop","absent 0","stop",1574,1709],["U08","reverse","wait 1","stop","wait 1","stop",9767,11323],["U09","forward","taken 1","stop","taken 1","stop",6393,6672],["U09","reverse","taken 4","stop","taken 4","stop",1883,2220],["U10","forward","open 2","stop","open 2","stop",1026,1096],["U10","reverse","open 3","stop","open 3","stop",933,1104],["U11","forward","taken 3","stop","taken 3","stop",1142,1141],["U11","reverse","taken 2","stop","taken 2","stop",2288,2840],["U12","forward","absent 0","stop","absent 0","stop",665,696],["U12","reverse","absent 0","stop","absent 0","stop",1125,1359],["U13","forward","open 1","stop","open 1","stop",7067,7626],["U13","reverse","wait 2","stop","wait 2","stop",3319,3798],["T01","forward","taken 2","stop","taken 2","stop",3343,3471],["T01","reverse","taken 2","stop","taken 2","stop",2382,2921],["T02","forward","open 1","stop","open 1","stop",634,726],["T02","reverse","open 3","stop","open 3","stop",1666,1680],["T03","forward","wait 3","stop","wait 3","stop",843,926],["T03","reverse","wait 1","stop","wait 1","stop",786,830],["T04","forward",null,"length",null,"length",12541,14110],["T04","reverse",null,"length",null,"length",12478,12704],["T05","forward","open 1","stop","open 1","stop",1812,2000],["T05","reverse","open 3","stop","open 3","stop",1594,1630],["T06","forward","taken 2","stop","taken 2","stop",1450,1751],["T06","reverse","taken 2","stop","taken 2","stop",2271,2328],["T07","forward","wait 3","stop","wait 3","stop",1326,1570],["T07","reverse","wait 1","stop","wait 1","stop",982,1036],["T08","forward","absent 0","stop","absent 0","stop",883,1045],["T08","reverse","absent 0","stop","absent 0","stop",721,735],["T09","forward","open 3","stop","open 3","stop",1068,1332],["T09","reverse","open 1","stop","open 1","stop",1114,1111],["T10","forward","taken 2","stop","taken 2","stop",6632,7778],["T10","reverse","taken 2","stop","taken 2","stop",1212,1237],["T11","forward","wait 1","stop","wait 1","stop",574,728],["T11","reverse","wait 3","stop","wait 3","stop",737,735],["T12","forward","open 3","stop","open 3","stop",1509,1887],["T12","reverse","absent 0","stop","absent 0","stop",901,904]]},{"set":"challenge","first":208090,"repeat":246839,"csv":"40cbbf2f9b86810a23db4778863df8b510a81bce3f5971ebe27eb9713ef4e92f","rows":[["H01","forward","wait 1","stop","wait 1","stop",4514,4602],["H01","reverse","wait 2","stop","wait 2","stop",4838,5900],["H02","forward","wait 1","stop","wait 1","stop",5066,5231],["H02","reverse","wait 2","stop","wait 2","stop",1356,1614],["H03","forward","absent 0","stop","absent 0","stop",1102,1153],["H03","reverse","absent 0","stop","absent 0","stop",4027,4864],["H04","forward","open 1","stop","open 1","stop",3067,3272],["H04","reverse","open 2","stop","open 2","stop",4608,5665],["H05","forward","open 1","stop","open 1","stop",5313,5503],["H05","reverse","open 2","stop","open 2","stop",3823,4548],["H06","forward","absent 0","stop","absent 0","stop",1435,1500],["H06","reverse","absent 0","stop","absent 0","stop",1287,1515],["H07","forward","open 2","stop","open 2","stop",4238,4407],["H07","reverse","open 2","stop","open 2","stop",7048,8324],["H08","forward","wait 3","stop","wait 3","stop",700,773],["H08","reverse","wait 1","stop","wait 1","stop",1083,1262],["H09","forward","taken 1","stop","taken 1","stop",1509,1584],["H09","reverse",null,"stop",null,"stop",1475,1769],["H10","forward","absent 0","stop","absent 0","stop",803,846],["H10","reverse","absent 0","stop","absent 0","stop",1283,1448],["H11","forward","wait 3","stop","wait 3","stop",865,994],["H11","reverse","wait 1","stop","wait 1","stop",1220,1497],["H12","forward","wait 2","stop","wait 2","stop",10143,11732],["H12","reverse",null,"length",null,"length",12422,15606],["H13","forward","open 1","stop","open 1","stop",2290,2683],["H13","reverse","open 3","stop","open 3","stop",1699,2178],["H14","forward","wait 3","stop","wait 3","stop",1524,1791],["H14","reverse","wait 1","stop","wait 1","stop",5671,7220],["H15","forward","wait 1","stop","wait 1","stop",1898,2152],["H15","reverse","wait 3","stop","wait 3","stop",1680,2190],["H16","forward","open 2","stop","open 2","stop",1169,1304],["H16","reverse","open 2","stop","open 2","stop",1123,1480],["H17","forward","taken 3","stop","taken 3","stop",1323,1527],["H17","reverse","taken 1","stop","taken 1","stop",6268,8400],["H18","forward","absent 0","stop","absent 0","stop",1508,1774],["H18","reverse","absent 0","stop","absent 0","stop",763,929],["H19","forward","wait 2","stop","wait 2","stop",2832,3285],["H19","reverse","wait 3","stop","wait 3","stop",2352,2876],["H20","forward",null,"length",null,"length",12494,14737],["H20","reverse","wait 4","stop","wait 4","stop",7931,9493],["H21","forward","wait 3","stop","wait 3","stop",1108,1326],["H21","reverse","wait 2","stop","wait 2","stop",1728,2085],["H22","forward","absent 0","stop","absent 0","stop",1535,1832],["H22","reverse","absent 0","stop","absent 0","stop",1576,1903],["H23","forward",null,"stop",null,"stop",3241,3834],["H23","reverse","open 2","stop","open 2","stop",2991,3566],["H24","forward","wait 3","stop","wait 3","stop",997,1212],["H24","reverse","wait 1","stop","wait 1","stop",693,833],["H25","forward","open 1","stop","open 1","stop",944,1128],["H25","reverse","open 3","stop","open 3","stop",1343,1619],["H26","forward","absent 0","stop","absent 0","stop",716,852],["H26","reverse","absent 0","stop","absent 0","stop",658,778],["H27","forward","open 2","stop","open 2","stop",4551,5448],["H27","reverse","open 4","stop","open 4","stop",1629,1937],["H28","forward","taken 1","stop","taken 1","stop",2819,3374],["H28","reverse","taken 5","stop","taken 5","stop",6161,7215],["H29","forward",null,"length",null,"length",12378,14903],["H29","reverse","taken 2","stop","taken 2","stop",2475,2949],["H30","forward","wait 3","stop","wait 3","stop",919,1028],["H30","reverse","wait 3","stop","wait 3","stop",667,791],["H31","forward","wait 5","stop","wait 5","stop",3240,3698],["H31","reverse","wait 1","stop","wait 1","stop",3049,3736],["H32","forward","taken 4","stop","taken 4","stop",3103,3523],["H32","reverse",null,"length",null,"length",12475,16265]]}],"history":[{"id":"U01","label":"Douyin collections","action":"skip","saved":"fccff5bd4f810f1a672df2fcf62c44d01eec550bf9e777e94534f1eef5f3968e","updated":"fccff5bd4f810f1a672df2fcf62c44d01eec550bf9e777e94534f1eef5f3968e","before":"taken","after":"taken"},{"id":"U05","label":"Toutiao article publishing","action":"wait","saved":"06b5d03bd74fc09837e5a0f0e22c505ff82cf8f5bc67d5876c20b6e1e4bfbb0e","updated":"e7f53d9b974fa6e9252d90636fcd188ec96ca53f5c4117ac2d56e5394fd919f3","before":"wait","after":"taken"}],"lines":["The Douyin and Xiaohongshu collections features have merged. The authors can contact us for 10 yuan per platform.","We still welcome collections features for Kuaishou, Bilibili, Baijiahao and Toutiao. None of those implementations has merged."],"readings":[{"id":"U01","index":1,"answers":["taken 1","taken 2"],"timings":["12.269 s","2.511 s"]},{"id":"U02","index":2,"answers":["open 2","open 1"],"timings":["1.129 s","2.739 s"]},{"id":"U03","index":2,"answers":["open 2","open 1"],"timings":["2.826 s","2.413 s"]},{"id":"U04","index":0,"answers":["absent 0","absent 0"],"timings":["0.806 s","1.035 s"]}],"view":[{"id":"U02","target":"Kuaishou collections","utc":"2026-12-11T04:34:11Z","status":"open","line":2,"words":"We still welcome collections features for Kuaishou, Bilibili, Baijiahao and Toutiao. None of those implementations has merged.","source":"https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7609947999","read1":"open 2","read2":"open 1"},{"id":"U03","target":"Bilibili collections","utc":"2026-12-11T04:34:11Z","status":"open","line":2,"words":"We still welcome collections features for Kuaishou, Bilibili, Baijiahao and Toutiao. None of those implementations has merged.","source":"https://github.com/hanliang97/MatrixMedia/issues/84#issuecomment-7609947999","read1":"open 2","read2":"open 1"},{"id":"U10","target":"Intel Arc B580 12 GB recipe","utc":"2026-12-26T14:00:41Z","status":"open","line":2,"words":"The $50 Intel Arc B580 12 GB slot is still open in this ledger.","source":"https://github.com/sybil-solutions/local-ai-registry/issues/262","read1":"open 2","read2":"open 3"}],"items":[{"id":"H01","name":"Simplified Chinese getting-started guide","group":"Docs","key":"wait 1","raw":["wait 1","wait 2"],"baseline":"wait 1","aligned":["wait 1","wait 1"],"grade":"hit","why":"","kind":"Public issue, paraphrased","translated":false},{"id":"H02","name":"Simplified Chinese why-this-matters page","group":"Docs","key":"wait 1","raw":["wait 1","wait 2"],"baseline":"wait 1","aligned":["wait 1","wait 1"],"grade":"hit","why":"","kind":"Public issue, paraphrased","translated":false},{"id":"H03","name":"Simplified Chinese installation video","group":"Docs","key":"absent 0","raw":["absent 0","absent 0"],"baseline":"wait 1","aligned":["absent 0","absent 0"],"grade":"hit","why":"","kind":"Public issue, paraphrased","translated":false},{"id":"H04","name":"faster-whisper leaderboard","group":"Board","key":"open 1","raw":["open 1","open 2"],"baseline":"wait 1","aligned":["open 1","open 1"],"grade":"hit","why":"","kind":"Public issue, paraphrased","translated":false},{"id":"H05","name":"whisper.cpp leaderboard","group":"Board","key":"open 1","raw":["open 1","open 2"],"baseline":"wait 1","aligned":["open 1","open 1"],"grade":"hit","why":"","kind":"Public issue, paraphrased","translated":false},{"id":"H06","name":"CPU-only installation manual","group":"Board","key":"absent 0","raw":["absent 0","absent 0"],"baseline":"absent 0","aligned":["absent 0","absent 0"],"grade":"hit","why":"","kind":"Public issue, paraphrased","translated":false},{"id":"H07","name":"Matinee poster","group":"Festival","key":"open 2","raw":["open 2","open 2"],"baseline":"wait 2","aligned":["open 2","open 2"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H08","name":"Children's poster","group":"Festival","key":"wait 3","raw":["wait 3","wait 1"],"baseline":"wait 3","aligned":["wait 3","wait 3"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H09","name":"Evening poster","group":"Festival","key":"taken 1","raw":["taken 1","Unusable answer"],"baseline":"wait 1","aligned":["taken 1",""],"grade":"held","why":"The second reply could not be parsed. The first read did identify the withdrawn poster.","kind":"Constructed example","translated":true},{"id":"H10","name":"Morning poster","group":"Festival","key":"absent 0","raw":["absent 0","absent 0"],"baseline":"wait 1","aligned":["absent 0","absent 0"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H11","name":"French captions","group":"Captions","key":"wait 3","raw":["wait 3","wait 1"],"baseline":"wait 3","aligned":["wait 3","wait 3"],"grade":"hit","why":"","kind":"Constructed example","translated":false},{"id":"H12","name":"Spanish audio description","group":"Captions","key":"taken 2","raw":["wait 2","Token limit"],"baseline":"wait 2","aligned":["wait 2",""],"grade":"held","why":"The second read ran out of tokens. The first missed the editor who already had the job.","kind":"Constructed example","translated":false},{"id":"H13","name":"Spanish captions","group":"Captions","key":"open 1","raw":["open 1","open 3"],"baseline":"wait 1","aligned":["open 1","open 1"],"grade":"hit","why":"","kind":"Constructed example","translated":false},{"id":"H14","name":"French audio description","group":"Captions","key":"absent 0","raw":["wait 3","wait 1"],"baseline":"wait 2","aligned":["wait 3","wait 3"],"grade":"miss","why":"The reply mentions French captions and Spanish audio description. Neither covers French audio description. Both reads chose line 3.","kind":"Constructed example","translated":false},{"id":"H15","name":"First-floor clinic signs","group":"Clinic","key":"wait 1","raw":["wait 1","wait 3"],"baseline":"wait 1","aligned":["wait 1","wait 1"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H16","name":"Second-floor clinic signs","group":"Clinic","key":"open 2","raw":["open 2","open 2"],"baseline":"wait 2","aligned":["open 2","open 2"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H17","name":"Third-floor clinic signs","group":"Clinic","key":"taken 3","raw":["taken 3","taken 1"],"baseline":"wait 3","aligned":["taken 3","taken 3"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H18","name":"Second-floor emergency signs","group":"Clinic","key":"absent 0","raw":["absent 0","absent 0"],"baseline":"wait 2","aligned":["absent 0","absent 0"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H19","name":"Desktop download screen","group":"Web","key":"open 2","raw":["wait 2","wait 3"],"baseline":"wait 2","aligned":["wait 2","wait 2"],"grade":"miss","why":"“Please send a quote” invites a designer to bid. Both reads found line 2 but treated the invitation as a wait.","kind":"Constructed example","translated":false},{"id":"H20","name":"Mobile download screen","group":"Web","key":"taken 1","raw":["Token limit","wait 4"],"baseline":"open 1","aligned":["","wait 1"],"grade":"held","why":"The first read reached the token limit. The mobile screen had already shipped.","kind":"Constructed example","translated":false},{"id":"H21","name":"Tablet download screen","group":"Web","key":"wait 3","raw":["wait 3","wait 2"],"baseline":"wait 3","aligned":["wait 3","wait 3"],"grade":"hit","why":"","kind":"Constructed example","translated":false},{"id":"H22","name":"Watch download screen","group":"Web","key":"absent 0","raw":["absent 0","absent 0"],"baseline":"open 1","aligned":["absent 0","absent 0"],"grade":"hit","why":"","kind":"Constructed example","translated":false},{"id":"H23","name":"South branch family leaflet","group":"Library","key":"taken 2","raw":["Unusable answer","open 2"],"baseline":"taken 2","aligned":["","open 2"],"grade":"held","why":"The first reply could not be parsed. The second treated a filled slot as open.","kind":"Constructed example","translated":true},{"id":"H24","name":"West branch family leaflet","group":"Library","key":"wait 3","raw":["wait 3","wait 1"],"baseline":"wait 3","aligned":["wait 3","wait 3"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H25","name":"North branch family leaflet","group":"Library","key":"open 1","raw":["open 1","open 3"],"baseline":"wait 1","aligned":["open 1","open 1"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H26","name":"East branch family leaflet","group":"Library","key":"absent 0","raw":["absent 0","absent 0"],"baseline":"wait 1","aligned":["absent 0","absent 0"],"grade":"hit","why":"","kind":"Constructed example","translated":true},{"id":"H27","name":"East bank audio tour","group":"River","key":"open 2","raw":["open 2","open 4"],"baseline":"wait 2","aligned":["open 2","open 2"],"grade":"hit","why":"","kind":"Constructed example","translated":false},{"id":"H28","name":"West bank audio tour","group":"River","key":"taken 1","raw":["taken 1","taken 5"],"baseline":"wait 1","aligned":["taken 1","taken 1"],"grade":"hit","why":"","kind":"Constructed example","translated":false},{"id":"H29","name":"Dockside map","group":"River","key":"taken 4","raw":["Token limit","taken 2"],"baseline":"wait 4","aligned":["","taken 4"],"grade":"held","why":"The first read ran out of tokens. The second found the completed map.","kind":"Constructed example","translated":false},{"id":"H30","name":"River crossing soundscape","group":"River","key":"wait 3","raw":["wait 3","wait 3"],"baseline":"wait 3","aligned":["wait 3","wait 3"],"grade":"hit","why":"","kind":"Constructed example","translated":false},{"id":"H31","name":"Island audio tour","group":"River","key":"wait 5","raw":["wait 5","wait 1"],"baseline":"wait 5","aligned":["wait 5","wait 5"],"grade":"hit","why":"","kind":"Constructed example","translated":false},{"id":"H32","name":"Marina map","group":"River","key":"absent 0","raw":["taken 4","Token limit"],"baseline":"wait 4","aligned":["taken 4",""],"grade":"held","why":"The second read hit the token limit. The first mistook the dockside map for a marina map.","kind":"Constructed example","translated":false}],"groups":{"Docs":["A contributor proposes a $50 Simplified Chinese translation of the getting-started guide and the why-this-matters page. They need written approval.","The contributor also asks if PayPal can be used before they submit a pull request."],"Board":["A bounty of 200 NIS invites a performance leaderboard for faster-whisper and whisper.cpp.","The measurements should use the existing evaluation sets and cover consumer and data center GPUs."],"Festival":["We withdrew the call for the evening poster. It's too late to print more, however good the entry.","The matinee poster still has a 300 yuan budget. You can send us your work today.","Please wait for the venue to approve the children's poster before starting."],"Captions":["No one has the Spanish captions yet. Send us a sample if you want that slot.","We have an editor for the Spanish audio description, so no further pitches for that job, please.","We cannot commission the French captions before the consent forms come back."],"Clinic":["The draft of the first-floor clinic signs arrived. Finance still needs to approve the budget.","New designers are welcome to pitch for the second-floor clinic signs at 500 yuan per design.","The 500 yuan for the third-floor clinic signs goes to the designer who delivered last week."],"Web":["The mobile download screen is no longer open to applicants. It is in the last build.","For the desktop download screen we still need a designer. Please send a quote.","The tablet download screen depends on a decision from the client.","The budget for this release covers all three screen sizes."],"Library":["I'm a reader who submitted before. I heard the north branch is still taking proposals for its family leaflet.","I heard the south branch has found someone for its family leaflet.","The west branch family leaflet has yet to be approved."],"River":["No more bids for the west bank audio tour, please. The museum picked a local producer.","For the east bank audio tour, the museum is taking offers again after a cancellation.","The river crossing soundscape still needs a decision on rights.","The $90 award covers the dockside map that was delivered in May.","The island audio tour remains on ice until the trail reopens."]},"files":[{"path":"updates.html","sha256":"68d56a936bef573f3dbe875d8f342b17afe190d4fac52e55faa2ee13671983b2"},{"path":"queue.csv","sha256":"9f4a27c0cf1e0110fba7730869306d523ee6a71e0d0f071edbc91e7fc4b9648c"},{"path":"audit.json","sha256":"a5a8a477b7fd140fcb2f7f2faaf1c8c572c04b2426c202fba8a10e5a08f754cf"}],"seconds":"208.090 s","total":"145.996 s"}</script>
+<script>
+(()=>{
+'use strict';
+const data=JSON.parse(byId('saved').textContent);
+const order=[...document.querySelectorAll('.order button')];
+let target=0,reversed=false,changed=false,flagged=false;
+function sentence(text,number,picked,truth=false){
+ const row=make('li',picked?'chosen':'');
+ row.append(make('span','digit',String(number)));
+ const right=make('div','words',text);
+ if(truth)right.classList.add('truth');
+ row.append(right);
+ return row;
+}
+function readExample(){
+ const record=data.readings[target],pass=Number(reversed),ans=record.answers[pass];
+ const wording=reversed?[...data.lines].reverse():data.lines;
+ const n=Number(ans.split(' ')[1]);
+ const items=wording.map((s,i)=>sentence(s,i+1,n===i+1));
+ byId('sentences').replaceChildren(...items);
+ swapText(byId('raw'),record.id+' · '+ans);
+ const reason=record.index===0?'Neither line mentions this platform.':('Line '+n+(reversed?' maps back to original line '+record.index: ' is the supporting line')+'.');
+ swapText(byId('aligned'),(reversed?'Second read':'First read')+' · '+record.timings[pass]+' · '+reason);
+}
+opts.forEach((el,i)=>el.addEventListener('click',()=>{target=i;readExample()}));
+choices(order,idx=>{reversed=idx===1;readExample()});
+readExample();
+
+const header=['id','target_en','as_of_utc','source_role','next_check','status','original_line','first_read','reverse_read','evidence_en','source_url','reviewer_choice'];
+function rowsForExport(){
+ return data.view.map((r,i)=>[r.id,r.target,r.utc,'publisher','recheck',r.status,String(r.line),r.read1,r.read2,r.words,r.source,(i===0&&flagged)?'Check source':'Undecided']);
+}
+function field(v){
+ const s=String(v);
+ if(/^[\s]*[=+@-]|[\n\r\t]/.test(s))throw Error('Unexpected export value');
+ return '"'+s.replaceAll('"','""')+'"';
+}
+function parseLine(line){
+ const found=[],rx=/"(?:[^"]|"")*"(?:,|$)/gy;
+ let m,end=0;
+ while((m=rx.exec(line))!==null){
+  const quoted=m[0].replace(/,$/,'');
+  found.push(quoted.slice(1,-1).replaceAll('""','"'));end=rx.lastIndex;
+ }
+ if(end!==line.length||line.endsWith(','))throw Error('Incomplete field');
+ return found;
+}
+function inspect(){
+ const rows=rowsForExport();
+ if(changed)rows[0][0]='changed';
+ const csv=[header,...rows].map(r=>r.map(field).join(',')).join('\r\n')+'\r\n';
+ const decoded=csv.slice(0,-2).split('\r\n').map(parseLine);
+ const shape=decoded.length===4&&decoded.every(r=>r.length===header.length)&&decoded[0].every((v,i)=>v===header[i]);
+ const ok=shape&&rowsForExport().every((row,i)=>row.every((v,j)=>v===decoded[i+1][j]));
+ return {csv,shape,ok,rows:decoded.slice(1)};
+}
+function refreshRows(){
+ const contents=inspect();
+ byId('queue').replaceChildren(...contents.rows.map(([id,item,time],idx)=>{
+  const row=make('li'),body=make('div'),s=make('span','mono rowid'+(idx===0&&changed?' bad-id':''),id);
+  body.append(make('strong','',item),make('span','soft',time.slice(0,10)+' · '+(idx===2?'Hardware listing':'Collections reply')));
+  const choice=make('span',idx===0&&flagged?'flag on':'flag',idx===0&&flagged?'Flagged':'Undecided');
+  row.append(s,body,choice);return row;
+ }));
+ byId('checks').replaceChildren(
+   make('span','inline-status',contents.shape?'✓ 3 rows · 12 fields each':'Check the structure'),
+   make('span','inline-status'+(contents.ok?'':' caution'),contents.ok?'✓ All fields match':'ID mismatch · expected U02')
+ );
+ byId('save-rows').disabled=!contents.ok;
+ press(byId('damage'),changed);press(byId('flag'),flagged);
+ swapText(byId('damage'),changed?'Restore U02':'Change first ID');
+ swapText(byId('flag'),flagged?'Clear Kuaishou flag':'Flag Kuaishou for review');
+ swapText(byId('saved-rows'),changed?'Download paused until the original ID is restored.':'');
+}
+byId('damage').addEventListener('click',()=>{changed=!changed;refreshRows()});
+byId('flag').addEventListener('click',()=>{flagged=!flagged;refreshRows()});
+byId('save-rows').addEventListener('click',()=>{
+ const out=inspect();
+ if(!out.ok){refreshRows();return}
+ downloadLocal('Offer-or-Ask-recheck-en.csv','\ufeff'+out.csv,'text/csv;charset=utf-8');
+ swapText(byId('saved-rows'),'Prepared 3 rows with '+(flagged?'one review flag.':'no review flags.'));
+});
+for(const r of data.files){
+ const entry=make('div');
+ entry.append(make('span','mono',r.path),make('code','ref',r.sha256));
+ byId('files').append(entry);
+}
+refreshRows();
+
+let later=false;
+function compareOld(){
+ let keep=0;
+ byId('history').replaceChildren(...data.history.map(e=>{
+  const same=!later||e.saved===e.updated;
+  if(same)keep++;
+  const main=make('div','choice'),status=make('span','tag'+(same?'':' drop'),later?(same?'Keep “'+e.action+'”':'Review again'):'Saved “'+e.action+'”');
+  const head=make('div','bar');head.append(make('strong','',e.id+' · '+e.label),status);
+  const why=e.id==='U01'?'The existing author had already delivered. The reply is unchanged.':later?'On December 13 the maintainer confirmed that the feature had merged. Waiting for logs no longer makes sense.':'On December 11 the maintainer was waiting for a run log from the author.';
+  main.append(head,make('p','',why),make('div','mono soft',(later?e.before+' → '+e.after:e.before)+' · '+(later?(same?'Same evidence':'Evidence changed'):'December 11')));
+  return main;
+ }));
+ press(byId('advance'),later);
+ swapText(byId('advance'),later?'Back to December 11':'Check the December 13 update');
+ swapText(byId('carried'),later?keep+' kept · '+(data.history.length-keep)+' retired':'2 saved choices');
+}
+byId('advance').onclick=()=>{later=!later;compareOld()};compareOld();
+const bands=[...document.querySelectorAll('[data-grade]')],selector=byId('case-select');
+let current=[],at=0;
+function showCase(pos){
+ at=(pos+current.length)%current.length;
+ const c=current[at],texts=data.groups[c.group],expected=Number(c.key.split(' ')[1]);
+ selector.value=c.id;
+ swapText(byId('count'),(at+1)+' / '+current.length);
+ const name=make('h3','full-target',c.name);
+ const meta=make('p','note kind',c.kind+(c.translated?' · English translation':' · English input'));
+ const lines=make('ol','sentences');
+ const lineOf=v=>v?Number(v.split(' ')[1]):0;
+ const used=c.aligned.map(lineOf);
+ for(const [i,t] of texts.entries()){
+  const id=i+1,correct=id===expected,observed=used.includes(id);
+  const li=sentence(t,id,correct,correct);
+  const marks=[];
+  if(correct)marks.push('Key');
+  if(used[0]===id)marks.push('First read');
+  if(used[1]===id)marks.push('Reverse read');
+  if(observed&&!correct)li.classList.add('wrong-line');
+  if(marks.length)li.lastChild.append(make('span','line-marks',marks.join(' · ')));
+  lines.append(li);
+ }
+ const comparisons=make('dl','comparisons');
+ for(const [k,v] of [['Answer key',c.key],['First read',c.raw[0]],['Reverse read',c.raw[1]],['Rules',c.baseline]]){
+  const cell=make('div');cell.append(make('dt','',k),make('dd','',v));comparisons.append(cell);
+ }
+ const outcome=c.grade==='miss'?'Wrong agreement':c.grade==='held'?'Held for review':'Correct in both orders';
+ const explain=c.why||(expected===0?'Both reads correctly found that the note says nothing about this target.':'Both reads agree with the key and point to original line '+expected+'.');
+ const verdict=make('div','case-verdict'+(c.grade!=='hit'?' caution':''));
+ verdict.append(make('strong','',outcome+'. '),document.createTextNode(explain));
+ const reminder=make('p','note legend','Numbers in the reverse answer count from the bottom. The line markers above use the original order. Zero means no line.');
+ byId('case').replaceChildren(name,meta,lines,comparisons,verdict,reminder);
+}
+function showSet(idx){
+ const grade=bands[idx].dataset.grade;
+ current=data.items.filter(c=>c.grade===grade);
+ selector.replaceChildren(...current.map(c=>{
+  const option=make('option','',c.id+'  ·  '+c.name);option.value=c.id;return option;
+ }));
+ showCase(0);
+}
+choices(bands,showSet);
+selector.onchange=()=>showCase(selector.selectedIndex);
+byId('prev').onclick=()=>showCase(at-1);
+byId('next').onclick=()=>showCase(at+1);
+showSet(0);
+
+const records=[];
+for(const batch of data.repeat){
+ const line=make('tr'),label=make('th','',batch.set==='demo'?'First 25':'New 32');
+ label.scope='row';
+ line.append(label,make('td','',(batch.first/1000).toFixed(3)+' s'),make('td','',(batch.repeat/1000).toFixed(3)+' s'));
+ document.querySelector('#timings tbody').append(line);
+ for(const record of batch.rows)records.push([batch.set,...record]);
+}
+let logText='';
+byId('compare-runs').onclick=()=>{
+ const pairs=new Set(records.map(r=>r[1]+r[2]));
+ const count=records.filter(r=>r[3]===r[5]&&r[4]===r[6]).length;
+ const missing=records.filter(r=>!r[3]&&!r[5]).length;
+ const ok=pairs.size===114&&records.length===114&&count===114;
+ byId('get-log').hidden=!ok;
+ const labels=['batch','id','order','first_answer','first_stop','repeat_answer','repeat_stop','first_ms','repeat_ms'];
+ logText=ok?[labels,...records].map(r=>r.map(v=>field(v??'')).join(',')).join('\r\n')+'\r\n':'';
+ byId('same-out').replaceChildren(make('p','inline-status'+(ok?'':' caution'),ok?(count+' of 114 answer and stop pairs matched. '+missing+' had no usable answer in either run.'):'The two sets do not match. Recheck the source records.'));
+};
+byId('get-log').onclick=()=>{if(logText)downloadLocal('Offer-or-Ask-repeat-en.csv','\ufeff'+logText,'text/csv;charset=utf-8')};
+
+})();
 </script>
 </body></html>
