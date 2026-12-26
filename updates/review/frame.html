@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Take a second look · Offer or Ask?</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f6f6ee;--paper:#fff;--ink:#103e34;--dim:#476459;--line:#c9d8cd;--bright:#d4f578;--soft:#edf4e7;--warn:#8c3d12;--peach:#fff0df;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.52 'Segoe UI',system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(1136px,94%);margin:auto}
+header,footer,.spread,.actions,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.spread{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+footer{padding:20px 0 42px;font-size:.88rem;color:var(--dim)}
+button,select,a{font:inherit;color:inherit;touch-action:manipulation}
+button,select{border:1px solid #7f988b;cursor:pointer;background:white;border-radius:9px;padding:9px 14px;max-width:100%;min-height:44px}
+select{font-size:1rem;text-overflow:ellipsis}
+button:hover,select:hover{background:var(--soft);border-color:var(--ink)}
+button.primary{background:var(--ink);color:white;border-color:var(--ink);font-weight:660}
+button.primary:hover{background:#206650}
+button.plain{padding:5px;border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+a{text-underline-offset:3px;color:#09513f}
+:focus-visible{outline:3px solid #154fba;outline-offset:3px}
+h1,h2,h3,p,ol,fieldset{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(2.1rem,4.25vw,3.7rem);max-width:21ch;margin:4px 0 10px}
+h2{font-size:clamp(1.58rem,2.8vw,2.25rem);margin:6px 0 12px}
+h3{font-size:1.28rem;margin-bottom:10px}
+small,.sub,.tag,.tiny{font-size:.91rem;color:var(--dim)}
+.kicker,.brand,.seq,.tag{font:700 .81rem/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.brand{font-size:1.05rem;letter-spacing:-.025em;text-transform:none}.brand span{background:var(--bright);padding:2px 5px;border-radius:5px}
+.kicker{color:#286553}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:25px;padding:30px 0 26px;align-items:center}
+.hero p{max-width:60ch;color:var(--dim)}
+.score{background:var(--ink);color:white;border-radius:16px;padding:19px 23px}
+.score strong{font-size:1.9rem;color:var(--bright);letter-spacing:-.04em;line-height:1.2}
+.score p{font-size:.94rem;margin-top:4px;color:white}
+.score .strip{display:flex;gap:3px;height:11px;margin:14px 0 10px}
+.strip span{border-radius:2px;background:var(--bright);flex:1}
+.strip .muted{background:#97b4a7}.strip .flag{background:#ffae6c}
+.score small{color:#e3f3e9}
+.tools{padding:12px 0;border-block:1px solid var(--line);justify-content:space-between}
+.tools label{display:flex;gap:8px;align-items:center;min-width:0}
+#items{max-width:min(33vw,430px);min-width:0}
+.choices{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:18px;margin:19px 0 14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.25vw,31px);background:var(--paper)}
+#case{background:#fdfefa}
+ol{list-style:none;padding:0;margin:14px 0}
+li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:7px;padding:13px 9px;border-top:1px solid var(--line)}
+li .seq{margin-top:.22rem;color:var(--dim)}
+li.cited{background:var(--soft);box-shadow:inset 4px 0 #266747}
+li.chosen{outline:2px dashed #99500e;outline-offset:-3px}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin:0 0 11px;font-size:1.1rem}
+#radios{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.radio{display:flex;align-items:center;padding:11px;gap:7px;border-radius:9px;border:1px solid var(--line);cursor:pointer;font-size:1rem}
+.radio:has(:checked){background:var(--soft);box-shadow:inset 0 0 0 2px #186855}
+input{accent-color:#125841;width:18px;height:18px;flex-shrink:0;margin:0}
+#cite{margin:15px 0;gap:9px;display:flex;align-items:center;flex-wrap:wrap;font-size:1rem}
+#cite select{flex:1;min-width:10rem}
+#result{padding:17px 0 0;border-top:1px solid var(--line);margin-top:17px}
+#result p+p,#analysis p+p{margin-top:8px}
+#comparison{border-left:4px solid #306759;background:var(--soft);border-radius:4px 10px 10px 4px;padding:11px 14px;margin-top:12px;font-size:1rem}
+#comparison.alert{border-color:var(--warn);background:var(--peach);color:#683310}
+#message:not(:empty){margin:.6rem 0;color:var(--warn);font-weight:650}
+#links{margin-top:10px}
+#raw{margin-top:11px}
+details{padding:14px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;min-height:32px;padding:4px 0}
+.below p,details p{max-width:88ch;margin:.6em 0;font-size:.97rem}
+code{font: .91rem/1.5 var(--mono)}
+[hidden]{display:none!important}
+@media(max-width:865px){.hero,.grid{grid-template-columns:1fr;gap:14px}.hero{padding:20px 0}h1{max-width:none}.tools{display:grid;grid-template-columns:1fr auto}.tools label:nth-of-type(2){grid-row:1;grid-column:1 / -1}.tools select,#items{max-width:100%;width:100%}.tools label{display:grid;grid-template-columns:auto 1fr}.score{padding:14px 18px}.score strong{font-size:1.5rem}.score .strip{margin:10px 0 7px}.grid{margin-top:14px}.card{padding:20px}}
+@media(max-width:510px){body{font-size:16px}main,header,footer{width:92%}header{padding:13px 0}.tools{display:flex}.tools label{width:100%}.tools .actions{width:100%;justify-content:space-between}.radio{font-size:.93rem;padding:10px 8px}.strip span{min-width:0}.score .strip{gap:1px}.grid{gap:10px}.card{padding:16px;border-radius:13px}#radios{gap:6px}h1{font-size:2.15rem}.brand{font-size:1rem}.sub{font-size:.89rem}header{gap:6px;position:relative;padding-bottom:9px}header .actions{gap:5px}#csv{font-size:.91rem;padding:7px 10px}#saved{font-size:.8rem}header .actions{display:grid;justify-items:end}header .actions button{grid-row:1}.score p{font-size:.9rem}.tools label{grid-template-columns:2.5em 1fr}.hero{padding:16px 0}.score small{font-size:.85rem}.tiny{font-size:.86rem}.tools select{min-width:0}.choices{gap:5px}.choices button{padding:9px 10px}}
+@media(max-width:347px){#radios{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>Offer</span> or Ask?</div><div class="actions"><span class="tiny" id="saved"></span><button id="csv">Download CSV</button></div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div><div id="eyebrow" class="kicker">Local Spark · Second check</div><h1 id="headline">Would you take this job?</h1><p id="lead">Read the note and pick a status with its supporting line. Then compare your call with two readings by the same local model.</p></div>
+<div class="score" id="score"></div>
+</section>
+<noscript>This local review needs JavaScript. The review.csv in the project lists every recorded pair, flag and cited line.</noscript>
+<nav class="tools" aria-label="Review items">
+<label>View<select id="view" aria-label="View items by group"></select></label>
+<label>Item<select id="items" aria-label="Item to review"></select></label>
+<div class="actions"><button id="prev" aria-label="Previous item">← Prev</button><span id="position" class="tiny"></span><button id="next" aria-label="Next item">Next →</button></div>
+</nav>
+<div class="grid">
+<article class="card" id="case" aria-labelledby="subject">
+<div class="tag" id="who"></div>
+<h2 id="subject" tabindex="-1"></h2>
+<p id="writer" class="sub"></p>
+<ol id="lines" aria-label="Numbered statements in the note"></ol>
+<p class="sub" id="siblings"></p>
+<p id="links" class="tiny"></p>
+</article>
+<section class="card" aria-label="Your review">
+<fieldset><legend>What does the note say?</legend><div id="radios"></div></fieldset>
+<label id="cite">Evidence<select id="line" aria-label="Supporting line"></select></label>
+<div class="choices">
+<button class="primary" id="compare">Compare my call</button>
+<button class="plain" id="show">Show readings</button>
+<button class="plain" id="reset" hidden>Clear</button>
+</div>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="result" hidden><h3 id="verdict"></h3>
+<div id="analysis"></div><div id="comparison"></div>
+<details id="raw"><summary>Inspect both replies</summary><div id="rawInfo"></div></details></div>
+</section>
+</div>
+<div class="spread below"><p class="tiny">Your choices stay in this tab. Save the CSV before you close it.</p><div id="shortcuts" class="actions"></div></div>
+<details id="method"><summary>How to read this result</summary><div id="explain"></div></details>
+<details><summary>Input and trace fingerprints</summary><div id="hashes"></div></details>
+</main>
+<footer><span>Dated notes only. Check the publisher and current terms before acting.</span><span>Nothing is sent or claimed.</span></footer>
+<script type="application/json" id="desk">@@DESK@@</script>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

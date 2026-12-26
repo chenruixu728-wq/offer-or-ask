@@ -2,7 +2,11 @@
 
 A maintainer offers ¥10 to the author of a merged feature, then invites new work on other platforms in the same reply. **Which job can I still apply for?**
 
-[Watch the 56-second English demo](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [Read the illustrated demo](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [中文](README.zh-CN.md)
+[Watch the 56-second English demo](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [Read the illustrated demo](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip)
+
+**[Judge a decision yourself](https://chenruixu728-wq.github.io/offer-or-ask/second-look.html)** · In the ZIP, open [updates/review/index.html](updates/review/index.html). Read the morning tour notice before revealing either answer. Switch to **Evening shift**. A wrong answer in one shift passes the extra check. Another gets flagged. Both still need a human decision.
+
+The model agreed with itself on 37 of 48 new items. Five pairs were wrong. A separate check flagged four of those five and zero correct pairs. It raised the manual queue from 11 to 15. [Read the plan, inspect the missed case and replay the results](updates/review/README.md). The 48 targets share 12 notes and the labels are internal.
 
 **Try the update desk.** Extract the ZIP and open `updates/demo/updates.html` offline. Switch from Douyin to Kuaishou and watch the highlighted sentence change. Then select **Try two older decisions**. A reply that changed from “waiting for logs” to “merged” retires a saved choice. The other choice survives.
 
@@ -16,7 +20,7 @@ Local Spark reads each item twice with the statements in opposite order. The Har
 
 **A $100 quote, a $100 prize and a $100 fee can look identical in a search result. Who actually offered the money?**
 
-[中文说明](README.zh-CN.md) · [Five screenshots](docs/DEMO.md) · [Download the project](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [Reproduce the run](docs/RUN.md)
+[Five screenshots](docs/DEMO.md) · [Download the project](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip) · [Reproduce the run](docs/RUN.md)
 
 A local review desk for a freelancer looking at public work offers. It keeps each note next to the speaker's role, an original source link, the local model's interpretation and the next thing to verify. The reviewer can keep a shortlist and export a filtered CSV. Nothing gets posted or claimed by this tool.
 

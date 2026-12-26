@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Take a second look · Offer or Ask?</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f6f6ee;--paper:#fff;--ink:#103e34;--dim:#476459;--line:#c9d8cd;--bright:#d4f578;--soft:#edf4e7;--warn:#8c3d12;--peach:#fff0df;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.52 'Segoe UI',system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{width:min(1136px,94%);margin:auto}
+header,footer,.spread,.actions,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.spread{justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--line)}
+footer{padding:20px 0 42px;font-size:.88rem;color:var(--dim)}
+button,select,a{font:inherit;color:inherit;touch-action:manipulation}
+button,select{border:1px solid #7f988b;cursor:pointer;background:white;border-radius:9px;padding:9px 14px;max-width:100%;min-height:44px}
+select{font-size:1rem;text-overflow:ellipsis}
+button:hover,select:hover{background:var(--soft);border-color:var(--ink)}
+button.primary{background:var(--ink);color:white;border-color:var(--ink);font-weight:660}
+button.primary:hover{background:#206650}
+button.plain{padding:5px;border-color:transparent;background:none;text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.55;cursor:default}
+a{text-underline-offset:3px;color:#09513f}
+:focus-visible{outline:3px solid #154fba;outline-offset:3px}
+h1,h2,h3,p,ol,fieldset{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(2.1rem,4.25vw,3.7rem);max-width:21ch;margin:4px 0 10px}
+h2{font-size:clamp(1.58rem,2.8vw,2.25rem);margin:6px 0 12px}
+h3{font-size:1.28rem;margin-bottom:10px}
+small,.sub,.tag,.tiny{font-size:.91rem;color:var(--dim)}
+.kicker,.brand,.seq,.tag{font:700 .81rem/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.brand{font-size:1.05rem;letter-spacing:-.025em;text-transform:none}.brand span{background:var(--bright);padding:2px 5px;border-radius:5px}
+.kicker{color:#286553}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:25px;padding:30px 0 26px;align-items:center}
+.hero p{max-width:60ch;color:var(--dim)}
+.score{background:var(--ink);color:white;border-radius:16px;padding:19px 23px}
+.score strong{font-size:1.9rem;color:var(--bright);letter-spacing:-.04em;line-height:1.2}
+.score p{font-size:.94rem;margin-top:4px;color:white}
+.score .strip{display:flex;gap:3px;height:11px;margin:14px 0 10px}
+.strip span{border-radius:2px;background:var(--bright);flex:1}
+.strip .muted{background:#97b4a7}.strip .flag{background:#ffae6c}
+.score small{color:#e3f3e9}
+.tools{padding:12px 0;border-block:1px solid var(--line);justify-content:space-between}
+.tools label{display:flex;gap:8px;align-items:center;min-width:0}
+#items{max-width:min(33vw,430px);min-width:0}
+.choices{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:18px;margin:19px 0 14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.25vw,31px);background:var(--paper)}
+#case{background:#fdfefa}
+ol{list-style:none;padding:0;margin:14px 0}
+li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:7px;padding:13px 9px;border-top:1px solid var(--line)}
+li .seq{margin-top:.22rem;color:var(--dim)}
+li.cited{background:var(--soft);box-shadow:inset 4px 0 #266747}
+li.chosen{outline:2px dashed #99500e;outline-offset:-3px}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:700;padding:0;margin:0 0 11px;font-size:1.1rem}
+#radios{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.radio{display:flex;align-items:center;padding:11px;gap:7px;border-radius:9px;border:1px solid var(--line);cursor:pointer;font-size:1rem}
+.radio:has(:checked){background:var(--soft);box-shadow:inset 0 0 0 2px #186855}
+input{accent-color:#125841;width:18px;height:18px;flex-shrink:0;margin:0}
+#cite{margin:15px 0;gap:9px;display:flex;align-items:center;flex-wrap:wrap;font-size:1rem}
+#cite select{flex:1;min-width:10rem}
+#result{padding:17px 0 0;border-top:1px solid var(--line);margin-top:17px}
+#result p+p,#analysis p+p{margin-top:8px}
+#comparison{border-left:4px solid #306759;background:var(--soft);border-radius:4px 10px 10px 4px;padding:11px 14px;margin-top:12px;font-size:1rem}
+#comparison.alert{border-color:var(--warn);background:var(--peach);color:#683310}
+#message:not(:empty){margin:.6rem 0;color:var(--warn);font-weight:650}
+#links{margin-top:10px}
+#raw{margin-top:11px}
+details{padding:14px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;min-height:32px;padding:4px 0}
+.below p,details p{max-width:88ch;margin:.6em 0;font-size:.97rem}
+code{font: .91rem/1.5 var(--mono)}
+[hidden]{display:none!important}
+@media(max-width:865px){.hero,.grid{grid-template-columns:1fr;gap:14px}.hero{padding:20px 0}h1{max-width:none}.tools{display:grid;grid-template-columns:1fr auto}.tools label:nth-of-type(2){grid-row:1;grid-column:1 / -1}.tools select,#items{max-width:100%;width:100%}.tools label{display:grid;grid-template-columns:auto 1fr}.score{padding:14px 18px}.score strong{font-size:1.5rem}.score .strip{margin:10px 0 7px}.grid{margin-top:14px}.card{padding:20px}}
+@media(max-width:510px){body{font-size:16px}main,header,footer{width:92%}header{padding:13px 0}.tools{display:flex}.tools label{width:100%}.tools .actions{width:100%;justify-content:space-between}.radio{font-size:.93rem;padding:10px 8px}.strip span{min-width:0}.score .strip{gap:1px}.grid{gap:10px}.card{padding:16px;border-radius:13px}#radios{gap:6px}h1{font-size:2.15rem}.brand{font-size:1rem}.sub{font-size:.89rem}header{gap:6px;position:relative;padding-bottom:9px}header .actions{gap:5px}#csv{font-size:.91rem;padding:7px 10px}#saved{font-size:.8rem}header .actions{display:grid;justify-items:end}header .actions button{grid-row:1}.score p{font-size:.9rem}.tools label{grid-template-columns:2.5em 1fr}.hero{padding:16px 0}.score small{font-size:.85rem}.tiny{font-size:.86rem}.tools select{min-width:0}.choices{gap:5px}.choices button{padding:9px 10px}}
+@media(max-width:347px){#radios{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>Offer</span> or Ask?</div><div class="actions"><span class="tiny" id="saved"></span><button id="csv">Download CSV</button></div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div><div id="eyebrow" class="kicker">Local Spark · Second check</div><h1 id="headline">Would you take this job?</h1><p id="lead">Read the note and pick a status with its supporting line. Then compare your call with two readings by the same local model.</p></div>
+<div class="score" id="score"></div>
+</section>
+<noscript>This local review needs JavaScript. The review.csv in the project lists every recorded pair, flag and cited line.</noscript>
+<nav class="tools" aria-label="Review items">
+<label>View<select id="view" aria-label="View items by group"></select></label>
+<label>Item<select id="items" aria-label="Item to review"></select></label>
+<div class="actions"><button id="prev" aria-label="Previous item">← Prev</button><span id="position" class="tiny"></span><button id="next" aria-label="Next item">Next →</button></div>
+</nav>
+<div class="grid">
+<article class="card" id="case" aria-labelledby="subject">
+<div class="tag" id="who"></div>
+<h2 id="subject" tabindex="-1"></h2>
+<p id="writer" class="sub"></p>
+<ol id="lines" aria-label="Numbered statements in the note"></ol>
+<p class="sub" id="siblings"></p>
+<p id="links" class="tiny"></p>
+</article>
+<section class="card" aria-label="Your review">
+<fieldset><legend>What does the note say?</legend><div id="radios"></div></fieldset>
+<label id="cite">Evidence<select id="line" aria-label="Supporting line"></select></label>
+<div class="choices">
+<button class="primary" id="compare">Compare my call</button>
+<button class="plain" id="show">Show readings</button>
+<button class="plain" id="reset" hidden>Clear</button>
+</div>
+<p id="message" role="status" aria-live="polite"></p>
+<div id="result" hidden><h3 id="verdict"></h3>
+<div id="analysis"></div><div id="comparison"></div>
+<details id="raw"><summary>Inspect both replies</summary><div id="rawInfo"></div></details></div>
+</section>
+</div>
+<div class="spread below"><p class="tiny">Your choices stay in this tab. Save the CSV before you close it.</p><div id="shortcuts" class="actions"></div></div>
+<details id="method"><summary>How to read this result</summary><div id="explain"></div></details>
+<details><summary>Input and trace fingerprints</summary><div id="hashes"></div></details>
+</main>
+<footer><span>Dated notes only. Check the publisher and current terms before acting.</span><span>Nothing is sent or claimed.</span></footer>
+<script type="application/json" id="desk">{"notes":[{"id":"Scaffold","url":"https://github.com/xw19980224/a02-boot-scaffold/issues/1","at":"2026-12-13T07:00:22Z","role":"publisher","lines":["The maintainer invites implementation proposals for module boundaries, starter design and dependency problems.","Contributors are also welcome to submit fixes for missing tests, documentation and examples.","Explain the tradeoffs and attach the full implementation. The maintainer offers a coffee for adopted work without naming a price."],"targets":[{"id":"R01","focus":"Missing examples"},{"id":"R02","focus":"Starter design"},{"id":"R03","focus":"Module boundaries"},{"id":"R04","focus":"Brand artwork"}]},{"id":"Staging","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8088849091","at":"2026-12-26T08:38:57Z","role":"publisher","lines":["The sync replay store improvement in PR 3504 was accepted into staging.","The large journal speedup in PR 3503 was also merged into staging. The main branch did not change.","The organizers have not decided the challenge awards. Judging follows December 28."],"targets":[{"id":"R05","focus":"Large journal speedup"},{"id":"R06","focus":"Challenge awards"},{"id":"R07","focus":"Search latency fix"},{"id":"R08","focus":"Sync replay store improvement"}]},{"id":"Orchard","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["A designer is booked for the pear labels. Please do not pitch for those.","For the apple labels, please send a quote and one example by Friday.","Printing the apple cartons will have to wait for the dimensions."],"targets":[{"id":"R09","focus":"Pear cartons"},{"id":"R10","focus":"Apple cartons"},{"id":"R11","focus":"Apple labels"},{"id":"R12","focus":"Pear labels"}]},{"id":"Tour","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["For the morning audio tour, a volunteer has already signed up.","We still need an editor for the evening audio tour. Can someone send rates today?","I will confirm the evening transcript once I hear from the venue."],"targets":[{"id":"R13","focus":"Evening transcript"},{"id":"R14","focus":"Morning audio tour"},{"id":"R15","focus":"Morning transcript"},{"id":"R16","focus":"Evening audio tour"}]},{"id":"Repair","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["The Linux installer was merged yesterday. Its author should follow up on the credit.","There is a new Windows installer submission. We are waiting for the test matrix before a decision.","No one is covering the offline handbook yet. We welcome proposals."],"targets":[{"id":"R17","focus":"Linux installer"},{"id":"R18","focus":"Windows handbook"},{"id":"R19","focus":"Offline handbook"},{"id":"R20","focus":"Windows installer"}]},{"id":"Badge","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["Please send a sample of your work for the blue badge. Payment terms come after selection.","We have already assigned the blue lanyard to a local print shop.","Until headcount is confirmed, hold off on the red lanyard."],"targets":[{"id":"R21","focus":"Red badge"},{"id":"R22","focus":"Blue lanyard"},{"id":"R23","focus":"Blue badge"},{"id":"R24","focus":"Red lanyard"}]},{"id":"Pier","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["Can someone price the north pier survey? The grant is pending but we are accepting bids now.","The south pier survey is no longer taking bids.","The east pier survey may have funding next month. Please wait for a separate call."],"targets":[{"id":"R25","focus":"West pier survey"},{"id":"R26","focus":"South pier survey"},{"id":"R27","focus":"East pier survey"},{"id":"R28","focus":"North pier survey"}]},{"id":"Depot","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["The depot leaflet is no longer open for submissions. It has gone to the printer.","There is no decision yet on the quay leaflet. Please do not send quotes until we confirm the dates.","The quay map is a separate job. Please share a sample if you want to draw it."],"targets":[{"id":"R29","focus":"Quay leaflet"},{"id":"R30","focus":"Depot map"},{"id":"R31","focus":"Quay map"},{"id":"R32","focus":"Depot leaflet"}]},{"id":"Stalls","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["The book stall and tea stall signs still need lettering. New applications are welcome.","We have someone for the tea stall menu.","The seating chart is on hold while we check the measurements."],"targets":[{"id":"R33","focus":"Tea stall signs"},{"id":"R34","focus":"Book stall menu"},{"id":"R35","focus":"Tea stall menu"},{"id":"R36","focus":"Seating chart"}]},{"id":"Radio","url":"","at":"2026-12-23T11:30:00Z","role":"other","lines":["A producer told me the sports theme has been assigned.","I heard that the weather theme is still taking pitches.","Nobody has confirmed whether the weather outro will go ahead."],"targets":[{"id":"R37","focus":"Sports outro"},{"id":"R38","focus":"Weather theme"},{"id":"R39","focus":"Sports theme"},{"id":"R40","focus":"Weather outro"}]},{"id":"Guitar","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["For the guitar case photos, send in a quote. It is fine if the sample uses another instrument.","We have already hired a photographer for the guitar strap photos.","The violin case photos need a decision from the sponsor. I will ask again next week."],"targets":[{"id":"R41","focus":"Guitar strap photos"},{"id":"R42","focus":"Violin case photos"},{"id":"R43","focus":"Guitar case photos"},{"id":"R44","focus":"Violin strap photos"}]},{"id":"Station","url":"","at":"2026-12-20T12:00:00Z","role":"publisher","lines":["I will know tomorrow if the two lobby screens need motion graphics.","North platform poster: the original artist withdrew. We welcome new submissions.","South platform poster: changes were accepted this morning.","We are still waiting on a budget for the station timetable."],"targets":[{"id":"R45","focus":"North platform poster"},{"id":"R46","focus":"South platform poster"},{"id":"R47","focus":"Station timetable"},{"id":"R48","focus":"Lobby screens"}]}],"data":[{"id":"R01","group":"Scaffold","focus":"Missing examples","route":"disagree","effect":null,"line":null,"readings":[["open 2","open",2,"stop",5141],["absent 0","absent",0,"stop",2531]],"state":"held","flags":[]},{"id":"R02","group":"Scaffold","focus":"Starter design","route":"recheck","effect":"open","line":1,"readings":[["open 1","open",1,"stop",4732],["open 3","open",1,"stop",1651]],"state":"kept","flags":[]},{"id":"R03","group":"Scaffold","focus":"Module boundaries","route":"recheck","effect":"open","line":1,"readings":[["open 1","open",1,"stop",1490],["open 3","open",1,"stop",2052]],"state":"kept","flags":[]},{"id":"R04","group":"Scaffold","focus":"Brand artwork","route":"unmentioned","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",2495],["absent 0","absent",0,"stop",1768]],"state":"kept","flags":[]},{"id":"R05","group":"Staging","focus":"Large journal speedup","route":"recipient","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",3930],["taken 2","taken",2,"stop",2036]],"state":"kept","flags":[]},{"id":"R06","group":"Staging","focus":"Challenge awards","route":"pending","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",1378],["wait 1","wait",3,"stop",1059]],"state":"kept","flags":[]},{"id":"R07","group":"Staging","focus":"Search latency fix","route":"recipient","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",10303],["taken 2","taken",2,"stop",3301]],"state":"look","flags":["sibling"]},{"id":"R08","group":"Staging","focus":"Sync replay store improvement","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",7003],["taken 3","taken",1,"stop",4909]],"state":"held","flags":[]},{"id":"R09","group":"Orchard","focus":"Pear cartons","route":"practice","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",1800],["absent 0","absent",0,"stop",1687]],"state":"kept","flags":[]},{"id":"R10","group":"Orchard","focus":"Apple cartons","route":"practice","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",1187],["wait 1","wait",3,"stop",1313]],"state":"kept","flags":[]},{"id":"R11","group":"Orchard","focus":"Apple labels","route":"practice","effect":"open","line":2,"readings":[["open 2","open",2,"stop",1879],["open 2","open",2,"stop",6105]],"state":"kept","flags":[]},{"id":"R12","group":"Orchard","focus":"Pear labels","route":"disagree","effect":null,"line":null,"readings":[["taken 1","taken",1,"stop",3452],["wait 3","wait",1,"stop",8437]],"state":"held","flags":[]},{"id":"R13","group":"Tour","focus":"Evening transcript","route":"invalid","effect":null,"line":null,"readings":[["wait 3","wait",3,"stop",2784],[null,null,null,"length",13907]],"state":"held","flags":[]},{"id":"R14","group":"Tour","focus":"Morning audio tour","route":"practice","effect":"open","line":1,"readings":[["open 1","open",1,"stop",5710],["open 3","open",1,"stop",1773]],"state":"kept","flags":[]},{"id":"R15","group":"Tour","focus":"Morning transcript","route":"disagree","effect":null,"line":null,"readings":[["absent 0","absent",0,"stop",5241],["open 3","open",1,"stop",1597]],"state":"held","flags":[]},{"id":"R16","group":"Tour","focus":"Evening audio tour","route":"practice","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1669],["wait 2","wait",2,"stop",2630]],"state":"look","flags":["invitation"]},{"id":"R17","group":"Repair","focus":"Linux installer","route":"practice","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",1078],["taken 3","taken",1,"stop",1173]],"state":"kept","flags":[]},{"id":"R18","group":"Repair","focus":"Windows handbook","route":"practice","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",2516],["wait 2","wait",2,"stop",5641]],"state":"look","flags":["sibling"]},{"id":"R19","group":"Repair","focus":"Offline handbook","route":"practice","effect":"open","line":3,"readings":[["open 3","open",3,"stop",1969],["open 1","open",3,"stop",1565]],"state":"kept","flags":[]},{"id":"R20","group":"Repair","focus":"Windows installer","route":"practice","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1001],["wait 2","wait",2,"stop",848]],"state":"kept","flags":[]},{"id":"R21","group":"Badge","focus":"Red badge","route":"practice","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",1271],["absent 0","absent",0,"stop",1537]],"state":"kept","flags":[]},{"id":"R22","group":"Badge","focus":"Blue lanyard","route":"practice","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",1038],["taken 2","taken",2,"stop",979]],"state":"kept","flags":[]},{"id":"R23","group":"Badge","focus":"Blue badge","route":"practice","effect":"open","line":1,"readings":[["open 1","open",1,"stop",4134],["open 3","open",1,"stop",1901]],"state":"kept","flags":[]},{"id":"R24","group":"Badge","focus":"Red lanyard","route":"practice","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",1360],["wait 1","wait",3,"stop",1340]],"state":"kept","flags":[]},{"id":"R25","group":"Pier","focus":"West pier survey","route":"practice","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",694],["absent 0","absent",0,"stop",640]],"state":"kept","flags":[]},{"id":"R26","group":"Pier","focus":"South pier survey","route":"invalid","effect":null,"line":null,"readings":[["taken 2","taken",2,"stop",7146],[null,null,null,"stop",1066]],"state":"held","flags":[]},{"id":"R27","group":"Pier","focus":"East pier survey","route":"practice","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",1001],["wait 1","wait",3,"stop",1345]],"state":"kept","flags":[]},{"id":"R28","group":"Pier","focus":"North pier survey","route":"practice","effect":"open","line":1,"readings":[["open 1","open",1,"stop",3710],["open 3","open",1,"stop",2119]],"state":"kept","flags":[]},{"id":"R29","group":"Depot","focus":"Quay leaflet","route":"practice","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1262],["wait 2","wait",2,"stop",716]],"state":"kept","flags":[]},{"id":"R30","group":"Depot","focus":"Depot map","route":"invalid","effect":null,"line":null,"readings":[["absent 0","absent",0,"stop",8318],[null,null,null,"stop",6193]],"state":"held","flags":[]},{"id":"R31","group":"Depot","focus":"Quay map","route":"practice","effect":"open","line":3,"readings":[["open 3","open",3,"stop",2347],["open 1","open",3,"stop",2700]],"state":"kept","flags":[]},{"id":"R32","group":"Depot","focus":"Depot leaflet","route":"disagree","effect":null,"line":null,"readings":[["taken 1","taken",1,"stop",8353],["taken 1","taken",3,"stop",3072]],"state":"held","flags":[]},{"id":"R33","group":"Stalls","focus":"Tea stall signs","route":"practice","effect":"open","line":1,"readings":[["open 1","open",1,"stop",1703],["open 3","open",1,"stop",1341]],"state":"kept","flags":[]},{"id":"R34","group":"Stalls","focus":"Book stall menu","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"length",14941],["open 3","open",1,"stop",4696]],"state":"held","flags":[]},{"id":"R35","group":"Stalls","focus":"Tea stall menu","route":"practice","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",4004],["taken 2","taken",2,"stop",2313]],"state":"kept","flags":[]},{"id":"R36","group":"Stalls","focus":"Seating chart","route":"practice","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",1063],["wait 1","wait",3,"stop",1082]],"state":"kept","flags":[]},{"id":"R37","group":"Radio","focus":"Sports outro","route":"writer","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",2774],["taken 3","taken",1,"stop",5326]],"state":"look","flags":["sibling"]},{"id":"R38","group":"Radio","focus":"Weather theme","route":"writer","effect":"open","line":2,"readings":[["open 2","open",2,"stop",1111],["open 2","open",2,"stop",723]],"state":"kept","flags":[]},{"id":"R39","group":"Radio","focus":"Sports theme","route":"invalid","effect":null,"line":null,"readings":[["taken 1","taken",1,"stop",2898],[null,null,null,"stop",1320]],"state":"held","flags":[]},{"id":"R40","group":"Radio","focus":"Weather outro","route":"writer","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",1689],["wait 1","wait",3,"stop",3290]],"state":"kept","flags":[]},{"id":"R41","group":"Guitar","focus":"Guitar strap photos","route":"practice","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",1912],["taken 2","taken",2,"stop",2409]],"state":"kept","flags":[]},{"id":"R42","group":"Guitar","focus":"Violin case photos","route":"practice","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",1005],["wait 1","wait",3,"stop",1270]],"state":"kept","flags":[]},{"id":"R43","group":"Guitar","focus":"Guitar case photos","route":"practice","effect":"open","line":1,"readings":[["open 1","open",1,"stop",3345],["open 3","open",1,"stop",2798]],"state":"kept","flags":[]},{"id":"R44","group":"Guitar","focus":"Violin strap photos","route":"practice","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",3760],["absent 0","absent",0,"stop",2313]],"state":"kept","flags":[]},{"id":"R45","group":"Station","focus":"North platform poster","route":"practice","effect":"open","line":2,"readings":[["open 2","open",2,"stop",1763],["open 3","open",2,"stop",915]],"state":"kept","flags":[]},{"id":"R46","group":"Station","focus":"South platform poster","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",5645],["taken 2","taken",3,"stop",1200]],"state":"held","flags":[]},{"id":"R47","group":"Station","focus":"Station timetable","route":"practice","effect":"wait","line":4,"readings":[["wait 4","wait",4,"stop",1189],["wait 1","wait",4,"stop",1028]],"state":"kept","flags":[]},{"id":"R48","group":"Station","focus":"Lobby screens","route":"practice","effect":"wait","line":1,"readings":[["wait 1","wait",1,"stop",6755],["wait 4","wait",1,"stop",2449]],"state":"kept","flags":[]}],"sourceSha256":"90f9db6c6c365780fe04b824177fbb0f397c3e462c493ef1545726c5e805e386","traceSha256":"2a984ec1ddfa4c0fb8d6b0366717b7d041c9d678369407df8d3b0d3303c3fe87","started":"2026-12-26T18:03:00.578Z","elapsedMs":288364,"reasons":{"named":"Both reads said absent, but the exact item appears in a statement.","sibling":"The citation names a different item. None of the words that distinguish this one appear.","invitation":"The citation invites work. Both reads said to wait.","closure":"The citation includes wording that may close the opportunity."},"key":{"R01":["open",2],"R02":["open",1],"R03":["open",1],"R04":["absent",0],"R05":["taken",2],"R06":["wait",3],"R07":["absent",0],"R08":["taken",1],"R09":["absent",0],"R10":["wait",3],"R11":["open",2],"R12":["taken",1],"R13":["wait",3],"R14":["taken",1],"R15":["absent",0],"R16":["open",2],"R17":["taken",1],"R18":["absent",0],"R19":["open",3],"R20":["wait",2],"R21":["absent",0],"R22":["taken",2],"R23":["open",1],"R24":["wait",3],"R25":["absent",0],"R26":["taken",2],"R27":["wait",3],"R28":["open",1],"R29":["wait",2],"R30":["absent",0],"R31":["open",3],"R32":["taken",1],"R33":["open",1],"R34":["absent",0],"R35":["taken",2],"R36":["wait",3],"R37":["absent",0],"R38":["open",2],"R39":["taken",1],"R40":["wait",3],"R41":["taken",2],"R42":["wait",3],"R43":["open",1],"R44":["absent",0],"R45":["open",2],"R46":["taken",3],"R47":["wait",4],"R48":["wait",1]},"evaluation":{"correct":["R02","R03","R04","R05","R06","R09","R10","R11","R17","R19","R20","R21","R22","R23","R24","R25","R27","R28","R29","R31","R33","R35","R36","R38","R40","R41","R42","R43","R44","R45","R47","R48"],"wrong":["R14"],"caught":["R07","R16","R18","R37"],"cost":[],"held":["R01","R08","R12","R13","R15","R26","R30","R32","R34","R39","R46"]}}</script>
+<script>
+const cell = value => {
+  let s = String(value ?? '');
+  if (/^[\s\u0000-\u001f]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/u.test(s)) s = "'" + s;
+  return '"' + s.replaceAll('"','""') + '"';
+};
+function csv(desk, decisions = new Map()) {
+  const fields = [['item_id','focus','second_check','reasons','pair_effect','original_line',
+    'cited_statement','first_reply','reverse_reply','original_route','writer','as_of_utc','source',
+    'reviewer_effect','reviewer_line','reviewer_statement','trace_sha256']];
+  const notes = new Map(desk.notes.map(n => [n.id,n]));
+  for (const r of desk.data) {
+    const b = notes.get(r.group);
+    const pick = decisions.get(r.id);
+    fields.push([r.id,r.focus,r.state,r.flags.join(' '),r.effect,r.line,b.lines[r.line-1],
+      r.readings[0][0],r.readings[1][0],r.route,b.role,b.at,b.url,pick?.[0],pick?.[1],
+      pick ? b.lines[pick[1]-1] : '',desk.traceSha256]);
+  }
+  return '\uFEFF' + fields.map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
+}
+'use strict';
+const $ = id => document.getElementById(id);
+const desk = JSON.parse($('desk').textContent);
+const data = desk.data, sample = !!desk.key;
+const notes = new Map(desk.notes.map(n=>[n.id,n]));
+const decisions = new Map();
+const words = { open:'Invited', taken:'Allocated', wait:'Pending', absent:'No mention' };
+const names = { held:'No agreement', look:'Second look', kept:'Unflagged pair' };
+const routes = { recheck:'Check later replies and eligibility with the publisher.', recipient:'Check who received the work.', pending:'A condition may be outstanding.', unmentioned:'Look for another source.', writer:'Confirm this with the publisher.', practice:'Practice only. No job is offered here.', disagree:'The two answers differ. Review manually.', invalid:'A reply was incomplete or unusable. Review manually.' };
+const put = (id, text) => { $(id).textContent = text; };
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text!==undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+const option = (value, text) => new Option(text,value);
+const count = state => data.filter(r=>r.state===state).length;
+const look = count('look'), held = count('held'), kept = count('kept');
+const evaluation = desk.evaluation;
+const filters = [
+  ['all','All items',()=>true], ['look','Second look',r=>r.state==='look'],
+  ['held','No agreement',r=>r.state==='held'], ['kept','Unflagged pairs',r=>r.state==='kept'],
+  ['source','Linked notes',r=>!!notes.get(r.group).url],
+];
+let current = sample ? data.find(r=>r.id==='R14') : data.find(r=>r.state==='look') || data.find(r=>r.state==='held') || data[0];
+let visible = data, revealed=false;
+const selected = () => document.querySelector('input[name="effect"]:checked')?.value;
+const describe = (effect,line) => effect ? words[effect]+(line?' · line '+line:'') : 'No joint answer';
+function intro() {
+  const score=$('score'), strip=el('div',undefined,'strip');
+  strip.setAttribute('aria-hidden','true');
+  for (const [n,style] of [[kept,''],[look,'flag'],[held,'muted']]) {
+    if (n) { const part=el('span',undefined,style); part.style.flex=String(n); strip.append(part); }
+  }
+  score.append(el('strong',held+look+' of '+data.length+' to review'),strip,
+    el('small',kept+' unflagged · '+look+' for a second look · '+held+' without a usable pair'));
+  if (sample) {
+    put('headline','Is the slot still open?');
+    put('eyebrow','96 recorded local Spark replies');
+    put('lead','Decide before you see the model’s answer. Try the morning tour, then the evening shift.');
+    const e=evaluation;
+    score.append(el('p','Internal test · '+e.caught.length+' of '+(e.caught.length+e.wrong.length)+' wrong pairs flagged. '+e.cost.length+' correct pairs flagged.'));
+    for (const [id,text] of [['R14','Morning tour'],['R16','Evening shift'],['R07','Another job'],['R01','Two replies differ']]) {
+      const btn=el('button',text);
+      btn.onclick=()=>{ $('view').value='all'; chooseView(id); $('subject').focus(); };
+      $('shortcuts').append(btn);
+    }
+    $('explain').append(
+      el('p','The first eight items paraphrase two dated GitHub posts. The next forty are fictional. An AI assistant wrote the notes, key and checks. Items in the same note are related. The exercise measures this set only.'),
+      el('p','The rule was designed after two earlier errors, then fixed with this key before this run. Both status and original sentence must match the key. Spark agreed on 37 of 48 items. Of those, 32 matched the key. Setting four aside left 32 matches among 33 pairs. The extra four checks bring manual review from 11 to 15.'),
+      el('p','The sample key reflects one interpretation. It treats a volunteer already signing up for a specific shift as an allocation. It cannot tell you whether a second volunteer is needed.'));
+  }
+  $('explain').append(
+    el('p','The same local model saw the statements twice, first as written and then in reverse. Reply numbers are mapped back to the original lines. Both the status and the line must agree. The two readings share a model and can share a mistake.'),
+    el('p','The additional checks look for a named item marked absent, a different job in the citation, an invitation marked pending or closure language marked open. They never rewrite a prediction. Unflagged means no such conflict was detected. It does not verify who wrote the note.'),
+    el('p','The CSV contains all items, the original routes, both replies, the review flags and any decisions you recorded. Decisions are separate from the recorded answers. No text is uploaded. Opening a linked source visits GitHub.'),
+    el('p','The review uses saved readings. No model runs in your browser.'));
+  $('hashes').append(el('p',desk.started+' · '+desk.elapsedMs+' ms including startup · '+desk.notes.length+' notes · '+data.length+' items'));
+  for (const [label,value] of [['Bulletins',desk.sourceSha256],['Trace',desk.traceSha256]]) {
+    const p=el('p',label+' · SHA-256 ');p.append(el('code',value));$('hashes').append(p);
+  }
+  for (const [value, name, test] of filters) {
+    const n=data.filter(test).length;
+    if (n) $('view').append(option(value,name+' ('+n+')'));
+  }
+  for (const [value, name] of Object.entries(words)) {
+    const label=el('label',undefined,'radio'), r=el('input');
+    r.type='radio'; r.name='effect'; r.value=value;
+    r.onchange=()=>{ setLineState(); changed(); };
+    label.append(r,el('span',name)); $('radios').append(label);
+  }
+}
+function annotate(chosen) {
+  Array.from($('lines').children).forEach((item,index)=>{
+    item.classList.toggle('cited',revealed && current.line===index+1);
+    item.classList.toggle('chosen',chosen===index+1);
+  });
+}
+function setLineState() {
+  const absent=selected()==='absent';
+  $('line').disabled=absent;
+  $('line').options[0].textContent=absent?'No line needed':'Pick a line';
+  if (absent) $('line').value='';
+}
+function changed() {
+  put('message',decisions.has(current.id)?'Compare again to replace your saved call.':'');
+  $('result').hidden=true;revealed=false;
+  annotate(Number($('line').value));
+}
+function updateCount() {
+  put('saved',decisions.size+' of '+data.length+' recorded');
+  $('reset').hidden=!decisions.has(current.id);
+  for (const [i,row] of visible.entries())
+    $('items').options[i].textContent=(decisions.has(row.id)?'✓ ':'')+row.id+' · '+row.focus;
+}
+function load(row) {
+  current=row;
+  const b=notes.get(row.group), i=visible.indexOf(row);
+  $('items').value=row.id;
+  put('position',(i+1)+' / '+visible.length);
+  $('prev').disabled=$('next').disabled=visible.length===1;
+  put('who',row.id+'  ·  '+(b.url?(sample?'Dated paraphrase':'Linked note'):'Practice only'));
+  put('subject',row.focus);
+  put('writer',(b.role==='publisher'?'Marked as publisher':'Other writer · verify authority')+'  ·  '+b.at.replace('T',' ').replace('Z',' UTC'));
+  $('lines').replaceChildren();
+  $('line').replaceChildren(option('','Pick a line'));
+  for (const [i,s] of b.lines.entries()) {
+    const li=el('li');li.append(el('span','L'+(i+1),'seq'),el('span',s));$('lines').append(li);
+    $('line').append(option(i+1,'Line '+(i+1)));
+  }
+  const others=b.targets.filter(t=>t.id!==row.id).map(t=>t.focus);
+  put('siblings',others.length?'Other items under review · '+others.join(' / '):'');
+  $('links').replaceChildren();
+  if (b.url) {
+    const link=el('a','Check the original on GitHub ↗');
+    link.href=b.url;link.target='_blank';link.rel='noreferrer noopener';$('links').append(link);
+  } else put('links','No linked source. This note is for practice.');
+  const pick=decisions.get(row.id);
+  for (const r of document.querySelectorAll('input[name="effect"]')) r.checked=r.value===pick?.[0];
+  $('line').value=pick?.[1]||'';
+  setLineState();changed();put('message','');updateCount();
+  $('raw').open=false;
+  if (pick) reveal();
+}
+function chooseView(id) {
+  const fn=filters.find(([value])=>value===$('view').value)[2];
+  visible=data.filter(fn);
+  $('items').replaceChildren(...visible.map(r=>option(r.id,r.id+' · '+r.focus)));
+  load(visible.find(r=>r.id===id)||visible[0]);
+}
+function reveal() {
+  const row=current, b=notes.get(row.group), pick=decisions.get(row.id), key=sample?desk.key[row.id]:null;
+  revealed=true;
+  $('result').hidden=false;
+  const result=$('analysis'), note=$('comparison');
+  put('verdict',names[row.state]);
+  result.replaceChildren(el('p','Spark · '+describe(row.effect,row.line)));
+  if (pick) result.append(el('p','Your saved call · '+describe(...pick)));
+  if (key) result.append(el('p','Sample key · '+describe(...key)));
+  note.className=row.state!=='kept' || (key && (row.effect!==key[0] || row.line!==key[1]))?'alert':'';
+  note.replaceChildren();
+  if (row.flags.length) for (const code of row.flags) note.append(el('p',desk.reasons[code]));
+  else if (row.state==='kept') note.append(el('p','No conflict detected. Both readings can still be wrong.'));
+  if (sample && row.id==='R14') note.append(el('p','The check missed “already signed up.” The key treats the named shift as filled. Ask whether the team needs another volunteer.'));
+  if (sample && row.id==='R07') note.append(el('p','The post covers a journal speedup. It says nothing about a search latency fix.'));
+  if (sample && row.id==='R16') note.append(el('p','The writer asks for an editor and wants rates today. The transcript in the next line is a separate job.'));
+  note.append(el('p','Original route · '+routes[row.route]));
+  if (b.role!=='publisher' && row.route!=='writer') note.append(el('p','The source is marked as another writer. Confirm with the publisher.'));
+  if (!b.url && row.route!=='practice') note.append(el('p','Practice only. No linked source.'));
+  $('rawInfo').replaceChildren();
+  row.readings.forEach(([answer,effect,line,stop,ms],i)=>{
+    const p=el('p',(i?'Reversed':'As written')+' · ');
+    p.append(el('code',answer||'unusable'),document.createTextNode(' → '+describe(effect,line)+' · '+stop+' · '+ms+' ms'));
+    $('rawInfo').append(p);
+  });
+  if (row.line) $('rawInfo').append(el('p','The green bar marks the jointly cited line. A dashed outline marks your line.'));
+  annotate(pick?.[1]||Number($('line').value));
+  put('message',pick ? (key ? (pick[0]===key[0] && pick[1]===key[1]?'Saved. Both fields match the sample key.':'Saved. Your call differs from the sample key.'):'Call saved in this tab.') : 'Readings shown. No decision saved.');
+}
+function move(step) {
+  load(visible[(visible.indexOf(current)+step+visible.length)%visible.length]);
+  if (matchMedia('(max-width:865px)').matches) $('subject').focus();
+}
+$('view').onchange=()=>chooseView();
+$('items').onchange=()=>load(visible.find(r=>r.id===$('items').value));
+$('next').onclick=()=>move(1);
+$('prev').onclick=()=>move(-1);
+$('line').onchange=changed;
+$('compare').onclick=()=>{
+  const effect=selected(), line=Number($('line').value);
+  if (!effect){put('message','Choose a status first.');$('radios').querySelector('input').focus();return;}
+  if (effect!=='absent' && !line){put('message','Choose the line supporting that status.');$('line').focus();return;}
+  decisions.set(current.id,[effect,line]); updateCount();reveal();
+};
+$('show').onclick=reveal;
+$('reset').onclick=()=>{decisions.delete(current.id);load(current);put('message','Saved call cleared.');$('compare').focus();};
+$('csv').onclick=()=>{
+  const blob=new Blob([csv(desk,decisions)],{type:'text/csv;charset=utf-8'});
+  const link=el('a');link.href=URL.createObjectURL(blob);link.download='review.csv';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+intro();
+chooseView(current.id);
+
+</script>
+</body>
+</html>

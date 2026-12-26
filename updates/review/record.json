@@ -1,0 +1,1260 @@
+{
+  "trace": {
+    "kind": "update-pairs-v1",
+    "started": "2026-12-26T18:03:00.578Z",
+    "method": "anchor",
+    "sourceSha256": "90f9db6c6c365780fe04b824177fbb0f397c3e462c493ef1545726c5e805e386",
+    "weights": {
+      "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+      "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+      "file": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"
+    },
+    "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "platform": "win32-x64",
+    "host": "v26.13.1",
+    "backend": "f0a99aabf082d42a7eb5cb3a605e8909a60cb547",
+    "device": "Vulkan0",
+    "layout": "default",
+    "settings": {
+      "contextWindow": 4096,
+      "outputTokenLimit": 2304,
+      "device": "Vulkan0",
+      "gpuLayers": 99,
+      "threads": "auto",
+      "idleSeconds": 240,
+      "kvCache": "f16",
+      "generationAcceleration": false
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 37,
+      "max_tokens": 2250,
+      "reasoning_effort": "low",
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    },
+    "prompt": "sha256/1477acc2ed7e327bf8fb56e21377e574d3b19425ad49d087c9cd1174eb7f04dc",
+    "loopback": true,
+    "startupMs": 1342,
+    "elapsedMs": 288364,
+    "predictions": [
+      {
+        "id": "R01",
+        "forward": {
+          "userSha256": "dd9216eafa695fba92e01eaab6da9da0da3f3d140245486fa4a1537334e63306",
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 332,
+          "outputTokens": 816,
+          "ms": 5141
+        },
+        "reverse": {
+          "userSha256": "0e3f2d08cfbb2420e9232e70a32a6f972657169de5b63515d477bac5d9a9d673",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 332,
+          "outputTokens": 355,
+          "ms": 2531
+        }
+      },
+      {
+        "id": "R02",
+        "forward": {
+          "userSha256": "1e527fc7697bc10600938f31490811d48bec1a475fe8d65ab8ceabcfc68e19b8",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 333,
+          "outputTokens": 841,
+          "ms": 4732
+        },
+        "reverse": {
+          "userSha256": "4f879cab06bfff54bccdcaca7335d433d10b40837336806e8e5aba6daacff72b",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 333,
+          "outputTokens": 223,
+          "ms": 1651
+        }
+      },
+      {
+        "id": "R03",
+        "forward": {
+          "userSha256": "1dba26e6aac87c0a59027a23b3eb3714aceb528252445fb9c22590f44994e046",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 332,
+          "outputTokens": 243,
+          "ms": 1490
+        },
+        "reverse": {
+          "userSha256": "5ab4927156bfbfa9c56e39332d48d185c8c8f0b527b2a462a473d9cdbf04e4aa",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 332,
+          "outputTokens": 285,
+          "ms": 2052
+        }
+      },
+      {
+        "id": "R04",
+        "forward": {
+          "userSha256": "5e27d1f5865c72cadacfb706bea4b38b5ac0547d33caffd4f78aacb2637193d7",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 332,
+          "outputTokens": 429,
+          "ms": 2495
+        },
+        "reverse": {
+          "userSha256": "b87a3f562c271f5efa5e25ea96ca4b60a0275aa312c3dbd6e6afecef76edb276",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 332,
+          "outputTokens": 230,
+          "ms": 1768
+        }
+      },
+      {
+        "id": "R05",
+        "forward": {
+          "userSha256": "600d10f53a6b0da22f09f88b69acb1d5c0c71966182783a0dadbf7c71e13df74",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 335,
+          "outputTokens": 695,
+          "ms": 3930
+        },
+        "reverse": {
+          "userSha256": "bec5dec23105179856327682ef821f26a3c4129ad2246c8a1ff4ce4d82409e2e",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 335,
+          "outputTokens": 287,
+          "ms": 2036
+        }
+      },
+      {
+        "id": "R06",
+        "forward": {
+          "userSha256": "22a860a1ff7673d4190f7b145f388b1a5ecf5ff63b1d13e01e4495adfc0e0768",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 334,
+          "outputTokens": 241,
+          "ms": 1378
+        },
+        "reverse": {
+          "userSha256": "a40dcf0234e13589abd42025e98541fd3ed6381392beecf1314a5103fe7e9464",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 334,
+          "outputTokens": 135,
+          "ms": 1059
+        }
+      },
+      {
+        "id": "R07",
+        "forward": {
+          "userSha256": "ff787b84243cee8aa83f0552f16a97ec68e1830b82c5c3c9aad6f4faa7ff2867",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 334,
+          "outputTokens": 1849,
+          "ms": 10303
+        },
+        "reverse": {
+          "userSha256": "699e51a885160e28e2ccb64c140e9ccacbfb8276e1c559252df62f82e4094129",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 334,
+          "outputTokens": 452,
+          "ms": 3301
+        }
+      },
+      {
+        "id": "R08",
+        "forward": {
+          "userSha256": "8133a44a1c14efe8daa068f6b91ec0bd388f99b73df4b41ec77d7128d6410902",
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "stop",
+          "inputTokens": 335,
+          "outputTokens": 1221,
+          "ms": 7003
+        },
+        "reverse": {
+          "userSha256": "18cfc0e83091a127cfb2684e6b2c856b11d1ee9a1bcecd4c476f1e4ae26dba0e",
+          "answer": "taken 3",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 335,
+          "outputTokens": 688,
+          "ms": 4909
+        }
+      },
+      {
+        "id": "R09",
+        "forward": {
+          "userSha256": "18523b136adc4fea8e4f0f4094c5dc7b0ea2300f38b3207bfe72279a80361ba9",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 312,
+          "ms": 1800
+        },
+        "reverse": {
+          "userSha256": "f0472342cc0d5800ea88a8b459f03f0b898870258f6d5d9b74b95328a334e341",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 217,
+          "ms": 1687
+        }
+      },
+      {
+        "id": "R10",
+        "forward": {
+          "userSha256": "3bd82ab758465309ac1d4ee344948c04e545eb284f4934fb38e16b87d4ea992e",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 320,
+          "outputTokens": 197,
+          "ms": 1187
+        },
+        "reverse": {
+          "userSha256": "c9c8515b138fbfd943a302228d76693590e01ccf4dfc10d7cd9142dd1df65404",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 320,
+          "outputTokens": 178,
+          "ms": 1313
+        }
+      },
+      {
+        "id": "R11",
+        "forward": {
+          "userSha256": "2d0282aee728f4630d1b810a070be12645cf3323cf613201f9d02b7863fc495e",
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 319,
+          "outputTokens": 330,
+          "ms": 1879
+        },
+        "reverse": {
+          "userSha256": "6b78d40e543dddcb33612d0bf55699e04c7ca46853c380e9f40ae9a45d8663d6",
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 319,
+          "outputTokens": 886,
+          "ms": 6105
+        }
+      },
+      {
+        "id": "R12",
+        "forward": {
+          "userSha256": "820ed855d3e636a398c21d18a11547b5a61341a182752fc4a968b1a63700660d",
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 320,
+          "outputTokens": 613,
+          "ms": 3452
+        },
+        "reverse": {
+          "userSha256": "d928664ba9051c890ed67ba2fce9181c1de9f63fffff23f05597c831561254ab",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 320,
+          "outputTokens": 1239,
+          "ms": 8437
+        }
+      },
+      {
+        "id": "R13",
+        "forward": {
+          "userSha256": "2aa8225c187dbc016315a299e5c4d1bc8b2fe91f1f4c1fcfc99550f95ec593bc",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 318,
+          "outputTokens": 496,
+          "ms": 2784
+        },
+        "reverse": {
+          "userSha256": "ea85c926fbc14869108ed4871d92669ec06aae4938d1b70bf5a50627e7d65bce",
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "length",
+          "inputTokens": 318,
+          "outputTokens": 2250,
+          "ms": 13907
+        }
+      },
+      {
+        "id": "R14",
+        "forward": {
+          "userSha256": "8ebbc46e65942f437eea07a8b844e539cb5024deab25947a63c9a373afcdf359",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 319,
+          "outputTokens": 1033,
+          "ms": 5710
+        },
+        "reverse": {
+          "userSha256": "726672536a4fd5b0e2e44ef4bab428c289be12fd0ae91b48b5b522023fef1ca5",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 319,
+          "outputTokens": 277,
+          "ms": 1773
+        }
+      },
+      {
+        "id": "R15",
+        "forward": {
+          "userSha256": "777ade9598830df39b9f662625ebacf60282fcf9883249695183f3fcb4e5eff9",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 318,
+          "outputTokens": 940,
+          "ms": 5241
+        },
+        "reverse": {
+          "userSha256": "2802bda566b1b86fd5d0502a73e0cc2bf3d15f109eb801b224e82693b837b72a",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 318,
+          "outputTokens": 258,
+          "ms": 1597
+        }
+      },
+      {
+        "id": "R16",
+        "forward": {
+          "userSha256": "dcd6c5c2cd419c0d2ebe358dc578288ebe0d7f57e851727c2dc36158780f1912",
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 319,
+          "outputTokens": 279,
+          "ms": 1669
+        },
+        "reverse": {
+          "userSha256": "7667f24dfbf70b30eae503686b462193e1590e27f3a59dc1c0e65a67845dd22c",
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 319,
+          "outputTokens": 427,
+          "ms": 2630
+        }
+      },
+      {
+        "id": "R17",
+        "forward": {
+          "userSha256": "b6c815e6a2e6147e038da62b3a09e31f5d597c9e6dc9b412ab3902b4689e7373",
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 326,
+          "outputTokens": 178,
+          "ms": 1078
+        },
+        "reverse": {
+          "userSha256": "f3c91934be9444b4d6dde9cfc2d49966289348373b6392587d6266750d9f1183",
+          "answer": "taken 3",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 326,
+          "outputTokens": 183,
+          "ms": 1173
+        }
+      },
+      {
+        "id": "R18",
+        "forward": {
+          "userSha256": "f04213da978579a810cd348319fa0ea3a9c47103a859a84dddb6b3b12f642bc7",
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 326,
+          "outputTokens": 445,
+          "ms": 2516
+        },
+        "reverse": {
+          "userSha256": "c3c49137a918f89c78ad9b7d66f164c456965a678968e4aecddd74a1c6354664",
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 326,
+          "outputTokens": 971,
+          "ms": 5641
+        }
+      },
+      {
+        "id": "R19",
+        "forward": {
+          "userSha256": "e4f8bd14f166bf857c3616682c59f8fcb5b65cecd82a117e3fdca17cdb5c3122",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 343,
+          "ms": 1969
+        },
+        "reverse": {
+          "userSha256": "293eea873b170072dba7da7e5d7004d76f125306d12045883ca21c2fc307ae7e",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 266,
+          "ms": 1565
+        }
+      },
+      {
+        "id": "R20",
+        "forward": {
+          "userSha256": "ea0e307465a63a1758a12ff610a241486a262998dcadada3d222a2d8751f1ffa",
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 326,
+          "outputTokens": 170,
+          "ms": 1001
+        },
+        "reverse": {
+          "userSha256": "b211a87eed27811c6c3dfaddcb5635c6985940231737bd8f51b177ca46c57fb3",
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 326,
+          "outputTokens": 141,
+          "ms": 848
+        }
+      },
+      {
+        "id": "R21",
+        "forward": {
+          "userSha256": "5551e6d528a9df3c71a8739e6c1dde88e9c3f1d9a2601aa6947427053deeef80",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 322,
+          "outputTokens": 227,
+          "ms": 1271
+        },
+        "reverse": {
+          "userSha256": "068bc5415e11185b9b758ce3092bd66f253667fb42845ffb0e22e55413d4d1fb",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 322,
+          "outputTokens": 268,
+          "ms": 1537
+        }
+      },
+      {
+        "id": "R22",
+        "forward": {
+          "userSha256": "dcd093a0ab04bc17ff926c0b8785bbe3d94b83b21fdb581ef279c17288ea3acb",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 324,
+          "outputTokens": 167,
+          "ms": 1038
+        },
+        "reverse": {
+          "userSha256": "d6869b683324fd79c02ecc7e858cee6c593289318503110c4a1eb623f89e518f",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 324,
+          "outputTokens": 167,
+          "ms": 979
+        }
+      },
+      {
+        "id": "R23",
+        "forward": {
+          "userSha256": "feabb24c3e29e09b99ab4d6d81e58d07e8ae48a1c62634b70ba494e4ec32eb5b",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 322,
+          "outputTokens": 741,
+          "ms": 4134
+        },
+        "reverse": {
+          "userSha256": "272d26b610ebdb939774356afa2d215edadf5f6fed6a21136b02b0fb8e930dc0",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 322,
+          "outputTokens": 346,
+          "ms": 1901
+        }
+      },
+      {
+        "id": "R24",
+        "forward": {
+          "userSha256": "dbefe418d8db0252bc28d17b19d19d0a5268c8e224fbeff612445b81dd54de8c",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 324,
+          "outputTokens": 234,
+          "ms": 1360
+        },
+        "reverse": {
+          "userSha256": "b419cb1a403423b55d873bab66640f2b32b1ef7cb97fa3d6f1ded66448030bab",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 324,
+          "outputTokens": 236,
+          "ms": 1340
+        }
+      },
+      {
+        "id": "R25",
+        "forward": {
+          "userSha256": "f9e1bd0f46c8b760bf13f3774337d470e6cd5c008d8c8052839f203ea57c275c",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 110,
+          "ms": 694
+        },
+        "reverse": {
+          "userSha256": "2670d0471a99baa2402b662f77454777db7adc58c900f22e89487b6a39bee32a",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 107,
+          "ms": 640
+        }
+      },
+      {
+        "id": "R26",
+        "forward": {
+          "userSha256": "09dd3366ab90e8cb6563245df1ce78e934a0f8f45797f2f42d759e80c9dd883e",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 1198,
+          "ms": 7146
+        },
+        "reverse": {
+          "userSha256": "e33d39661023ade47e4c56cc542b04ff0f356e03e03cdd2f726027aa5fff13eb",
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 190,
+          "ms": 1066
+        }
+      },
+      {
+        "id": "R27",
+        "forward": {
+          "userSha256": "80b9f54c2cd4069ea05a764d4418373649d061fd0af19b9c322a861ce75cf994",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 125,
+          "ms": 1001
+        },
+        "reverse": {
+          "userSha256": "6bef08fd390abc012a52706f8395f92643a32c57013ddc1201b9fc4f1a9043d7",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 239,
+          "ms": 1345
+        }
+      },
+      {
+        "id": "R28",
+        "forward": {
+          "userSha256": "a7d7f7e3e9a6acac3b8d32b339fc4b8f800ab69520f86cc2cc04037f84f44ea8",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 561,
+          "ms": 3710
+        },
+        "reverse": {
+          "userSha256": "2793de0eb218891e4cb7e7e43ed63bc6e93c7e8caa650bf84199ca4098fa55c1",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 321,
+          "outputTokens": 374,
+          "ms": 2119
+        }
+      },
+      {
+        "id": "R29",
+        "forward": {
+          "userSha256": "f89793d80bae71acc12795fc03854210cfe041eb6464a0834d527b7f09c252b3",
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 338,
+          "outputTokens": 171,
+          "ms": 1262
+        },
+        "reverse": {
+          "userSha256": "a158e57d65798d85eb443a3064dcd95f03273233d90a02489f2f917876d62621",
+          "answer": "wait 2",
+          "effect": "wait",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 338,
+          "outputTokens": 111,
+          "ms": 716
+        }
+      },
+      {
+        "id": "R30",
+        "forward": {
+          "userSha256": "8f668dcb48cae009aa9d63f3688e6c3d37327821f8c60b52325b1cf6456b79e1",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 337,
+          "outputTokens": 1232,
+          "ms": 8318
+        },
+        "reverse": {
+          "userSha256": "5c0a98af5f6c4854256abb873d01265d5ac6bc1f772e5409b3a079bb5b11888b",
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "stop",
+          "inputTokens": 337,
+          "outputTokens": 1029,
+          "ms": 6193
+        }
+      },
+      {
+        "id": "R31",
+        "forward": {
+          "userSha256": "e442141d22a102a9de390d58a064685d759745982ff5242efa16d2649ada2452",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 337,
+          "outputTokens": 333,
+          "ms": 2347
+        },
+        "reverse": {
+          "userSha256": "86581d76d1c19b096b46537d7124a201524815f8d8e58a241e2561cf8295eae6",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 337,
+          "outputTokens": 417,
+          "ms": 2700
+        }
+      },
+      {
+        "id": "R32",
+        "forward": {
+          "userSha256": "9debd67fadd4946a2f515ce95961c9f7950e793b231512ca544b0bb89142f766",
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 338,
+          "outputTokens": 1248,
+          "ms": 8353
+        },
+        "reverse": {
+          "userSha256": "c7434a498eb103f78860b44c3fdd0e22b29225393faa7cfafe3e1d29d6d1427f",
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 338,
+          "outputTokens": 485,
+          "ms": 3072
+        }
+      },
+      {
+        "id": "R33",
+        "forward": {
+          "userSha256": "92308c7b82e7f27676ada795f935bf41e342f07d764a79a9c9fd29827d0ca96a",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 314,
+          "outputTokens": 249,
+          "ms": 1703
+        },
+        "reverse": {
+          "userSha256": "2eed27750e5d54bb4d8e0acd3d40c06056eb3c5d3b61a09cd3337edfc465a26b",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 314,
+          "outputTokens": 214,
+          "ms": 1341
+        }
+      },
+      {
+        "id": "R34",
+        "forward": {
+          "userSha256": "1918f3e9c03d20b453351f99c451a472eedc76d624de881d39297c3cfd6d0d92",
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "length",
+          "inputTokens": 313,
+          "outputTokens": 2250,
+          "ms": 14941
+        },
+        "reverse": {
+          "userSha256": "e60ab86124af0e7dbc0996dbdb024f8ecf7819c8745e6f852f6586ef4cb2d431",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 313,
+          "outputTokens": 790,
+          "ms": 4696
+        }
+      },
+      {
+        "id": "R35",
+        "forward": {
+          "userSha256": "d2870295f638a7054a46b272de951926e3a5e1d35945a769ba7730d0d6425f82",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 314,
+          "outputTokens": 603,
+          "ms": 4004
+        },
+        "reverse": {
+          "userSha256": "533b6f9bb1b099cdda662fb51028c925eaeda466e955de12b442899b4f68473f",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 314,
+          "outputTokens": 408,
+          "ms": 2313
+        }
+      },
+      {
+        "id": "R36",
+        "forward": {
+          "userSha256": "150e20071869e8228116929ad3a2d0a2f623ae3ecb32f353d680c35ecf27c17f",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 313,
+          "outputTokens": 140,
+          "ms": 1063
+        },
+        "reverse": {
+          "userSha256": "534294968f9b9f2b070e3c4e309d7c8914fdb2e1edf83e908fe117471590f9a4",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 313,
+          "outputTokens": 190,
+          "ms": 1082
+        }
+      },
+      {
+        "id": "R37",
+        "forward": {
+          "userSha256": "edf5443226520c28fb8bcc554a77113e3bbfedfabb75a114864f9233f673eb7d",
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 308,
+          "outputTokens": 408,
+          "ms": 2774
+        },
+        "reverse": {
+          "userSha256": "ff7426e2779f43bb293a349e05f15f8ce9b8034a5c45e0429b97742374ac9e41",
+          "answer": "taken 3",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 308,
+          "outputTokens": 941,
+          "ms": 5326
+        }
+      },
+      {
+        "id": "R38",
+        "forward": {
+          "userSha256": "96e40775a1e4ec958844a396e90ebd506175c211173d61dc9ed4b5da32270814",
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 308,
+          "outputTokens": 141,
+          "ms": 1111
+        },
+        "reverse": {
+          "userSha256": "7fe1b382455be298e9a3fe9cf3e7c152dd34958da3380ee392ebff853fc4dc2d",
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 308,
+          "outputTokens": 114,
+          "ms": 723
+        }
+      },
+      {
+        "id": "R39",
+        "forward": {
+          "userSha256": "7a1f89c616c2d5b73b3390bccbdae31385e1045776fedb72a97e6b5191cc343d",
+          "answer": "taken 1",
+          "effect": "taken",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 308,
+          "outputTokens": 398,
+          "ms": 2898
+        },
+        "reverse": {
+          "userSha256": "de0eadd254579954b96700866679961af18953662edd99e4262252a7799ef8a2",
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "stop",
+          "inputTokens": 308,
+          "outputTokens": 229,
+          "ms": 1320
+        }
+      },
+      {
+        "id": "R40",
+        "forward": {
+          "userSha256": "eca50d1efb4570a82f1e2604d10bfe349384b79724ec3e6b16e82a31249a1721",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 308,
+          "outputTokens": 214,
+          "ms": 1689
+        },
+        "reverse": {
+          "userSha256": "8782dff202ba5540c12e5d782f2feb4130e861fd089c353538ba7b52cd4498e5",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 308,
+          "outputTokens": 566,
+          "ms": 3290
+        }
+      },
+      {
+        "id": "R41",
+        "forward": {
+          "userSha256": "ffb1fffae7427b9b7d20a65cb4517227bc304d5e25da0ab135c94d623393d4e1",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 268,
+          "ms": 1912
+        },
+        "reverse": {
+          "userSha256": "dc6a6017fd0bbab6ea57de125d4e60f87aeffd1b83288ba19bf47620b82710c0",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 424,
+          "ms": 2409
+        }
+      },
+      {
+        "id": "R42",
+        "forward": {
+          "userSha256": "6a09ab3815dad994b604fc35e7dfba7e9cc20e989159b445c353a6d68019f038",
+          "answer": "wait 3",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 123,
+          "ms": 1005
+        },
+        "reverse": {
+          "userSha256": "3c58a8e7fe972162d6983e6be8bd66b3a37c1e8dd30bb8b754b7657f6b550c0d",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 216,
+          "ms": 1270
+        }
+      },
+      {
+        "id": "R43",
+        "forward": {
+          "userSha256": "9172a723b537b4c4f0b75323af40fae5e34d18b0296eed2306a32fe6ff9037e9",
+          "answer": "open 1",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 467,
+          "ms": 3345
+        },
+        "reverse": {
+          "userSha256": "faaeedd584f516cb748b4c072debc5a0abce23128082fee2f1b3314524ea00fa",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 495,
+          "ms": 2798
+        }
+      },
+      {
+        "id": "R44",
+        "forward": {
+          "userSha256": "6d5dce7113ddb0ec6dddfa8b5064241a8bb552388d3722bf606ee0ee9737061f",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 536,
+          "ms": 3760
+        },
+        "reverse": {
+          "userSha256": "45daa531bb6ff3acac7d233ea7c4f710e35cdbdd59e737ae0b705a4337be77dc",
+          "answer": "absent 0",
+          "effect": "absent",
+          "line": 0,
+          "stop": "stop",
+          "inputTokens": 327,
+          "outputTokens": 407,
+          "ms": 2313
+        }
+      },
+      {
+        "id": "R45",
+        "forward": {
+          "userSha256": "f378476d377ae730444595e3c2bd5933b7735770320ea57f155a75081e155397",
+          "answer": "open 2",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 329,
+          "outputTokens": 218,
+          "ms": 1763
+        },
+        "reverse": {
+          "userSha256": "ca7940de3629601ecbfc4844c9ea77da103f98ca2e2b81bf1eab4bab265a02a0",
+          "answer": "open 3",
+          "effect": "open",
+          "line": 2,
+          "stop": "stop",
+          "inputTokens": 329,
+          "outputTokens": 150,
+          "ms": 915
+        }
+      },
+      {
+        "id": "R46",
+        "forward": {
+          "userSha256": "a80386f5b2522014ec4964e91f4146ece7a5366dc4dd13f250a0a673d0c23b93",
+          "answer": null,
+          "effect": null,
+          "line": null,
+          "stop": "stop",
+          "inputTokens": 329,
+          "outputTokens": 710,
+          "ms": 5645
+        },
+        "reverse": {
+          "userSha256": "3367b85f52263948cf541fb532f8b404534092222f42236fa9e05678bda39cd4",
+          "answer": "taken 2",
+          "effect": "taken",
+          "line": 3,
+          "stop": "stop",
+          "inputTokens": 329,
+          "outputTokens": 210,
+          "ms": 1200
+        }
+      },
+      {
+        "id": "R47",
+        "forward": {
+          "userSha256": "d5b3f3a300932c975ae0ae27ad28d459767f7586d9e05af1a33fbf0aa8130386",
+          "answer": "wait 4",
+          "effect": "wait",
+          "line": 4,
+          "stop": "stop",
+          "inputTokens": 330,
+          "outputTokens": 148,
+          "ms": 1189
+        },
+        "reverse": {
+          "userSha256": "037c45da9c9887a6f159d84ca03bab54c8637e3ecaf8cd19ca0d3adf40cbcb7e",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 4,
+          "stop": "stop",
+          "inputTokens": 330,
+          "outputTokens": 180,
+          "ms": 1028
+        }
+      },
+      {
+        "id": "R48",
+        "forward": {
+          "userSha256": "a407c9770eef6e340c18e958dc1247e2dac5454732b66bab9d4515cb30fc0391",
+          "answer": "wait 1",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 329,
+          "outputTokens": 964,
+          "ms": 6755
+        },
+        "reverse": {
+          "userSha256": "387510f3668f0a4c888a1c137b1f4583a41f85b289b3b2acc58b3378556f6936",
+          "answer": "wait 4",
+          "effect": "wait",
+          "line": 1,
+          "stop": "stop",
+          "inputTokens": 329,
+          "outputTokens": 429,
+          "ms": 2449
+        }
+      }
+    ]
+  },
+  "receipt": {
+    "receipt": {
+      "version": 1,
+      "inputs": [
+        {
+          "path": "bulletins.json",
+          "sha256": "90f9db6c6c365780fe04b824177fbb0f397c3e462c493ef1545726c5e805e386"
+        },
+        {
+          "path": "trace.json",
+          "sha256": "2a984ec1ddfa4c0fb8d6b0366717b7d041c9d678369407df8d3b0d3303c3fe87"
+        },
+        {
+          "path": "page.html",
+          "sha256": "521f5c72155cd4af65a07e7c5b9c82727ca4e7d039b5dafba0c7f594c14ef839"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "updates.html",
+          "sha256": "24b7046277e62d58af400133a6bd45fb1b007a44b209600772591f1550f31525"
+        },
+        {
+          "path": "queue.csv",
+          "sha256": "e7cc358d48eb4b4d61f7ac74c017a603f6fff8e96ff80874a0411763398bd6d8"
+        },
+        {
+          "path": "audit.json",
+          "sha256": "e0835928c3e8290b721c86090420dc9e6835ca5e43342c6adfe66f8bba78d389"
+        }
+      ],
+      "executor": [
+        {
+          "path": "operations.json",
+          "sha256": "193c50db3f8ce7aa2676b7181176e96c7ef07043aef82aadabe628cf44b9d860"
+        },
+        {
+          "path": "bulletin.py",
+          "sha256": "15242dd62b59fb74162e50662ca1acb32e92800e667a09793af405ae79a211d0"
+        },
+        {
+          "path": "execute.py",
+          "sha256": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"
+        },
+        {
+          "path": "tabular.py",
+          "sha256": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+        }
+      ],
+      "operation": "review",
+      "parameters": {
+        "notes": "bulletins.json",
+        "trace": "trace.json",
+        "template": "page.html",
+        "board": "updates.html",
+        "queue": "queue.csv",
+        "ledger": "audit.json"
+      },
+      "mutations": []
+    },
+    "calls": [
+      {
+        "tool": "read",
+        "files": [
+          "bulletins.json"
+        ]
+      },
+      {
+        "tool": "read",
+        "files": [
+          "trace.json"
+        ]
+      },
+      {
+        "tool": "read",
+        "files": [
+          "page.html"
+        ]
+      },
+      {
+        "tool": "write",
+        "files": [
+          "updates.html",
+          "queue.csv",
+          "audit.json"
+        ]
+      }
+    ],
+    "count": 48,
+    "routes": {
+      "disagree": 4,
+      "recheck": 2,
+      "unmentioned": 1,
+      "recipient": 2,
+      "pending": 1,
+      "invalid": 7,
+      "practice": 28,
+      "writer": 3
+    },
+    "deliveryCheck": "queue.csv passed",
+    "contentCheck": "page, ledger, source lines and CSV reopened"
+  },
+  "controls": {
+    "emptyExport": "empty.csv is empty.",
+    "changedInput": "The input or execution contract changed while awaiting approval.",
+    "outputsOnChangedInput": 0,
+    "damagedCSV": {
+      "harnessStructure": "accepted",
+      "independentFields": "rejected"
+    }
+  }
+}
