@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Which messages need a second look? · Offer or Ask?</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#reader">Skip to the item</a>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#cdee76"/><path d="M8 10h20M8 17h11M8 24h7m4-1 3 3 7-8" stroke="#103e34" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Offer or Ask?</div>
+  <nav aria-label="Review tools"><a href="#method">Evidence</a><a href="#transfer">Save work</a><button id="csv">Export CSV ↓</button></nav>
+</div></header>
+<main class="wrap">
+  <noscript>Open this local review with JavaScript enabled. The CSV version of the queue works without JavaScript.</noscript>
+  <section class="intro" aria-label="Review budget">
+    <div>
+      <p class="kicker" id="meta">Source review · offline</p>
+      <h1>What would you open first?</h1>
+      <p id="intro" class="lede">Set a limit and pick a source. Read the evidence before you act.</p>
+    </div>
+    <div class="budget">
+      <div><label for="budget">Sources to check</label><output for="budget" id="amount"></output></div>
+      <input type="range" id="budget" min="1" max="24" value="8">
+      <div><span>One source</span><button id="all" class="plain">Show all</button></div>
+    </div>
+  </section>
+  <section class="experiment" aria-label="Compare review orders">
+    <div id="orders" role="group" aria-label="Choose a reading order"></div>
+    <div class="hint"><p id="comparison" role="status"></p><button class="plain" id="attention">Inspect invitations</button></div>
+  </section>
+  <div class="work">
+    <section class="list panel" aria-labelledby="listLabel">
+      <div class="line"><h2 id="listLabel">First sources</h2><button id="toggle" class="plain">See remaining</button></div>
+      <p id="listInfo"></p>
+      <ol id="queue"></ol>
+    </section>
+    <section class="panel reader" id="reader" aria-labelledby="focus">
+      <div class="byline"><p id="number" class="kicker"></p><span id="badge"></span></div>
+      <h2 id="focus" tabindex="-1"></h2>
+      <div class="tiny" id="source"></div>
+      <div id="items" role="group" aria-label="Checks in this source"></div>
+      <p id="why"></p>
+      <div class="statements">
+        <div class="keyline"><h3 id="statementsTitle">Source statements</h3><span class="tiny" id="writer"></span></div>
+        <ol id="lines" aria-labelledby="statementsTitle"></ol>
+        <p class="tiny" id="locator"></p>
+      </div>
+      <details id="model">
+        <summary>Compare the two Spark readings</summary>
+        <div id="reads"></div><p class="small" id="route"></p>
+      </details>
+      <form id="decision" autocomplete="off">
+        <fieldset><legend>Your reading</legend>
+          <div class="choices">
+            <label>Status<select id="effect" required>
+              <option value="">Choose a status</option>
+              <option value="open">Open to new work</option>
+              <option value="wait">Question or pending</option>
+              <option value="taken">Assigned or closed</option>
+              <option value="absent">Not mentioned</option>
+            </select></label>
+            <label>Statement<select id="statement" required></select></label>
+            <button class="primary" id="record" type="submit">Record</button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="readActions">
+        <button type="button" class="plain" id="reveal">Show expected reading</button>
+        <button type="button" class="plain" id="forget">Clear this decision</button>
+      </div>
+      <div id="answer" role="status" hidden></div>
+      <div class="footerRow">
+        <button id="prev" class="minor">← Previous</button><span class="tiny" id="position"></span><button id="next" class="primary">Next item →</button>
+      </div>
+    </section>
+  </div>
+  <section class="panel transfer" id="transfer" aria-labelledby="saveHeading">
+    <div>
+      <p class="kicker" id="progress"></p><h2 id="saveHeading">Keep your decisions</h2>
+      <p class="small">No automatic storage. Save a JSON copy before closing. A matching file can add decisions without replacing your existing choices. Use trusted files only.</p>
+    </div>
+    <div class="tools"><button class="primary" id="save">Save JSON ↓</button>
+      <label for="resume" class="pick">Load JSON<input type="file" id="resume" accept=".json,application/json"></label>
+      <button class="minor" id="full">Export all rows ↓</button>
+    </div>
+    <p class="small" role="status" id="message"></p>
+  </section>
+  <section class="panel evidence" id="method" aria-label="Evidence">
+    @@STUDY@@
+    <details>
+      <summary>How to read this queue</summary>
+      <p>Each check asks about one item. Spark reads the statements in both orders. We map each answer back to the original line numbers. We hold a check if either reply is unusable or the answers disagree. Two matching answers can still be wrong.</p>
+      <p>One exact link costs one slot, even if several items refer to it. Unlinked practice notes take a slot each. Priority starts with wording conflicts, then held items, invitations missing a publisher or link, other invitations, then everything else. Ties use the most recent source time and input order. Newest first only uses those tie breakers.</p>
+      <p>The budget changes what you see. Your decisions never change the model readings, orders or recorded scores. Both CSV buttons export every item, including the remaining sources, with source rank, raw decision routes and separate human choices. The links open only on request. Confirm dates and the writer’s authority at the original source.</p>
+    </details>
+    <details>
+      <summary>Run details and file digests</summary>
+      <dl id="digests"></dl>
+      <p>The digest checks connect the review to a set of local files. They do not authenticate the sender or the accuracy of a source. The browser uses recorded output and does not start a model.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span>Offer or Ask? · Local review</span><a href="#reader">Return to the item ↑</a></footer>
+<script type="application/json" id="run">@@RUN@@</script>
+<script>(()=>{
+'use strict';
+@@LOGIC@@
+})();</script>
+</body>
+</html>

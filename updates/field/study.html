@@ -1,0 +1,21 @@
+<p class="kicker">Recorded field test · 27 December 2026</p>
+<h2>Two answers can agree and still be wrong.</h2>
+<p>A contributor asks whether a plugin registry still takes submissions. Spark labels it open twice. The writer check keeps it out of the publisher queue. <button class="plain" id="example">Inspect this question</button></p>
+<details id="results">
+  <summary>See every score and the comparison with keywords</summary>
+  <p>These are short AI-assisted rewrites of 24 public GitHub messages, with a single answer key prepared before this run. Eight extra checks deliberately ask about the wrong topic. Each source link includes a search hint. The numbered lines refer to the rewrite. A pair needs the correct status and original line in both orders.</p>
+  <div class="scoreTable" id="metrics"></div>
+  <p>Each single pass matched 26 of 40. Requiring agreement left 23 exact, 7 wrong and 10 held. Of those held, seven had an unusable reply and three disagreed. The keyword comparator was stronger on missing topics. All four false invitations came from writers labelled as other contributors. None passed the publisher and link check.</p>
+  <p>The first eight priority links cover all ten held checks and miss all seven wrong agreements. The newest eight cover five held checks and one wrong agreement. Each link can contain more than one item. This measures which problems are visible, with no claim about human corrections or time saved.</p>
+  <p>One deliberately missing topic is debatable. <button class="plain" id="ambiguous">Check P12</button> asks about funded documentation. The writer asks about a paid tutorial. Counting that as a match on line 1 would change keywords from 21 to 20 and the first pass from 26 to 27. The paired score would stay at 23 because the reverse reply was unusable. The original key stays fixed.</p>
+  <p>These historical messages are reading exercises. The rewrites, role labels and key are fallible. No independent annotation, endorsement or current offer is implied.</p>
+  <div class="itemsLinks"><button class="minor" id="mistakes">Inspect 7 wrong agreements</button><button class="minor" id="report">Download scores ↓</button></div>
+</details>
+<details>
+  <summary>Reproduce the test offline</summary>
+  <p>The original recipe used one local Spark-X2.6-1.7B Q4_K_M run on Windows x64 with Vulkan0. The Harness executed the delivery after inference. Total inference time was 272.817 seconds, including 1.355 seconds of startup. No review time is included.</p>
+  <p>From the verified source ZIP, run the following with Node and Python. Use a fresh output directory. This restores recorded replies and validates the files without calling a model.</p>
+  <pre tabindex="0">node updates/field/queue.mjs --example my-review</pre>
+  <div class="itemsLinks"><a href="https://github.com/chenruixu728-wq/offer-or-ask/tree/81ae862c2b36a851fd026b61b52570baeb429776/updates/field" target="_blank" rel="noreferrer">Fixed plan and key ↗</a>
+  <a href="https://github.com/chenruixu728-wq/offer-or-ask/tree/main/updates/field" target="_blank" rel="noreferrer">Trace and instructions ↗</a></div>
+</details>

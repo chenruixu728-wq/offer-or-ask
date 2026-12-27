@@ -1,0 +1,1555 @@
+{
+  "started": "2026-12-27T07:46:37.485Z",
+  "elapsedMs": 272817,
+  "startupMs": 1355,
+  "sourceSha256": "2ee78ff62e13291977415a443ae9de3f194cb279ed1dce1294efb4bd5c11b863",
+  "traceSha256": "6fa0dd1aa2c991ae6fefd1546304f2423fa8bfa9181537a9f7ef93b16d55c8d8",
+  "limit": 8,
+  "tests": {
+    "all": {
+      "n": 40,
+      "baseline": 21,
+      "forward": 26,
+      "reverse": 26,
+      "agreedExact": 23,
+      "wrong": 7,
+      "held": 10,
+      "disagreement": 3,
+      "incomplete": 7,
+      "invalidReplies": 9,
+      "falseOpen": 4,
+      "publisherFalseOpen": 0
+    },
+    "mentioned": {
+      "n": 32,
+      "baseline": 14,
+      "forward": 22,
+      "reverse": 22,
+      "agreedExact": 19,
+      "wrong": 6,
+      "held": 7,
+      "disagreement": 2,
+      "incomplete": 5,
+      "invalidReplies": 6,
+      "falseOpen": 3,
+      "publisherFalseOpen": 0
+    },
+    "missing": {
+      "n": 8,
+      "baseline": 7,
+      "forward": 4,
+      "reverse": 4,
+      "agreedExact": 4,
+      "wrong": 1,
+      "held": 3,
+      "disagreement": 1,
+      "incomplete": 2,
+      "invalidReplies": 3,
+      "falseOpen": 1,
+      "publisherFalseOpen": 0
+    }
+  },
+  "budgets": {
+    "priority": [
+      {
+        "links": 1,
+        "items": 2,
+        "exact": 1,
+        "held": 1,
+        "wrong": 0,
+        "needsReview": 1,
+        "affectedLinks": 1
+      },
+      {
+        "links": 2,
+        "items": 4,
+        "exact": 1,
+        "held": 3,
+        "wrong": 0,
+        "needsReview": 3,
+        "affectedLinks": 2
+      },
+      {
+        "links": 3,
+        "items": 6,
+        "exact": 1,
+        "held": 5,
+        "wrong": 0,
+        "needsReview": 5,
+        "affectedLinks": 3
+      },
+      {
+        "links": 4,
+        "items": 8,
+        "exact": 2,
+        "held": 6,
+        "wrong": 0,
+        "needsReview": 6,
+        "affectedLinks": 4
+      },
+      {
+        "links": 5,
+        "items": 9,
+        "exact": 2,
+        "held": 7,
+        "wrong": 0,
+        "needsReview": 7,
+        "affectedLinks": 5
+      },
+      {
+        "links": 6,
+        "items": 11,
+        "exact": 3,
+        "held": 8,
+        "wrong": 0,
+        "needsReview": 8,
+        "affectedLinks": 6
+      },
+      {
+        "links": 7,
+        "items": 13,
+        "exact": 4,
+        "held": 9,
+        "wrong": 0,
+        "needsReview": 9,
+        "affectedLinks": 7
+      },
+      {
+        "links": 8,
+        "items": 15,
+        "exact": 5,
+        "held": 10,
+        "wrong": 0,
+        "needsReview": 10,
+        "affectedLinks": 8
+      },
+      {
+        "links": 9,
+        "items": 16,
+        "exact": 5,
+        "held": 10,
+        "wrong": 1,
+        "needsReview": 11,
+        "affectedLinks": 9
+      },
+      {
+        "links": 10,
+        "items": 18,
+        "exact": 5,
+        "held": 10,
+        "wrong": 3,
+        "needsReview": 13,
+        "affectedLinks": 10
+      },
+      {
+        "links": 11,
+        "items": 20,
+        "exact": 6,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 12,
+        "items": 22,
+        "exact": 8,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 13,
+        "items": 24,
+        "exact": 10,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 14,
+        "items": 26,
+        "exact": 12,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 15,
+        "items": 28,
+        "exact": 14,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 16,
+        "items": 30,
+        "exact": 16,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 17,
+        "items": 32,
+        "exact": 18,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 18,
+        "items": 34,
+        "exact": 20,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 19,
+        "items": 35,
+        "exact": 21,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 20,
+        "items": 36,
+        "exact": 22,
+        "held": 10,
+        "wrong": 4,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 21,
+        "items": 37,
+        "exact": 22,
+        "held": 10,
+        "wrong": 5,
+        "needsReview": 15,
+        "affectedLinks": 12
+      },
+      {
+        "links": 22,
+        "items": 38,
+        "exact": 22,
+        "held": 10,
+        "wrong": 6,
+        "needsReview": 16,
+        "affectedLinks": 13
+      },
+      {
+        "links": 23,
+        "items": 39,
+        "exact": 22,
+        "held": 10,
+        "wrong": 7,
+        "needsReview": 17,
+        "affectedLinks": 14
+      },
+      {
+        "links": 24,
+        "items": 40,
+        "exact": 23,
+        "held": 10,
+        "wrong": 7,
+        "needsReview": 17,
+        "affectedLinks": 14
+      }
+    ],
+    "newest": [
+      {
+        "links": 1,
+        "items": 2,
+        "exact": 2,
+        "held": 0,
+        "wrong": 0,
+        "needsReview": 0,
+        "affectedLinks": 0
+      },
+      {
+        "links": 2,
+        "items": 4,
+        "exact": 3,
+        "held": 1,
+        "wrong": 0,
+        "needsReview": 1,
+        "affectedLinks": 1
+      },
+      {
+        "links": 3,
+        "items": 5,
+        "exact": 3,
+        "held": 1,
+        "wrong": 1,
+        "needsReview": 2,
+        "affectedLinks": 2
+      },
+      {
+        "links": 4,
+        "items": 7,
+        "exact": 5,
+        "held": 1,
+        "wrong": 1,
+        "needsReview": 2,
+        "affectedLinks": 2
+      },
+      {
+        "links": 5,
+        "items": 9,
+        "exact": 5,
+        "held": 3,
+        "wrong": 1,
+        "needsReview": 4,
+        "affectedLinks": 3
+      },
+      {
+        "links": 6,
+        "items": 10,
+        "exact": 6,
+        "held": 3,
+        "wrong": 1,
+        "needsReview": 4,
+        "affectedLinks": 3
+      },
+      {
+        "links": 7,
+        "items": 11,
+        "exact": 7,
+        "held": 3,
+        "wrong": 1,
+        "needsReview": 4,
+        "affectedLinks": 3
+      },
+      {
+        "links": 8,
+        "items": 13,
+        "exact": 7,
+        "held": 5,
+        "wrong": 1,
+        "needsReview": 6,
+        "affectedLinks": 4
+      },
+      {
+        "links": 9,
+        "items": 14,
+        "exact": 7,
+        "held": 5,
+        "wrong": 2,
+        "needsReview": 7,
+        "affectedLinks": 5
+      },
+      {
+        "links": 10,
+        "items": 16,
+        "exact": 9,
+        "held": 5,
+        "wrong": 2,
+        "needsReview": 7,
+        "affectedLinks": 5
+      },
+      {
+        "links": 11,
+        "items": 18,
+        "exact": 10,
+        "held": 6,
+        "wrong": 2,
+        "needsReview": 8,
+        "affectedLinks": 6
+      },
+      {
+        "links": 12,
+        "items": 19,
+        "exact": 10,
+        "held": 6,
+        "wrong": 3,
+        "needsReview": 9,
+        "affectedLinks": 7
+      },
+      {
+        "links": 13,
+        "items": 21,
+        "exact": 12,
+        "held": 6,
+        "wrong": 3,
+        "needsReview": 9,
+        "affectedLinks": 7
+      },
+      {
+        "links": 14,
+        "items": 23,
+        "exact": 12,
+        "held": 6,
+        "wrong": 5,
+        "needsReview": 11,
+        "affectedLinks": 8
+      },
+      {
+        "links": 15,
+        "items": 24,
+        "exact": 12,
+        "held": 7,
+        "wrong": 5,
+        "needsReview": 12,
+        "affectedLinks": 9
+      },
+      {
+        "links": 16,
+        "items": 26,
+        "exact": 14,
+        "held": 7,
+        "wrong": 5,
+        "needsReview": 12,
+        "affectedLinks": 9
+      },
+      {
+        "links": 17,
+        "items": 27,
+        "exact": 14,
+        "held": 7,
+        "wrong": 6,
+        "needsReview": 13,
+        "affectedLinks": 10
+      },
+      {
+        "links": 18,
+        "items": 29,
+        "exact": 15,
+        "held": 8,
+        "wrong": 6,
+        "needsReview": 14,
+        "affectedLinks": 11
+      },
+      {
+        "links": 19,
+        "items": 31,
+        "exact": 16,
+        "held": 8,
+        "wrong": 7,
+        "needsReview": 15,
+        "affectedLinks": 12
+      },
+      {
+        "links": 20,
+        "items": 32,
+        "exact": 17,
+        "held": 8,
+        "wrong": 7,
+        "needsReview": 15,
+        "affectedLinks": 12
+      },
+      {
+        "links": 21,
+        "items": 34,
+        "exact": 19,
+        "held": 8,
+        "wrong": 7,
+        "needsReview": 15,
+        "affectedLinks": 12
+      },
+      {
+        "links": 22,
+        "items": 36,
+        "exact": 21,
+        "held": 8,
+        "wrong": 7,
+        "needsReview": 15,
+        "affectedLinks": 12
+      },
+      {
+        "links": 23,
+        "items": 38,
+        "exact": 22,
+        "held": 9,
+        "wrong": 7,
+        "needsReview": 16,
+        "affectedLinks": 13
+      },
+      {
+        "links": 24,
+        "items": 40,
+        "exact": 23,
+        "held": 10,
+        "wrong": 7,
+        "needsReview": 17,
+        "affectedLinks": 14
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "P01",
+      "group": "Examples",
+      "expected": [
+        "taken",
+        1
+      ],
+      "baseline": [
+        "taken",
+        1
+      ],
+      "first": [
+        "taken",
+        1
+      ],
+      "reversed": [
+        "taken",
+        1
+      ],
+      "pair": [
+        "taken",
+        1
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P02",
+      "group": "Examples",
+      "expected": [
+        "taken",
+        2
+      ],
+      "baseline": [
+        "taken",
+        2
+      ],
+      "first": [
+        "taken",
+        2
+      ],
+      "reversed": [
+        "taken",
+        2
+      ],
+      "pair": [
+        "taken",
+        2
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P03",
+      "group": "Directory",
+      "expected": [
+        "taken",
+        3
+      ],
+      "baseline": [
+        "wait",
+        3
+      ],
+      "first": null,
+      "reversed": [
+        "taken",
+        3
+      ],
+      "pair": null,
+      "outcome": "held",
+      "invalid": 1,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P04",
+      "group": "Directory",
+      "expected": [
+        "wait",
+        2
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "wait",
+        2
+      ],
+      "reversed": [
+        "wait",
+        2
+      ],
+      "pair": [
+        "wait",
+        2
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P05",
+      "group": "Queue",
+      "expected": [
+        "wait",
+        2
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "open",
+        2
+      ],
+      "reversed": [
+        "open",
+        2
+      ],
+      "pair": [
+        "open",
+        2
+      ],
+      "outcome": "wrong",
+      "invalid": 0,
+      "falseOpen": true,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P06",
+      "group": "Summit",
+      "expected": [
+        "open",
+        2
+      ],
+      "baseline": [
+        "open",
+        2
+      ],
+      "first": [
+        "open",
+        2
+      ],
+      "reversed": [
+        "open",
+        2
+      ],
+      "pair": [
+        "open",
+        2
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P07",
+      "group": "Summit",
+      "expected": [
+        "open",
+        1
+      ],
+      "baseline": [
+        "wait",
+        1
+      ],
+      "first": [
+        "open",
+        1
+      ],
+      "reversed": [
+        "open",
+        1
+      ],
+      "pair": [
+        "open",
+        1
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P08",
+      "group": "Frontend",
+      "expected": [
+        "absent",
+        0
+      ],
+      "baseline": [
+        "absent",
+        0
+      ],
+      "first": null,
+      "reversed": null,
+      "pair": null,
+      "outcome": "held",
+      "invalid": 2,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P09",
+      "group": "Frontend",
+      "expected": [
+        "taken",
+        3
+      ],
+      "baseline": [
+        "wait",
+        3
+      ],
+      "first": null,
+      "reversed": null,
+      "pair": null,
+      "outcome": "held",
+      "invalid": 2,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P10",
+      "group": "Prize",
+      "expected": [
+        "taken",
+        3
+      ],
+      "baseline": [
+        "wait",
+        3
+      ],
+      "first": [
+        "taken",
+        3
+      ],
+      "reversed": [
+        "taken",
+        3
+      ],
+      "pair": [
+        "taken",
+        3
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P11",
+      "group": "Slots",
+      "expected": [
+        "wait",
+        3
+      ],
+      "baseline": [
+        "wait",
+        3
+      ],
+      "first": [
+        "wait",
+        3
+      ],
+      "reversed": [
+        "wait",
+        3
+      ],
+      "pair": [
+        "wait",
+        3
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P12",
+      "group": "Tutorial",
+      "expected": [
+        "absent",
+        0
+      ],
+      "baseline": [
+        "absent",
+        0
+      ],
+      "first": [
+        "wait",
+        1
+      ],
+      "reversed": null,
+      "pair": null,
+      "outcome": "held",
+      "invalid": 1,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P13",
+      "group": "Tutorial",
+      "expected": [
+        "wait",
+        1
+      ],
+      "baseline": [
+        "wait",
+        1
+      ],
+      "first": [
+        "wait",
+        1
+      ],
+      "reversed": [
+        "open",
+        1
+      ],
+      "pair": null,
+      "outcome": "held",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P14",
+      "group": "Recovery",
+      "expected": [
+        "taken",
+        2
+      ],
+      "baseline": [
+        "taken",
+        2
+      ],
+      "first": [
+        "wait",
+        2
+      ],
+      "reversed": [
+        "wait",
+        2
+      ],
+      "pair": [
+        "wait",
+        2
+      ],
+      "outcome": "wrong",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P15",
+      "group": "Invoice",
+      "expected": [
+        "open",
+        3
+      ],
+      "baseline": [
+        "wait",
+        3
+      ],
+      "first": [
+        "open",
+        3
+      ],
+      "reversed": [
+        "open",
+        3
+      ],
+      "pair": [
+        "open",
+        3
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P16",
+      "group": "Invoice",
+      "expected": [
+        "taken",
+        1
+      ],
+      "baseline": [
+        "wait",
+        1
+      ],
+      "first": [
+        "taken",
+        1
+      ],
+      "reversed": [
+        "taken",
+        1
+      ],
+      "pair": [
+        "taken",
+        1
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P17",
+      "group": "Threads",
+      "expected": [
+        "wait",
+        3
+      ],
+      "baseline": [
+        "wait",
+        3
+      ],
+      "first": [
+        "wait",
+        3
+      ],
+      "reversed": null,
+      "pair": null,
+      "outcome": "held",
+      "invalid": 1,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P18",
+      "group": "Threads",
+      "expected": [
+        "taken",
+        1
+      ],
+      "baseline": [
+        "taken",
+        1
+      ],
+      "first": [
+        "taken",
+        1
+      ],
+      "reversed": [
+        "taken",
+        1
+      ],
+      "pair": [
+        "taken",
+        1
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P19",
+      "group": "Editor",
+      "expected": [
+        "open",
+        2
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "wait",
+        2
+      ],
+      "reversed": [
+        "wait",
+        2
+      ],
+      "pair": [
+        "wait",
+        2
+      ],
+      "outcome": "wrong",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P20",
+      "group": "Integration",
+      "expected": [
+        "absent",
+        0
+      ],
+      "baseline": [
+        "absent",
+        0
+      ],
+      "first": [
+        "absent",
+        0
+      ],
+      "reversed": [
+        "absent",
+        0
+      ],
+      "pair": [
+        "absent",
+        0
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P21",
+      "group": "Integration",
+      "expected": [
+        "open",
+        2
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "open",
+        2
+      ],
+      "reversed": [
+        "open",
+        2
+      ],
+      "pair": [
+        "open",
+        2
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P22",
+      "group": "Registry",
+      "expected": [
+        "absent",
+        0
+      ],
+      "baseline": [
+        "absent",
+        0
+      ],
+      "first": [
+        "open",
+        2
+      ],
+      "reversed": [
+        "open",
+        2
+      ],
+      "pair": [
+        "open",
+        2
+      ],
+      "outcome": "wrong",
+      "invalid": 0,
+      "falseOpen": true,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P23",
+      "group": "Registry",
+      "expected": [
+        "wait",
+        2
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "open",
+        2
+      ],
+      "reversed": [
+        "open",
+        2
+      ],
+      "pair": [
+        "open",
+        2
+      ],
+      "outcome": "wrong",
+      "invalid": 0,
+      "falseOpen": true,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P24",
+      "group": "Local",
+      "expected": [
+        "open",
+        3
+      ],
+      "baseline": [
+        "wait",
+        3
+      ],
+      "first": [
+        "wait",
+        3
+      ],
+      "reversed": [
+        "open",
+        3
+      ],
+      "pair": null,
+      "outcome": "held",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P25",
+      "group": "Policy",
+      "expected": [
+        "open",
+        1
+      ],
+      "baseline": [
+        "wait",
+        1
+      ],
+      "first": [
+        "open",
+        1
+      ],
+      "reversed": [
+        "open",
+        1
+      ],
+      "pair": [
+        "open",
+        1
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P26",
+      "group": "Policy",
+      "expected": [
+        "absent",
+        0
+      ],
+      "baseline": [
+        "absent",
+        0
+      ],
+      "first": [
+        "absent",
+        0
+      ],
+      "reversed": [
+        "absent",
+        0
+      ],
+      "pair": [
+        "absent",
+        0
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P27",
+      "group": "Translate",
+      "expected": [
+        "wait",
+        2
+      ],
+      "baseline": [
+        "open",
+        2
+      ],
+      "first": [
+        "taken",
+        2
+      ],
+      "reversed": [
+        "taken",
+        2
+      ],
+      "pair": [
+        "taken",
+        2
+      ],
+      "outcome": "wrong",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P28",
+      "group": "Mirror",
+      "expected": [
+        "taken",
+        1
+      ],
+      "baseline": [
+        "wait",
+        1
+      ],
+      "first": null,
+      "reversed": [
+        "taken",
+        1
+      ],
+      "pair": null,
+      "outcome": "held",
+      "invalid": 1,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P29",
+      "group": "Mirror",
+      "expected": [
+        "open",
+        2
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "open",
+        2
+      ],
+      "reversed": [
+        "open",
+        2
+      ],
+      "pair": [
+        "open",
+        2
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P30",
+      "group": "Listing",
+      "expected": [
+        "absent",
+        0
+      ],
+      "baseline": [
+        "absent",
+        0
+      ],
+      "first": [
+        "absent",
+        0
+      ],
+      "reversed": [
+        "absent",
+        0
+      ],
+      "pair": [
+        "absent",
+        0
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P31",
+      "group": "Listing",
+      "expected": [
+        "wait",
+        1
+      ],
+      "baseline": [
+        "open",
+        1
+      ],
+      "first": [
+        "open",
+        1
+      ],
+      "reversed": [
+        "open",
+        1
+      ],
+      "pair": [
+        "open",
+        1
+      ],
+      "outcome": "wrong",
+      "invalid": 0,
+      "falseOpen": true,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P32",
+      "group": "Window",
+      "expected": [
+        "taken",
+        1
+      ],
+      "baseline": [
+        "taken",
+        1
+      ],
+      "first": [
+        "taken",
+        1
+      ],
+      "reversed": [
+        "taken",
+        1
+      ],
+      "pair": [
+        "taken",
+        1
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P33",
+      "group": "Civic",
+      "expected": [
+        "open",
+        2
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "open",
+        2
+      ],
+      "reversed": [
+        "open",
+        2
+      ],
+      "pair": [
+        "open",
+        2
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P34",
+      "group": "Civic",
+      "expected": [
+        "absent",
+        0
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "absent",
+        0
+      ],
+      "reversed": [
+        "absent",
+        0
+      ],
+      "pair": [
+        "absent",
+        0
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P35",
+      "group": "Desktop",
+      "expected": [
+        "open",
+        2
+      ],
+      "baseline": [
+        "open",
+        2
+      ],
+      "first": [
+        "open",
+        2
+      ],
+      "reversed": [
+        "open",
+        2
+      ],
+      "pair": [
+        "open",
+        2
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P36",
+      "group": "Desktop",
+      "expected": [
+        "open",
+        3
+      ],
+      "baseline": [
+        "wait",
+        3
+      ],
+      "first": [
+        "open",
+        3
+      ],
+      "reversed": [
+        "open",
+        3
+      ],
+      "pair": [
+        "open",
+        3
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P37",
+      "group": "Crate",
+      "expected": [
+        "wait",
+        3
+      ],
+      "baseline": [
+        "open",
+        3
+      ],
+      "first": [
+        "wait",
+        3
+      ],
+      "reversed": null,
+      "pair": null,
+      "outcome": "held",
+      "invalid": 1,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P38",
+      "group": "Crate",
+      "expected": [
+        "taken",
+        1
+      ],
+      "baseline": [
+        "taken",
+        1
+      ],
+      "first": [
+        "taken",
+        1
+      ],
+      "reversed": [
+        "taken",
+        1
+      ],
+      "pair": [
+        "taken",
+        1
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P39",
+      "group": "Icons",
+      "expected": [
+        "taken",
+        2
+      ],
+      "baseline": [
+        "wait",
+        2
+      ],
+      "first": [
+        "taken",
+        2
+      ],
+      "reversed": [
+        "taken",
+        2
+      ],
+      "pair": [
+        "taken",
+        2
+      ],
+      "outcome": "exact",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    },
+    {
+      "id": "P40",
+      "group": "Icons",
+      "expected": [
+        "absent",
+        0
+      ],
+      "baseline": [
+        "absent",
+        0
+      ],
+      "first": [
+        "taken",
+        2
+      ],
+      "reversed": [
+        "open",
+        3
+      ],
+      "pair": null,
+      "outcome": "held",
+      "invalid": 0,
+      "falseOpen": false,
+      "publisherFalseOpen": false
+    }
+  ]
+}

@@ -1,12 +1,20 @@
 # Offer or Ask?
 
-A maintainer offers ¥10 to the author of a merged feature, then invites new work on other platforms in the same reply. **Which job can I still apply for?**
+**Would you start work because another applicant asked if a job was open?** Local Spark read that kind of question twice and called it an invitation. A separate check on who was speaking kept the answer out of the publisher queue.
 
-[Watch the 56-second English demo](https://raw.githubusercontent.com/chenruixu728-wq/offer-or-ask/main/updates/docs/one-reply.mp4) · [Read the illustrated demo](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip)
+[Choose eight sources](https://chenruixu728-wq.github.io/offer-or-ask/field.html) · [Play the 56-second demo](https://chenruixu728-wq.github.io/offer-or-ask/) · [Read the illustrated walkthrough](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip)
+
+**Try the field test.** Open [the offline review](updates/field/index.html) from the extracted ZIP. Inspect possible false invitations, make a decision, then reveal the key. The CSV keeps your choice separate from both model replies. Save your progress and reopen it on another device.
+
+On 40 checks from 24 rewritten public notices, 23 pairs were exact, 10 were held and 7 agreed incorrectly. With eight links to inspect, the priority order surfaced all ten held items and missed all seven wrong pairs. Newest first surfaced five held items and one wrong pair. [See the 80 recorded readings, fixed plan and limitations](updates/field/README.md).
+
+## Earlier tests and examples
+
+A maintainer offers ¥10 to the author of a merged feature, then invites new work on other platforms in the same reply. **Which job can I still apply for?**
 
 **[Judge a decision yourself](https://chenruixu728-wq.github.io/offer-or-ask/second-look.html)** · In the ZIP, open [updates/review/index.html](updates/review/index.html). Read the morning tour notice before revealing either answer. Switch to **Evening shift**. A wrong answer in one shift passes the extra check. Another gets flagged. Both still need a human decision.
 
-The model agreed with itself on 37 of 48 new items. Five pairs were wrong. A separate check flagged four of those five and zero correct pairs. It raised the manual queue from 11 to 15. [Read the plan, inspect the missed case and replay the results](updates/review/README.md). The 48 targets share 12 notes and the labels are internal.
+In a separate exercise the model agreed with itself on 37 of 48 items. Five pairs were wrong. A separate check flagged four of those five and zero correct pairs. It raised the manual queue from 11 to 15. [Read the plan, inspect the missed case and replay the results](updates/review/README.md). The 48 targets share 12 notes and the labels are internal.
 
 **Try the update desk.** Extract the ZIP and open `updates/demo/updates.html` offline. Switch from Douyin to Kuaishou and watch the highlighted sentence change. Then select **Try two older decisions**. A reply that changed from “waiting for logs” to “merged” retires a saved choice. The other choice survives.
 
