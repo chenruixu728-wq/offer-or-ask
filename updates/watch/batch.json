@@ -1,0 +1,55 @@
+[
+  {
+    "id": "Desktop",
+    "role": "publisher",
+    "url": "https://github.com/hbx12/aura-work/issues/16#issuecomment-4848311271",
+    "at": "2026-06-30T22:09:17Z",
+    "lines": [
+      "The project author asks the contributor bot to credit a participant.",
+      "The requested credit is for an idea."
+    ],
+    "targets": [
+      {
+        "id": "P35",
+        "focus": "Contributor onboarding docs"
+      },
+      {
+        "id": "P36",
+        "focus": "Arabic interface text"
+      }
+    ]
+  },
+  {
+    "id": "Tutorial",
+    "role": "other",
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963064047",
+    "at": "2026-11-17T22:38:46Z",
+    "lines": [
+      "Another commenter is interested in the tutorial bounty.",
+      "The commenter asks how the payout would be made."
+    ],
+    "targets": [
+      {
+        "id": "P13",
+        "focus": "Trie tutorial"
+      }
+    ]
+  },
+  {
+    "id": "Window",
+    "role": "publisher",
+    "url": "https://github.com/Claws02/electromechanical-hackathon-2026/issues/6",
+    "at": "2026-08-22T22:12:08Z",
+    "lines": [
+      "Entries for the 24-hour hackathon closed on August 22.",
+      "Later commits may remain in the repository but will not count.",
+      "The judges are to post their scores in comments."
+    ],
+    "targets": [
+      {
+        "id": "P32",
+        "focus": "Hackathon entries"
+      }
+    ]
+  }
+]
