@@ -17,5 +17,6 @@ python('updates/verify.py','updates/challenge');
 python('updates/tests/summary.py');
 python('updates/tests/history.py');
 run(process.execPath,'updates/tests/traces.mjs');
-run(process.execPath,'--test','updates/tests/desk.test.mjs','updates/tests/second.test.mjs','updates/tests/field.test.mjs');
+run(process.execPath,'--test','updates/tests/desk.test.mjs','updates/tests/second.test.mjs','updates/tests/field.test.mjs',
+  'updates/since/test.mjs');
 console.log('Local file checks complete. No model, browser, npm install or network needed.');

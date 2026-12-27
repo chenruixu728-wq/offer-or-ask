@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Since the last check · Offer or Ask?</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">
+    <svg width="35" height="31" viewBox="0 0 35 31" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" d="M2 7h29v19H2zM2 8l14.5 10L31 8"/>
+      <circle cx="29" cy="7" r="5" fill="#cf511e" stroke="white" stroke-width="2.4"/>
+    </svg>
+    Offer or Ask? <span>Follow-ups</span>
+  </div>
+  <nav aria-label="Local files">
+    <button id="load">Open progress</button><button id="save">Save progress</button>
+    <button id="csv" class="dark">Export CSV ↓</button>
+    <input type="file" id="inbox" accept=".json" aria-label="Open saved decisions" hidden>
+  </nav>
+</div></header>
+<main class="wrap">
+  <noscript>This local comparison needs JavaScript. The CSV in the same folder has all the rows.</noscript>
+  <div class="intro">
+    <div><p id="scope" class="eyebrow"></p>
+      <h1>Who replied?</h1>
+      <p id="totals"></p></div>
+    <div class="measure"><p id="usage"></p><p id="result" class="quiet"></p><a id="showAudit" href="#evidence">Inspect the local run ↓</a></div>
+  </div>
+  <p class="banner" id="info" role="status"></p>
+  <div class="mobileBar"><button id="openList" class="outline">Browse messages</button><span id="position"></span></div>
+  <div class="split">
+    <aside id="rail" aria-label="Message list">
+      <div class="railTop"><h2>Messages</h2><button class="link" id="hideList">Close list</button></div>
+      <div id="filters" role="group" aria-label="Filter messages"></div>
+      <label class="sr" for="search">Find task or message</label>
+      <input type="search" id="search" placeholder="Find task or message">
+      <div id="list" aria-label="Review items" role="group"></div>
+      <p id="count" class="quiet"></p>
+    </aside>
+    <section id="workspace" aria-labelledby="focus">
+      <div class="meta"><span id="category"></span><span id="code"></span>
+        <div class="pager">
+          <button class="outline" id="prev" aria-label="Previous message">←</button>
+          <button class="outline" id="next" aria-label="Next message">→</button>
+        </div>
+      </div>
+      <div id="targets" role="group" aria-label="Tasks in this message"></div>
+      <h2 id="focus" tabindex="-1" aria-live="polite"></h2>
+      <p id="attribution" class="author" hidden></p>
+      <div id="messages"></div>
+      <div class="interpretation">
+        <h3 id="attention"></h3><p id="interpret"></p><p class="quiet" id="carried"></p>
+      </div>
+      <details id="how"><summary>Inspect both Spark readings</summary>
+        <div id="readings"></div>
+        <p class="quiet">The arrows point to statement numbers in the original order. A reversed answer can contain a different number. A missing or conflicting answer leaves the pair on hold.</p>
+      </details>
+      <div id="judgement">
+        <div class="row"><h3>Your decision</h3><span id="chosen" class="quiet"></span></div>
+        <div id="inputs">
+          <label>How do you read the current message?<select id="effect">
+            <option value="">Choose a status</option><option value="open">Inviting work</option>
+            <option value="taken">Filled or closed</option><option value="wait">Waiting</option><option value="absent">No statement on this task</option>
+          </select></label>
+          <label>Evidence<select id="line"></select></label>
+          <button id="record" class="dark">Record</button>
+          <button id="remove" class="link">Clear</button>
+        </div>
+        <p id="answer" role="status"></p>
+      </div>
+      <details id="key" hidden><summary>Compare with the example judgment</summary>
+        <div id="example"></div>
+      </details>
+    </section>
+    <p id="empty" hidden>No matching messages. Try another filter or a shorter search.</p>
+  </div>
+  <div class="trail">
+    <div>
+      <h2>What is a follow-up?</h2>
+      <p>For the same task, a new comment link on the same thread must have a later time. The speaker label comes from the supplied record. Only the historical exercise includes notes on whether the authors match. A new comment can concern a different task. Check the source before you act.</p>
+    </div><div>
+      <h2>What stays on this device?</h2>
+      <p>The page compares two supplied snapshots. It never checks your inbox or contacts a publisher. Only opening a source takes you to GitHub. Changes live in this tab until you save them. The CSV includes every row, even when filtered.</p>
+    </div>
+  </div>
+  <details id="evidence"><summary>Run records and limitations</summary>
+    <div id="auditBody"></div>
+  </details>
+  <details id="guide"><summary>Run this on your own files</summary>
+    <p>Use the installed project with an earlier, verified Harness delivery and a current bulletin file. Keep task IDs stable. Each output folder must be new.</p>
+    <pre tabindex="0" aria-label="Commands">node updates/since/desk.mjs plan yesterday current.json check-plan
+node updates/since/desk.mjs live yesterday current.json today</pre>
+    <p>Planning works offline without a model. A live run needs the pinned local model and Harness. Open <code>today/review/index.html</code>. Check the source before spending time on a job. This tool cannot confirm payment or authorize work.</p>
+  </details>
+</main>
+<footer class="wrap"><span>Offer or Ask? · Two snapshots · Local Spark-X2.6-1.7B</span><span id="reviewed"></span></footer>
+<script type="application/json" id="report">@@REPORT@@</script>
+<script>
+'use strict';
+@@CODE@@
+</script>
+</body>
+</html>

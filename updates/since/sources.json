@@ -1,0 +1,206 @@
+{
+  "version": "since-v1",
+  "signature": "10eb710b16473db528b2216910a056a065d7cfb37da61d42f72a693219ca49ea",
+  "origins": {
+    "earlier": {
+      "sourceSha256": "8dfb72b401dd97215b5975f5ae3db8b3bd335a6012d57c43e9480db0640d5aeb",
+      "traceSha256": "73214ab67bb078a139c1a3896767f5bb54e9a89b46c33fef698705479b1e1fad",
+      "receiptSha256": "3c9cf6c2c626b58f2361a7616eca14b244cbe1e6282aa36825ecc3bbd9073244",
+      "recipeSha256": "f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc",
+      "started": "2026-12-27T09:44:41.405Z",
+      "startupMs": 1376,
+      "elapsedMs": 123915,
+      "targets": 20,
+      "calls": 40
+    },
+    "delta": {
+      "sourceSha256": "6d3e91f40e9747d8043b8d0720c98587bf481a7441865ad3551978ecf3376239",
+      "traceSha256": "d4f9588dea10ff4df406f8901ebc9ecea318c7dd8adc8702e2c507462c932300",
+      "receiptSha256": "848d56ec5d27fa3342d96252ca31a997d5ba3fa552dbe5fd18545fd714402214",
+      "recipeSha256": "f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc",
+      "started": "2026-12-27T09:46:54.448Z",
+      "startupMs": 1134,
+      "elapsedMs": 108998,
+      "targets": 12,
+      "calls": 24
+    }
+  },
+  "rows": [
+    {
+      "id": "V01",
+      "kind": "publisher",
+      "origin": "delta",
+      "fields": [
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "V02",
+      "kind": "publisher",
+      "origin": "delta",
+      "fields": [
+        "role",
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "P35",
+      "kind": "publisher",
+      "origin": "delta",
+      "fields": [
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "P36",
+      "kind": "publisher",
+      "origin": "delta",
+      "fields": [
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "P05",
+      "kind": "participant",
+      "origin": "delta",
+      "fields": [
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "P23",
+      "kind": "participant",
+      "origin": "delta",
+      "fields": [
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "P33",
+      "kind": "participant",
+      "origin": "delta",
+      "fields": [
+        "role",
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "P13",
+      "kind": "participant",
+      "origin": "delta",
+      "fields": [
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "P17",
+      "kind": "participant",
+      "origin": "delta",
+      "fields": [
+        "at",
+        "url",
+        "lines"
+      ]
+    },
+    {
+      "id": "P11",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P25",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P28",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P29",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P31",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P37",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P39",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P01",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P02",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P10",
+      "kind": "same",
+      "origin": "earlier",
+      "fields": []
+    },
+    {
+      "id": "P03",
+      "kind": "added",
+      "origin": "delta",
+      "fields": []
+    },
+    {
+      "id": "P04",
+      "kind": "added",
+      "origin": "delta",
+      "fields": []
+    },
+    {
+      "id": "P19",
+      "kind": "added",
+      "origin": "delta",
+      "fields": []
+    },
+    {
+      "id": "P32",
+      "kind": "removed",
+      "origin": null,
+      "fields": []
+    }
+  ]
+}

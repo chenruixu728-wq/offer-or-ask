@@ -2,7 +2,15 @@
 
 **Would you start work because another applicant asked if a job was open?** Local Spark read that kind of question twice and called it an invitation. A separate check on who was speaking kept the answer out of the publisher queue.
 
-[Choose eight sources](https://chenruixu728-wq.github.io/offer-or-ask/field.html) · [Play the 56-second demo](https://chenruixu728-wq.github.io/offer-or-ask/) · [Read the illustrated walkthrough](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip)
+[Who replied?](https://chenruixu728-wq.github.io/offer-or-ask/since.html#V01) · [Choose eight sources](https://chenruixu728-wq.github.io/offer-or-ask/field.html) · [Play the 56-second demo](https://chenruixu728-wq.github.io/offer-or-ask/) · [Read the illustrated walkthrough](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip)
+
+## Who replied since the last check?
+
+[An organizer filled the team](https://chenruixu728-wq.github.io/offer-or-ask/since.html#V01). [A volunteer expressed interest](https://chenruixu728-wq.github.io/offer-or-ask/since.html#P33). [An applicant followed up](https://chenruixu728-wq.github.io/offer-or-ask/since.html#P13). Compare each pair of messages, inspect the two local readings and save your own decision. The example uses public GitHub paraphrases and supplied speaker labels. It never accesses an inbox.
+
+With a previous run on file, the update took 24 new calls instead of 44. It reproduced all 22 full-run results, including the four wrong agreements. Only 13 were exact and five were held. [Inspect the plan and all three launches](updates/since/README.md) or open [the comparison](updates/since/index.html) from the ZIP.
+
+## How much can you catch in eight sources?
 
 **Try the field test.** Open [the offline review](updates/field/index.html) from the extracted ZIP. Inspect possible false invitations, make a decision, then reveal the key. The CSV keeps your choice separate from both model replies. Save your progress and reopen it on another device.
 
@@ -66,7 +74,7 @@ The [evaluation plan](tests/PLAN.md) and [expectations](tests/expected.json) pre
 
 ## Evidence and privacy
 
-Notes are original paraphrases of selected public messages with links, dated December 26, 2026 UTC. Each describes a message at a point in time. Open the linked thread to see subsequent updates. R11 is the participant's own open-source submission. All test cases are synthetic. There are no private client records, credentials or model weights in this project. HTML and CSV contain input text in full. Keep private runs out of public repositories.
+The original fee examples use paraphrases of public messages collected on December 26, 2026 UTC. Each describes a message at a point in time. Open the linked thread to see subsequent updates. R11 is the participant's own open-source submission. The fee tests use synthetic cases. Later exercises identify their own sources and labels. There are no private client records, credentials or model weights in this project. HTML and CSV contain input text in full. Keep private runs out of public repositories.
 
 **HER Hack-Astron #10, open track.** [chenruixu728-wq](https://github.com/chenruixu728-wq) set the practical objective of finding paid work and authorized the project, local model download and submission. OpenAI Codex researched the public examples, wrote the code, prepared the evaluation and demo, ran the local tests and drafted the documentation. Spark performed the recorded classification step. No external model API was used by the runtime. No manual labelling or testing by the account holder is claimed.
 
