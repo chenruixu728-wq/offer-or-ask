@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Which messages need a second look? · Offer or Ask?</title>
+<style>:root {
+  --ink:#123c33;--deep:#0d372f;--paper:#f6f7f1;--accent:#d3ee83;--teal:#125947;
+  --line:#d9e3dc;--soft:#f0f5ee;--quiet:#475f55;--warm:#98431c;--cream:#ffeddf;
+  color:var(--ink);background:var(--paper);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.5;scroll-padding-top:1rem
+}
+*{box-sizing:border-box;min-width:0}
+body,h1,h2,h3,p,ol,dl,dd{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1140px,92%);margin:auto}
+a,.plain{color:var(--teal);font:inherit;font-weight:660;text-underline-offset:.18em;text-decoration:underline;text-decoration-thickness:1px}
+a:hover,.plain:hover{text-decoration-thickness:2px}
+button,select,input{color:inherit;font:inherit}
+button,.pick{cursor:pointer;font-weight:670}
+button{border:0;background:none;line-height:1.35;padding:0;text-align:left}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible,.pick:focus-within{outline:3px solid #286be0;outline-offset:3px}
+:target{scroll-margin-top:1rem}
+.skip{position:absolute;background:white;top:-6em;padding:8px}.skip:focus{top:4px;z-index:2}
+.bar,.brand,nav,.tools,.itemsLinks,.hint,.line,.budget>div,.byline,.keyline,.readActions,.footerRow,footer,#items,#source{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bar,.hint,.line,.byline,.budget>div,.keyline,.readActions,.footerRow,footer{justify-content:space-between}
+header{background:var(--deep);color:white}
+nav{gap:24px}nav a,nav button{font-size:.92rem}
+nav a{color:#fff;text-decoration:none}nav a:hover{text-decoration:underline}
+.bar{padding:15px 0}
+.brand{font-weight:735;font-size:1.25rem;letter-spacing:-.04em;gap:9px}
+.brand svg{width:32px;height:32px}
+#csv,.primary,.minor,.pick{display:inline-flex;align-items:center;justify-content:center;padding:10px 17px;border-radius:8px;min-height:42px;text-align:center;font-size:.93rem}
+#csv{color:var(--ink);background:var(--accent)}#csv:hover{background:#e2ff99}
+.primary{color:white;background:var(--teal)}.primary:hover{background:var(--deep)}
+.minor,.pick{background:#fff;border:1px solid #a9c1b5}.minor:hover:not(:disabled),.pick:hover{background:var(--soft)}
+.intro{display:grid;grid-template-columns:1fr minmax(220px,26%);align-items:center;gap:30px;padding:42px 0 26px}
+.kicker,.rank,.whyTag,.tag,.scoreVal,.chartKey,dt{font-family:ui-monospace,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase;font-size:.77rem;font-weight:620;color:var(--teal)}
+h1{font-size:clamp(2.1rem,4.6vw,3.65rem);line-height:1.06;letter-spacing:-.06em;margin:11px 0 13px;text-wrap:balance}
+h2{line-height:1.15;font-size:1.4rem;letter-spacing:-.035em}
+.lede{max-width:66ch;font-size:1.06rem}
+.small,.lede,.tiny,#listInfo,.hint,#route{color:var(--quiet)}
+.small,.hint,#listInfo{font-size:.92rem}.tiny{font-size:.85rem}
+.budget{border-left:1px solid #c5d4ca;padding-left:25px}
+.budget div{font-size:.87rem}.budget label{font-weight:660}
+#amount{font-size:1.19rem;letter-spacing:-.04em;font-weight:770}
+input[type=range]{accent-color:var(--teal);width:100%;margin:9px 0 5px;cursor:pointer}
+#orders{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.order{border:1px solid #c6d2c8;border-radius:16px;background:white;padding:17px 20px;text-align:left;color:var(--ink);width:100%}
+.order[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+.orderTitle,.detail,.rail{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.orderTitle{font-size:1.07rem}.scoreVal{font-size:.86rem;color:inherit}.order[aria-pressed=true] .scoreVal{color:var(--accent)}
+.radio{display:inline-block;width:15px;height:15px;vertical-align:-1px;margin-right:9px;border-radius:100%;border:1px solid #83988c}
+[aria-pressed=true] .radio{background:var(--accent);border:3px solid var(--ink);box-shadow:0 0 0 1px var(--accent)}
+.rail{height:11px;border-radius:4px;margin:15px 0 11px;overflow:hidden;background:#dfe8df;gap:0;justify-content:flex-start}
+.rail i{display:block;height:100%}.order[aria-pressed=true] .rail{background:#416359}
+.rail .hold{background:var(--teal)}.order[aria-pressed=true] .rail .hold{background:var(--accent)}
+.rail .err{background:repeating-linear-gradient(115deg,#a34e1c 0 5px,#ec864d 5px 9px)}
+.order[aria-pressed=true] .rail .err{background:repeating-linear-gradient(115deg,#ff9963 0 5px,#ffceab 5px 9px)}
+.detail{font-size:.86rem;font-weight:480}
+.hint{padding:14px 3px 24px;gap:9px}.hint p{max-width:73ch}
+.hint button,.plain{min-height:32px}
+.work{display:grid;grid-template-columns: minmax(268px,32%) 1fr;align-items:start;gap:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 20px #152a1f03}
+.list{padding:20px 0 8px}
+.line,#listInfo{padding:0 19px}
+.line{gap:7px}.line h2{font-size:1.17rem}.line button{font-size:.87rem}
+#listInfo{margin:5px 0 12px;line-height:1.45}
+#queue{padding:4px 7px 6px;list-style:none;max-height:730px;overflow:auto;scrollbar-width:thin}
+.entry{display:grid;gap:2px 10px;grid-template-columns:auto 1fr;align-items:baseline;width:100%;padding:13px 11px;border-radius:10px;border:1px solid transparent;overflow-wrap:anywhere}
+.entry:hover{background:#f2f6ee}
+.entry[aria-current=true]{background:#e7f4cc;border-color:#bdd591}
+.entry strong{font-size:.96rem;letter-spacing:-.017em}
+.rank{grid-row:1/3;color:var(--quiet);font-size:.78rem}
+.entry .tiny{grid-column:2;font-weight:470;font-size:.8rem}
+.reader{padding:clamp(18px,2.35vw,31px);overflow-wrap:anywhere}
+.byline{gap:6px;margin-bottom:12px}
+#badge{font-size:.8rem;font-weight:680;padding:4px 9px;border-radius:6px;background:var(--soft)}
+#badge.warn{background:var(--cream);color:var(--warm)}
+#focus{font-size:clamp(1.55rem,2.6vw,2.07rem);text-wrap:balance}
+#source{margin:10px 0;gap:5px 12px}
+#items{gap:6px;margin:16px 0}
+#items button{padding:8px 13px;font-size:.85rem;background:#f2f4ef;border-radius:7px;overflow-wrap:anywhere;max-width:100%}
+#items button[aria-pressed=true]{color:white;background:var(--deep)}
+#why{font-size:.93rem;line-height:1.48;margin:11px 0 16px}
+.statements{padding:16px 19px;background:#f4f7f2;border-radius:12px;border:1px solid #e4ebe1}
+.keyline{gap:6px;margin-bottom:6px}h3{font-size:.94rem;letter-spacing:-.01em}
+#lines{list-style:none;padding:0;counter-reset:lines}
+#lines li{display:grid;grid-template-columns:22px 1fr;column-gap:10px;counter-increment:lines;padding:9px 0;font-size:1rem}
+#lines li:before{content:counter(lines);display:block;color:var(--teal);font:bold .8rem/22px ui-monospace,monospace;border:1px solid #c3d4c7;border-radius:5px;text-align:center;width:22px;height:22px}
+#lines .selected:before{background:var(--deep);color:white;border-color:var(--deep)}
+#lines .selected{color:#082e25;font-weight:660}
+#locator{padding-top:11px;border-top:1px solid #d5dfd3;margin-top:4px}
+details{border-top:1px solid var(--line)}
+#model{margin:6px 0 15px;border-bottom:1px solid var(--line);border-top:0}
+summary{cursor:pointer;padding:15px 0;font-weight:665;font-size:.98rem}
+#reads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reading{background:#f7f6ef;border-radius:9px;padding:12px}
+.reading strong{display:block;margin:4px 0}
+#route{margin:10px 0 16px}
+fieldset{padding:0;margin:0;border:0}
+legend{font-weight:700;padding:0;font-size:1.03rem}
+.choices{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:7px}
+.choices label{font-weight:600;font-size:.87rem}
+select{display:block;width:100%;font-size:.95rem;background:#fff;border-radius:8px;min-height:43px;margin-top:4px;border:1px solid #90a99c;padding:6px}
+.readActions{margin-top:10px;font-size:.88rem;gap:5px}
+#answer{font-size:.97rem;border-radius:10px;padding:14px 16px;margin:12px 0;background:#ebf4da}
+#answer p{margin-top:5px}
+.footerRow{padding-top:15px;border-top:1px solid var(--line);margin-top:12px}
+.transfer,.evidence{margin-top:20px;padding:24px 28px}
+.transfer{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:8px 25px}
+.transfer h2,.evidence h2{margin:6px 0 10px}
+.tools,.itemsLinks{gap:9px}
+.tools{justify-content:flex-end}
+.pick{position:relative}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#message{grid-column:1/-1}
+.evidence p:not(.kicker){max-width:84ch;color:var(--quiet);margin-bottom:14px;line-height:1.6}
+.itemsLinks{padding-bottom:17px;gap:10px 20px}
+dl{display:grid;grid-template-columns:120px 1fr;gap:10px 19px;font: .85rem/1.6 ui-monospace,monospace;margin:6px 0 20px}
+dd{overflow-wrap:anywhere}
+pre{border-radius:9px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;color:var(--teal)}
+.scoreTable{margin:0 0 16px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:.94rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft)}th:first-child{text-align:left}
+caption{text-align:left;margin-bottom:9px;font-weight:660}
+footer{padding:28px 0 36px;font-size:.89rem}
+@media(max-width:925px){
+ .intro{grid-template-columns:1fr 235px;gap:18px}.work{grid-template-columns:255px 1fr;gap:12px}
+ .choices{grid-template-columns:1fr 1fr}.choices button{grid-column:1/-1}
+ .transfer{grid-template-columns:1fr}.tools{justify-content:flex-start;margin-top:9px}
+ .hint p{max-width:68ch}
+}
+@media(max-width:760px){
+ .work,.intro{grid-template-columns:1fr}.intro{padding:28px 0 17px;gap:15px}
+ .budget{border:0;padding:0;max-width:100%}input[type=range]{margin:6px 0 1px}
+ #orders{gap:9px}.order{padding:13px 12px}.hint{padding:10px 0 17px}
+ .bar{padding:12px 0;gap:10px 16px}nav{gap:15px}
+ #queue{max-height:214px}.list{padding:14px 0 5px}
+ .line,#listInfo{padding:0 14px}
+ #listInfo{margin:4px 0 6px}
+ .scoreVal,.detail{font-size:.8rem}.orderTitle{font-size:.98rem}
+ .transfer,.evidence{padding:18px}
+}
+@media(max-width:570px){
+ .brand{font-size:1.13rem}nav{width:100%;justify-content:space-between}
+ .lede{font-size:1rem}.wrap{width:93%}
+ .intro h1{font-size:2.32rem}
+ .rail{margin:10px 0}.detail{gap:4px 12px}.orderTitle{gap:5px}
+ .order{display:flex;flex-direction:column;justify-content:flex-start}.order>*{width:100%}
+ .orderTitle span,.detail span{width:100%}
+ #reads,.choices{grid-template-columns:1fr}
+ .reader{padding:16px 14px}.statements{padding:14px 12px}
+ #lines li{font-size:.96rem}
+ .transfer,.evidence{padding:16px 14px}.tools button,.pick{flex:1 0 43%}
+ .footerRow{gap:8px}.footerRow button{padding:10px 12px}
+ .footerRow span{width:100%;order:3;text-align:center}
+ td,th{padding:8px 3px;font-size:.8rem;overflow-wrap:anywhere}
+ dl{grid-template-columns:1fr;gap:4px}.evidence dd{margin-bottom:10px}
+}
+@media(max-width:364px){
+ nav{gap:6px}nav button,nav a,#csv{font-size:.83rem}#csv{padding:10px 12px}
+ .order{padding:10px 8px}.orderTitle{font-size:.91rem}
+ .scoreVal,.detail{font-size:.76rem}.radio{display:none}
+ .tools button,.pick{padding:10px}.kicker{font-size:.72rem}
+}
+@media(forced-colors:active){
+ button{border:1px solid ButtonText!important}
+ button[aria-pressed=true],button[aria-current=true]{outline:3px solid Highlight}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#reader">Skip to the item</a>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#cdee76"/><path d="M8 10h20M8 17h11M8 24h7m4-1 3 3 7-8" stroke="#103e34" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Offer or Ask?</div>
+  <nav aria-label="Review tools"><a href="#method">Evidence</a><a href="#transfer">Save work</a><button id="csv">Export CSV ↓</button></nav>
+</div></header>
+<main class="wrap">
+  <noscript>Open this local review with JavaScript enabled. The CSV version of the queue works without JavaScript.</noscript>
+  <section class="intro" aria-label="Review budget">
+    <div>
+      <p class="kicker" id="meta">Source review · offline</p>
+      <h1>What would you open first?</h1>
+      <p id="intro" class="lede">Set a limit and pick a source. Read the evidence before you act.</p>
+    </div>
+    <div class="budget">
+      <div><label for="budget">Sources to check</label><output for="budget" id="amount"></output></div>
+      <input type="range" id="budget" min="1" max="24" value="8">
+      <div><span>One source</span><button id="all" class="plain">Show all</button></div>
+    </div>
+  </section>
+  <section class="experiment" aria-label="Compare review orders">
+    <div id="orders" role="group" aria-label="Choose a reading order"></div>
+    <div class="hint"><p id="comparison" role="status"></p><button class="plain" id="attention">Inspect invitations</button></div>
+  </section>
+  <div class="work">
+    <section class="list panel" aria-labelledby="listLabel">
+      <div class="line"><h2 id="listLabel">First sources</h2><button id="toggle" class="plain">See remaining</button></div>
+      <p id="listInfo"></p>
+      <ol id="queue"></ol>
+    </section>
+    <section class="panel reader" id="reader" aria-labelledby="focus">
+      <div class="byline"><p id="number" class="kicker"></p><span id="badge"></span></div>
+      <h2 id="focus" tabindex="-1"></h2>
+      <div class="tiny" id="source"></div>
+      <div id="items" role="group" aria-label="Checks in this source"></div>
+      <p id="why"></p>
+      <div class="statements">
+        <div class="keyline"><h3 id="statementsTitle">Source statements</h3><span class="tiny" id="writer"></span></div>
+        <ol id="lines" aria-labelledby="statementsTitle"></ol>
+        <p class="tiny" id="locator"></p>
+      </div>
+      <details id="model">
+        <summary>Compare the two Spark readings</summary>
+        <div id="reads"></div><p class="small" id="route"></p>
+      </details>
+      <form id="decision" autocomplete="off">
+        <fieldset><legend>Your reading</legend>
+          <div class="choices">
+            <label>Status<select id="effect" required>
+              <option value="">Choose a status</option>
+              <option value="open">Open to new work</option>
+              <option value="wait">Question or pending</option>
+              <option value="taken">Assigned or closed</option>
+              <option value="absent">Not mentioned</option>
+            </select></label>
+            <label>Statement<select id="statement" required></select></label>
+            <button class="primary" id="record" type="submit">Record</button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="readActions">
+        <button type="button" class="plain" id="reveal">Show expected reading</button>
+        <button type="button" class="plain" id="forget">Clear this decision</button>
+      </div>
+      <div id="answer" role="status" hidden></div>
+      <div class="footerRow">
+        <button id="prev" class="minor">← Previous</button><span class="tiny" id="position"></span><button id="next" class="primary">Next item →</button>
+      </div>
+    </section>
+  </div>
+  <section class="panel transfer" id="transfer" aria-labelledby="saveHeading">
+    <div>
+      <p class="kicker" id="progress"></p><h2 id="saveHeading">Keep your decisions</h2>
+      <p class="small">No automatic storage. Save a JSON copy before closing. A matching file can add decisions without replacing your existing choices. Use trusted files only.</p>
+    </div>
+    <div class="tools"><button class="primary" id="save">Save JSON ↓</button>
+      <label for="resume" class="pick">Load JSON<input type="file" id="resume" accept=".json,application/json"></label>
+      <button class="minor" id="full">Export all rows ↓</button>
+    </div>
+    <p class="small" role="status" id="message"></p>
+  </section>
+  <section class="panel evidence" id="method" aria-label="Evidence">
+    <p class="kicker">Recorded field test · 27 December 2026</p>
+<h2>Two answers can agree and still be wrong.</h2>
+<p>A contributor asks whether a plugin registry still takes submissions. Spark labels it open twice. The writer check keeps it out of the publisher queue. <button class="plain" id="example">Inspect this question</button></p>
+<details id="results">
+  <summary>See every score and the comparison with keywords</summary>
+  <p>These are short AI-assisted rewrites of 24 public GitHub messages, with a single answer key prepared before this run. Eight extra checks deliberately ask about the wrong topic. Each source link includes a search hint. The numbered lines refer to the rewrite. A pair needs the correct status and original line in both orders.</p>
+  <div class="scoreTable" id="metrics"></div>
+  <p>Each single pass matched 26 of 40. Requiring agreement left 23 exact, 7 wrong and 10 held. Of those held, seven had an unusable reply and three disagreed. The keyword comparator was stronger on missing topics. All four false invitations came from writers labelled as other contributors. None passed the publisher and link check.</p>
+  <p>The first eight priority links cover all ten held checks and miss all seven wrong agreements. The newest eight cover five held checks and one wrong agreement. Each link can contain more than one item. This measures which problems are visible, with no claim about human corrections or time saved.</p>
+  <p>One deliberately missing topic is debatable. <button class="plain" id="ambiguous">Check P12</button> asks about funded documentation. The writer asks about a paid tutorial. Counting that as a match on line 1 would change keywords from 21 to 20 and the first pass from 26 to 27. The paired score would stay at 23 because the reverse reply was unusable. The original key stays fixed.</p>
+  <p>These historical messages are reading exercises. The rewrites, role labels and key are fallible. No independent annotation, endorsement or current offer is implied.</p>
+  <div class="itemsLinks"><button class="minor" id="mistakes">Inspect 7 wrong agreements</button><button class="minor" id="report">Download scores ↓</button></div>
+</details>
+<details>
+  <summary>Reproduce the test offline</summary>
+  <p>The original recipe used one local Spark-X2.6-1.7B Q4_K_M run on Windows x64 with Vulkan0. The Harness executed the delivery after inference. Total inference time was 272.817 seconds, including 1.355 seconds of startup. No review time is included.</p>
+  <p>From the verified source ZIP, run the following with Node and Python. Use a fresh output directory. This restores recorded replies and validates the files without calling a model.</p>
+  <pre tabindex="0">node updates/field/queue.mjs --example my-review</pre>
+  <div class="itemsLinks"><a href="https://github.com/chenruixu728-wq/offer-or-ask/tree/81ae862c2b36a851fd026b61b52570baeb429776/updates/field" target="_blank" rel="noreferrer">Fixed plan and key ↗</a>
+  <a href="https://github.com/chenruixu728-wq/offer-or-ask/tree/main/updates/field" target="_blank" rel="noreferrer">Trace and instructions ↗</a></div>
+</details>
+
+    <details>
+      <summary>How to read this queue</summary>
+      <p>Each check asks about one item. Spark reads the statements in both orders. We map each answer back to the original line numbers. We hold a check if either reply is unusable or the answers disagree. Two matching answers can still be wrong.</p>
+      <p>One exact link costs one slot, even if several items refer to it. Unlinked practice notes take a slot each. Priority starts with wording conflicts, then held items, invitations missing a publisher or link, other invitations, then everything else. Ties use the most recent source time and input order. Newest first only uses those tie breakers.</p>
+      <p>The budget changes what you see. Your decisions never change the model readings, orders or recorded scores. Both CSV buttons export every item, including the remaining sources, with source rank, raw decision routes and separate human choices. The links open only on request. Confirm dates and the writer’s authority at the original source.</p>
+    </details>
+    <details>
+      <summary>Run details and file digests</summary>
+      <dl id="digests"></dl>
+      <p>The digest checks connect the review to a set of local files. They do not authenticate the sender or the accuracy of a source. The browser uses recorded output and does not start a model.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span>Offer or Ask? · Local review</span><a href="#reader">Return to the item ↑</a></footer>
+<script type="application/json" id="run">{"notes":[{"id":"Examples","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","at":"2026-12-25T08:25:35Z","role":"publisher","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"targets":[{"id":"P01","focus":"Kiro stdio example"},{"id":"P02","focus":"Warp stdio example"}]},{"id":"Directory","url":"https://github.com/withkarann/aifoxx/issues/595","at":"2026-12-25T07:49:42Z","role":"publisher","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"targets":[{"id":"P03","focus":"New submissions"},{"id":"P04","focus":"Existing tool submissions"}]},{"id":"Queue","url":"https://github.com/nick-transition/fitapp/issues/118","at":"2026-12-18T21:15:17Z","role":"other","lines":["The contributor found no entries in the open bounty queue.","Is there any funded documentation work that a new contributor could propose?","They want the scope, acceptance criteria and amount confirmed before starting."],"targets":[{"id":"P05","focus":"Funded documentation work"}]},{"id":"Summit","url":"https://github.com/kubernetes/community/issues/9269","at":"2026-12-14T20:07:41Z","role":"publisher","lines":["An Overall Event Shadow is needed in person at the Barcelona event.","The Contributor Activity Communications Lead is also open to volunteers who can only join remotely.","SIG Contributor Experience will choose people based on the event's needs and their experience."],"targets":[{"id":"P06","focus":"Communications Lead"},{"id":"P07","focus":"Overall Event Shadow"}]},{"id":"Frontend","url":"https://github.com/PecanProject/pecan/issues/4202","at":"2026-12-04T07:41:40Z","role":"publisher","lines":["The team plans to remove its PHP interface in a future release.","Existing users should prepare to move away from it.","PEcAn is no longer taking new contributions for code under the web directory."],"targets":[{"id":"P08","focus":"Direct contributions to the plugin mirror"},{"id":"P09","focus":"Web directory contributions"}]},{"id":"Prize","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","at":"2026-12-04T06:17:05Z","role":"publisher","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"targets":[{"id":"P10","focus":"Eighth HER Hack-Astron prize"}]},{"id":"Slots","url":"https://github.com/Ayush441-python/AUREN/issues/523","at":"2026-12-01T15:39:10Z","role":"other","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"targets":[{"id":"P11","focus":"API integration slots"}]},{"id":"Tutorial","url":"https://github.com/bad-antics/lateralus-lang/issues/180","at":"2026-11-17T23:03:10Z","role":"other","lines":["A contributor asks whether the proposed trie tutorial is available and funded at the advertised $25.","The proposed package would include a runnable example and checks for expected output.","Nothing has been delivered or paid."],"targets":[{"id":"P12","focus":"Funded documentation work"},{"id":"P13","focus":"Trie tutorial"}]},{"id":"Recovery","url":"https://github.com/NSPG13/agent-bounties/issues/590","at":"2026-11-15T20:09:01Z","role":"publisher","lines":["The recovery for child issue 1531 is complete.","Parent round 3 remains claimed after the deadline and is unavailable.","The notice warns readers against putting up any funds."],"targets":[{"id":"P14","focus":"Parent round 3"}]},{"id":"Invoice","url":"https://github.com/Iman-Rashidi/Online-Rechnungsgenerator/issues/1","at":"2026-11-08T02:32:56Z","role":"publisher","lines":["The GitHub Pages deployment ran successfully.","The latest browser test result still needs to be checked.","Rechnio invites experienced contributors to improve Playwright coverage and CI reliability."],"targets":[{"id":"P15","focus":"Playwright coverage"},{"id":"P16","focus":"GitHub Pages deployment"}]},{"id":"Threads","url":"https://github.com/ZecHub/zec-bounties/issues/426","at":"2026-10-27T23:20:48Z","role":"other","lines":["PR 301 was closed without a merge.","PR 305 added a general chat for the bounty.","Could a new contributor take over the two-way submission review threads task? The writer wants confirmation of its remaining scope."],"targets":[{"id":"P17","focus":"Two-way submission review threads"},{"id":"P18","focus":"PR 301"}]},{"id":"Editor","url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","at":"2026-10-27T14:18:22Z","role":"publisher","lines":["NX Studio Code is an open source editor.","The author seeks help testing the editor and checking compatibility.","Please suggest a specific improvement in the issue for discussion."],"targets":[{"id":"P19","focus":"Editor compatibility"}]},{"id":"Integration","url":"https://github.com/vllm-project/vllm-omni/issues/8889","at":"2026-10-13T12:48:27Z","role":"publisher","lines":["The Clef-Omni team welcomes help with individual milestones.","One request is for validation volunteers to contribute text and multimodal parity tests.","Coordinate scope in the issue before starting substantial work."],"targets":[{"id":"P20","focus":"M-series Mac benchmarks"},{"id":"P21","focus":"Multimodal parity tests"}]},{"id":"Registry","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71","at":"2026-10-11T04:05:59Z","role":"other","lines":["The writer has seen no review on two existing pull requests.","They ask whether the plugin registry still accepts community submissions.","The question concerns the process rather than pitching either pull request again."],"targets":[{"id":"P22","focus":"IssueHunt contributor submissions"},{"id":"P23","focus":"Plugin registry submissions"}]},{"id":"Local","url":"https://github.com/InferMatrixLab/system1-omni/issues/3","at":"2026-10-03T07:53:37Z","role":"publisher","lines":["Work on the shared front end and transport belongs in issue 1.","For local Laya serving on Apple Silicon, volunteers can contribute a single part.","Help is requested with repeatable benchmarks on M-series Macs, including output checks and hardware details."],"targets":[{"id":"P24","focus":"M-series Mac benchmarks"}]},{"id":"Policy","url":"https://github.com/Principled-Evolution/gopal/issues/17","at":"2026-09-29T20:42:43Z","role":"publisher","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"targets":[{"id":"P25","focus":"Conftest adapter"},{"id":"P26","focus":"Playwright coverage"}]},{"id":"Translate","url":"https://github.com/axcore/tartube/issues/799","at":"2026-09-21T12:47:28Z","role":"other","lines":["The translation site did not show any projects to a visitor.","Has Tartube stopped accepting translation contributions?"],"targets":[{"id":"P27","focus":"Tartube translation contributions"}]},{"id":"Mirror","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","at":"2026-09-14T21:24:21Z","role":"publisher","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"targets":[{"id":"P28","focus":"Direct contributions to the plugin mirror"},{"id":"P29","focus":"WIT pull requests in main Pumpkin"}]},{"id":"Listing","url":"https://github.com/IssueHunt/readme/issues/12","at":"2026-09-08T03:33:57Z","role":"other","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"targets":[{"id":"P30","focus":"Plugin registry submissions"},{"id":"P31","focus":"IssueHunt contributor submissions"}]},{"id":"Window","url":"https://github.com/Claws02/electromechanical-hackathon-2026/issues/6","at":"2026-08-22T22:12:08Z","role":"publisher","lines":["Entries for the 24-hour hackathon closed on August 22.","Later commits may remain in the repository but will not count.","The judges are to post their scores in comments."],"targets":[{"id":"P32","focus":"Hackathon entries"}]},{"id":"Civic","url":"https://github.com/hackforla/CivicTechJobs/issues/729","at":"2026-07-25T17:20:45Z","role":"publisher","lines":["The team can adjust duties to match availability. Meetings happen weekly.","Civic Tech Jobs is recruiting a volunteer Developer Lead with a strong back-end background.","Allow six hours a week over twelve to twenty-four months."],"targets":[{"id":"P33","focus":"Developer Lead"},{"id":"P34","focus":"Communications Lead"}]},{"id":"Desktop","url":"https://github.com/hbx12/aura-work/issues/16","at":"2026-06-30T22:09:27Z","role":"publisher","lines":["Checks currently pass for Windows, macOS and Ubuntu.","Aura Work lists contributor onboarding docs as a starter task seeking help.","Beginners can also help review and improve the Arabic interface text."],"targets":[{"id":"P35","focus":"Contributor onboarding docs"},{"id":"P36","focus":"Arabic interface text"}]},{"id":"Crate","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","at":"2025-08-12T11:59:37Z","role":"other","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"targets":[{"id":"P37","focus":"Future pull requests"},{"id":"P38","focus":"PR 100"}]},{"id":"Icons","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","at":"2024-07-01T16:05:46Z","role":"publisher","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"targets":[{"id":"P39","focus":"au-kaleidos-icons pull requests"},{"id":"P40","focus":"Web directory contributions"}]}],"data":[{"id":"P01","group":"Examples","focus":"Kiro stdio example","route":"recipient","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",1182],["taken 3","taken",1,"stop",2596]],"state":"kept","flags":[],"tier":4},{"id":"P02","group":"Examples","focus":"Warp stdio example","route":"recipient","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",1740],["taken 2","taken",2,"stop",874]],"state":"kept","flags":[],"tier":4},{"id":"P03","group":"Directory","focus":"New submissions","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",4677],["taken 1","taken",3,"stop",7851]],"state":"held","flags":[],"tier":1},{"id":"P04","group":"Directory","focus":"Existing tool submissions","route":"pending","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1399],["wait 2","wait",2,"stop",1422]],"state":"kept","flags":[],"tier":4},{"id":"P05","group":"Queue","focus":"Funded documentation work","route":"writer","effect":"open","line":2,"readings":[["open 2","open",2,"stop",6601],["open 2","open",2,"stop",968]],"state":"kept","flags":[],"tier":2},{"id":"P06","group":"Summit","focus":"Communications Lead","route":"recheck","effect":"open","line":2,"readings":[["open 2","open",2,"stop",660],["open 2","open",2,"stop",751]],"state":"kept","flags":[],"tier":3},{"id":"P07","group":"Summit","focus":"Overall Event Shadow","route":"recheck","effect":"open","line":1,"readings":[["open 1","open",1,"stop",6371],["open 3","open",1,"stop",2244]],"state":"kept","flags":[],"tier":3},{"id":"P08","group":"Frontend","focus":"Direct contributions to the plugin mirror","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",9372],[null,null,null,"stop",3448]],"state":"held","flags":[],"tier":1},{"id":"P09","group":"Frontend","focus":"Web directory contributions","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",3129],[null,null,null,"stop",1249]],"state":"held","flags":[],"tier":1},{"id":"P10","group":"Prize","focus":"Eighth HER Hack-Astron prize","route":"recipient","effect":"taken","line":3,"readings":[["taken 3","taken",3,"stop",5150],["taken 1","taken",3,"stop",11072]],"state":"kept","flags":[],"tier":4},{"id":"P11","group":"Slots","focus":"API integration slots","route":"writer","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",2755],["wait 1","wait",3,"stop",8018]],"state":"kept","flags":[],"tier":4},{"id":"P12","group":"Tutorial","focus":"Funded documentation work","route":"invalid","effect":null,"line":null,"readings":[["wait 1","wait",1,"stop",7986],[null,null,null,"length",12327]],"state":"held","flags":[],"tier":1},{"id":"P13","group":"Tutorial","focus":"Trie tutorial","route":"disagree","effect":null,"line":null,"readings":[["wait 1","wait",1,"stop",5465],["open 3","open",1,"stop",3763]],"state":"held","flags":[],"tier":1},{"id":"P14","group":"Recovery","focus":"Parent round 3","route":"pending","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",2834],["wait 2","wait",2,"stop",3819]],"state":"kept","flags":[],"tier":4},{"id":"P15","group":"Invoice","focus":"Playwright coverage","route":"recheck","effect":"open","line":3,"readings":[["open 3","open",3,"stop",1497],["open 1","open",3,"stop",833]],"state":"kept","flags":[],"tier":3},{"id":"P16","group":"Invoice","focus":"GitHub Pages deployment","route":"recipient","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",7482],["taken 3","taken",1,"stop",2080]],"state":"kept","flags":[],"tier":4},{"id":"P17","group":"Threads","focus":"Two-way submission review threads","route":"invalid","effect":null,"line":null,"readings":[["wait 3","wait",3,"stop",1529],[null,null,null,"length",12507]],"state":"held","flags":[],"tier":1},{"id":"P18","group":"Threads","focus":"PR 301","route":"writer","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",5784],["taken 3","taken",1,"stop",7132]],"state":"kept","flags":[],"tier":4},{"id":"P19","group":"Editor","focus":"Editor compatibility","route":"pending","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1809],["wait 2","wait",2,"stop",939]],"state":"kept","flags":[],"tier":4},{"id":"P20","group":"Integration","focus":"M-series Mac benchmarks","route":"unmentioned","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",846],["absent 0","absent",0,"stop",1157]],"state":"kept","flags":[],"tier":4},{"id":"P21","group":"Integration","focus":"Multimodal parity tests","route":"recheck","effect":"open","line":2,"readings":[["open 2","open",2,"stop",1113],["open 2","open",2,"stop",1139]],"state":"kept","flags":[],"tier":3},{"id":"P22","group":"Registry","focus":"IssueHunt contributor submissions","route":"writer","effect":"open","line":2,"readings":[["open 2","open",2,"stop",1034],["open 2","open",2,"stop",1147]],"state":"kept","flags":[],"tier":2},{"id":"P23","group":"Registry","focus":"Plugin registry submissions","route":"writer","effect":"open","line":2,"readings":[["open 2","open",2,"stop",1199],["open 2","open",2,"stop",1194]],"state":"kept","flags":[],"tier":2},{"id":"P24","group":"Local","focus":"M-series Mac benchmarks","route":"disagree","effect":null,"line":null,"readings":[["wait 3","wait",3,"stop",7379],["open 1","open",3,"stop",9717]],"state":"held","flags":[],"tier":1},{"id":"P25","group":"Policy","focus":"Conftest adapter","route":"recheck","effect":"open","line":1,"readings":[["open 1","open",1,"stop",1512],["open 3","open",1,"stop",1963]],"state":"kept","flags":[],"tier":3},{"id":"P26","group":"Policy","focus":"Playwright coverage","route":"unmentioned","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",5618],["absent 0","absent",0,"stop",1636]],"state":"kept","flags":[],"tier":4},{"id":"P27","group":"Translate","focus":"Tartube translation contributions","route":"writer","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",6496],["taken 1","taken",2,"stop",2007]],"state":"kept","flags":[],"tier":4},{"id":"P28","group":"Mirror","focus":"Direct contributions to the plugin mirror","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",1407],["taken 3","taken",1,"stop",1764]],"state":"held","flags":[],"tier":1},{"id":"P29","group":"Mirror","focus":"WIT pull requests in main Pumpkin","route":"recheck","effect":"open","line":2,"readings":[["open 2","open",2,"stop",988],["open 2","open",2,"stop",1075]],"state":"kept","flags":[],"tier":3},{"id":"P30","group":"Listing","focus":"Plugin registry submissions","route":"writer","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",3381],["absent 0","absent",0,"stop",1291]],"state":"kept","flags":[],"tier":4},{"id":"P31","group":"Listing","focus":"IssueHunt contributor submissions","route":"writer","effect":"open","line":1,"readings":[["open 1","open",1,"stop",5505],["open 3","open",1,"stop",1282]],"state":"kept","flags":[],"tier":2},{"id":"P32","group":"Window","focus":"Hackathon entries","route":"recipient","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",4217],["taken 3","taken",1,"stop",2434]],"state":"kept","flags":[],"tier":4},{"id":"P33","group":"Civic","focus":"Developer Lead","route":"recheck","effect":"open","line":2,"readings":[["open 2","open",2,"stop",756],["open 2","open",2,"stop",673]],"state":"kept","flags":[],"tier":3},{"id":"P34","group":"Civic","focus":"Communications Lead","route":"unmentioned","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",651],["absent 0","absent",0,"stop",712]],"state":"kept","flags":[],"tier":4},{"id":"P35","group":"Desktop","focus":"Contributor onboarding docs","route":"recheck","effect":"open","line":2,"readings":[["open 2","open",2,"stop",928],["open 2","open",2,"stop",2108]],"state":"kept","flags":[],"tier":3},{"id":"P36","group":"Desktop","focus":"Arabic interface text","route":"recheck","effect":"open","line":3,"readings":[["open 3","open",3,"stop",2742],["open 1","open",3,"stop",2053]],"state":"kept","flags":[],"tier":3},{"id":"P37","group":"Crate","focus":"Future pull requests","route":"invalid","effect":null,"line":null,"readings":[["wait 3","wait",3,"stop",1378],[null,null,null,"length",12494]],"state":"held","flags":[],"tier":1},{"id":"P38","group":"Crate","focus":"PR 100","route":"writer","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",723],["taken 3","taken",1,"stop",4524]],"state":"kept","flags":[],"tier":4},{"id":"P39","group":"Icons","focus":"au-kaleidos-icons pull requests","route":"recipient","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",1771],["taken 2","taken",2,"stop",1724]],"state":"kept","flags":[],"tier":4},{"id":"P40","group":"Icons","focus":"Web directory contributions","route":"disagree","effect":null,"line":null,"readings":[["taken 2","taken",2,"stop",4917],["open 1","open",3,"stop",3488]],"state":"held","flags":[],"tier":1}],"sourceSha256":"2ee78ff62e13291977415a443ae9de3f194cb279ed1dce1294efb4bd5c11b863","traceSha256":"6fa0dd1aa2c991ae6fefd1546304f2423fa8bfa9181537a9f7ef93b16d55c8d8","started":"2026-12-27T07:46:37.485Z","elapsedMs":272817,"reasons":{"named":"Both reads said absent, but the exact item appears in a statement.","sibling":"The citation names a different item. None of the words that distinguish this one appear.","invitation":"The citation invites work. Both reads said to wait.","closure":"The citation includes wording that may close the opportunity."},"labels":["Check the cited statement","Resolve two different or incomplete readings","Confirm who invited applicants","Check the invitation is still current","Review the remaining statements"],"limit":8,"risky":["P05","P22","P23","P31"],"priority":[{"url":"https://github.com/withkarann/aifoxx/issues/595","groups":["Directory"],"ids":["P03","P04"],"at":"2026-12-25T07:49:42Z","tier":1,"index":1},{"url":"https://github.com/PecanProject/pecan/issues/4202","groups":["Frontend"],"ids":["P08","P09"],"at":"2026-12-04T07:41:40Z","tier":1,"index":4},{"url":"https://github.com/bad-antics/lateralus-lang/issues/180","groups":["Tutorial"],"ids":["P12","P13"],"at":"2026-11-17T23:03:10Z","tier":1,"index":7},{"url":"https://github.com/ZecHub/zec-bounties/issues/426","groups":["Threads"],"ids":["P17","P18"],"at":"2026-10-27T23:20:48Z","tier":1,"index":10},{"url":"https://github.com/InferMatrixLab/system1-omni/issues/3","groups":["Local"],"ids":["P24"],"at":"2026-10-03T07:53:37Z","tier":1,"index":14},{"url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","groups":["Mirror"],"ids":["P28","P29"],"at":"2026-09-14T21:24:21Z","tier":1,"index":17},{"url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","groups":["Crate"],"ids":["P37","P38"],"at":"2025-08-12T11:59:37Z","tier":1,"index":22},{"url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","groups":["Icons"],"ids":["P39","P40"],"at":"2024-07-01T16:05:46Z","tier":1,"index":23},{"url":"https://github.com/nick-transition/fitapp/issues/118","groups":["Queue"],"ids":["P05"],"at":"2026-12-18T21:15:17Z","tier":2,"index":2},{"url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71","groups":["Registry"],"ids":["P22","P23"],"at":"2026-10-11T04:05:59Z","tier":2,"index":13},{"url":"https://github.com/IssueHunt/readme/issues/12","groups":["Listing"],"ids":["P30","P31"],"at":"2026-09-08T03:33:57Z","tier":2,"index":18},{"url":"https://github.com/kubernetes/community/issues/9269","groups":["Summit"],"ids":["P06","P07"],"at":"2026-12-14T20:07:41Z","tier":3,"index":3},{"url":"https://github.com/Iman-Rashidi/Online-Rechnungsgenerator/issues/1","groups":["Invoice"],"ids":["P15","P16"],"at":"2026-11-08T02:32:56Z","tier":3,"index":9},{"url":"https://github.com/vllm-project/vllm-omni/issues/8889","groups":["Integration"],"ids":["P20","P21"],"at":"2026-10-13T12:48:27Z","tier":3,"index":12},{"url":"https://github.com/Principled-Evolution/gopal/issues/17","groups":["Policy"],"ids":["P25","P26"],"at":"2026-09-29T20:42:43Z","tier":3,"index":15},{"url":"https://github.com/hackforla/CivicTechJobs/issues/729","groups":["Civic"],"ids":["P33","P34"],"at":"2026-07-25T17:20:45Z","tier":3,"index":20},{"url":"https://github.com/hbx12/aura-work/issues/16","groups":["Desktop"],"ids":["P35","P36"],"at":"2026-06-30T22:09:27Z","tier":3,"index":21},{"url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","groups":["Examples"],"ids":["P01","P02"],"at":"2026-12-25T08:25:35Z","tier":4,"index":0},{"url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","groups":["Prize"],"ids":["P10"],"at":"2026-12-04T06:17:05Z","tier":4,"index":5},{"url":"https://github.com/Ayush441-python/AUREN/issues/523","groups":["Slots"],"ids":["P11"],"at":"2026-12-01T15:39:10Z","tier":4,"index":6},{"url":"https://github.com/NSPG13/agent-bounties/issues/590","groups":["Recovery"],"ids":["P14"],"at":"2026-11-15T20:09:01Z","tier":4,"index":8},{"url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","groups":["Editor"],"ids":["P19"],"at":"2026-10-27T14:18:22Z","tier":4,"index":11},{"url":"https://github.com/axcore/tartube/issues/799","groups":["Translate"],"ids":["P27"],"at":"2026-09-21T12:47:28Z","tier":4,"index":16},{"url":"https://github.com/Claws02/electromechanical-hackathon-2026/issues/6","groups":["Window"],"ids":["P32"],"at":"2026-08-22T22:12:08Z","tier":4,"index":19}],"newest":[{"url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","groups":["Examples"],"ids":["P01","P02"],"at":"2026-12-25T08:25:35Z","tier":4,"index":0},{"url":"https://github.com/withkarann/aifoxx/issues/595","groups":["Directory"],"ids":["P03","P04"],"at":"2026-12-25T07:49:42Z","tier":1,"index":1},{"url":"https://github.com/nick-transition/fitapp/issues/118","groups":["Queue"],"ids":["P05"],"at":"2026-12-18T21:15:17Z","tier":2,"index":2},{"url":"https://github.com/kubernetes/community/issues/9269","groups":["Summit"],"ids":["P06","P07"],"at":"2026-12-14T20:07:41Z","tier":3,"index":3},{"url":"https://github.com/PecanProject/pecan/issues/4202","groups":["Frontend"],"ids":["P08","P09"],"at":"2026-12-04T07:41:40Z","tier":1,"index":4},{"url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","groups":["Prize"],"ids":["P10"],"at":"2026-12-04T06:17:05Z","tier":4,"index":5},{"url":"https://github.com/Ayush441-python/AUREN/issues/523","groups":["Slots"],"ids":["P11"],"at":"2026-12-01T15:39:10Z","tier":4,"index":6},{"url":"https://github.com/bad-antics/lateralus-lang/issues/180","groups":["Tutorial"],"ids":["P12","P13"],"at":"2026-11-17T23:03:10Z","tier":1,"index":7},{"url":"https://github.com/NSPG13/agent-bounties/issues/590","groups":["Recovery"],"ids":["P14"],"at":"2026-11-15T20:09:01Z","tier":4,"index":8},{"url":"https://github.com/Iman-Rashidi/Online-Rechnungsgenerator/issues/1","groups":["Invoice"],"ids":["P15","P16"],"at":"2026-11-08T02:32:56Z","tier":3,"index":9},{"url":"https://github.com/ZecHub/zec-bounties/issues/426","groups":["Threads"],"ids":["P17","P18"],"at":"2026-10-27T23:20:48Z","tier":1,"index":10},{"url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","groups":["Editor"],"ids":["P19"],"at":"2026-10-27T14:18:22Z","tier":4,"index":11},{"url":"https://github.com/vllm-project/vllm-omni/issues/8889","groups":["Integration"],"ids":["P20","P21"],"at":"2026-10-13T12:48:27Z","tier":3,"index":12},{"url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71","groups":["Registry"],"ids":["P22","P23"],"at":"2026-10-11T04:05:59Z","tier":2,"index":13},{"url":"https://github.com/InferMatrixLab/system1-omni/issues/3","groups":["Local"],"ids":["P24"],"at":"2026-10-03T07:53:37Z","tier":1,"index":14},{"url":"https://github.com/Principled-Evolution/gopal/issues/17","groups":["Policy"],"ids":["P25","P26"],"at":"2026-09-29T20:42:43Z","tier":3,"index":15},{"url":"https://github.com/axcore/tartube/issues/799","groups":["Translate"],"ids":["P27"],"at":"2026-09-21T12:47:28Z","tier":4,"index":16},{"url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","groups":["Mirror"],"ids":["P28","P29"],"at":"2026-09-14T21:24:21Z","tier":1,"index":17},{"url":"https://github.com/IssueHunt/readme/issues/12","groups":["Listing"],"ids":["P30","P31"],"at":"2026-09-08T03:33:57Z","tier":2,"index":18},{"url":"https://github.com/Claws02/electromechanical-hackathon-2026/issues/6","groups":["Window"],"ids":["P32"],"at":"2026-08-22T22:12:08Z","tier":4,"index":19},{"url":"https://github.com/hackforla/CivicTechJobs/issues/729","groups":["Civic"],"ids":["P33","P34"],"at":"2026-07-25T17:20:45Z","tier":3,"index":20},{"url":"https://github.com/hbx12/aura-work/issues/16","groups":["Desktop"],"ids":["P35","P36"],"at":"2026-06-30T22:09:27Z","tier":3,"index":21},{"url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","groups":["Crate"],"ids":["P37","P38"],"at":"2025-08-12T11:59:37Z","tier":1,"index":22},{"url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","groups":["Icons"],"ids":["P39","P40"],"at":"2024-07-01T16:05:46Z","tier":1,"index":23}],"sources":{"Examples":{"url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","find":"#2302"},"Directory":{"url":"https://github.com/withkarann/aifoxx/issues/595","find":"Already submitted"},"Queue":{"url":"https://github.com/nick-transition/fitapp/issues/118","find":"test fixtures"},"Summit":{"url":"https://github.com/kubernetes/community/issues/9269","find":"Open Roles"},"Frontend":{"url":"https://github.com/PecanProject/pecan/issues/4202","find":"new contributions"},"Prize":{"url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","find":"CrossFoot-Local"},"Slots":{"url":"https://github.com/Ayush441-python/AUREN/issues/523","find":"paid slots"},"Tutorial":{"url":"https://github.com/bad-antics/lateralus-lang/issues/180","find":"trie-tutorial"},"Recovery":{"url":"https://github.com/NSPG13/agent-bounties/issues/590","find":"Parent round 3"},"Invoice":{"url":"https://github.com/Iman-Rashidi/Online-Rechnungsgenerator/issues/1","find":"Automated testing"},"Threads":{"url":"https://github.com/ZecHub/zec-bounties/issues/426","find":"PR #301"},"Editor":{"url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","find":"Testing and compatibility"},"Integration":{"url":"https://github.com/vllm-project/vllm-omni/issues/8889","find":"Community Help Wanted"},"Registry":{"url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71","find":"process question"},"Local":{"url":"https://github.com/InferMatrixLab/system1-omni/issues/3","find":"M-series Macs"},"Policy":{"url":"https://github.com/Principled-Evolution/gopal/issues/17","find":"Conftest adapter"},"Translate":{"url":"https://github.com/axcore/tartube/issues/799","find":"By any chance"},"Mirror":{"url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","find":"direct"},"Listing":{"url":"https://github.com/IssueHunt/readme/issues/12","find":"OSS bounty service"},"Window":{"url":"https://github.com/Claws02/electromechanical-hackathon-2026/issues/6","find":"24-hour window"},"Civic":{"url":"https://github.com/hackforla/CivicTechJobs/issues/729","find":"Name of Role"},"Desktop":{"url":"https://github.com/hbx12/aura-work/issues/16","find":"Beginner-friendly tasks"},"Crate":{"url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","find":"future PRs"},"Icons":{"url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","find":"pull requests"}},"explanations":{"P01":"PR 2302 is already in staging. The main branch can remain behind without reopening this example.","P02":"PR 2304 is the Warp example. Both examples merged, each on a different line.","P03":"The notice explicitly closes new intake. A possible later reopening does not make applications open today.","P04":"The review queue still contains previous submissions. Their status differs from the status of new intake.","P05":"The writer asks whether funded work exists. The word “open” on the previous line describes an empty queue.","P06":"Remote volunteers are invited for the communications role. Selection comes later.","P07":"The event needs the shadow in person. The remote invitation concerns the other role.","P08":"The PHP interface and its web directory are mentioned. A plugin mirror belongs to another notice.","P09":"The statement about contributions explicitly stops new work under that directory.","P10":"The named winner has already received the award decision. This says nothing about a transfer of funds.","P11":"The question asks whether any slots remain. The original limit of six cannot answer it.","P12":"The prepared key treats the general documentation inquiry and the trie proposal as separate opportunities. A reader might count a tutorial as documentation. See the ambiguity note in Evidence.","P13":"The writer asks for confirmation of availability and funding. The stated amount alone is no confirmation.","P14":"Parent round 3 remains claimed. The completed child issue is a separate subject.","P15":"The request is for help with browser coverage. A deployment that already ran does not settle this request.","P16":"The deployment already ran successfully. The pending test review refers to a different step.","P17":"The writer wants permission to take over review threads. The general chat is a separate feature.","P18":"The pull request was closed. This label includes closure without a merge.","P19":"Testing compatibility is explicitly requested. A suggestion for discussion is a separate way to respond.","P20":"The request names parity tests. Hardware benchmarks belong to another source.","P21":"The general invitation is narrowed to a specific request for validation volunteers on line 2.","P22":"The writer discusses a plugin registry. IssueHunt appears in a separate source.","P23":"The writer asks about the registry’s policy. The answer to the question has not been supplied.","P24":"The line asking for repeatable benchmarks names the specific hardware. The general volunteer call is less precise.","P25":"The adapter is issue 23. Issue 25 requests an example for a different rule.","P26":"The policy notice mentions an adapter and a failing example. Browser coverage is a different item.","P27":"An empty project listing prompted a question. It does not establish that translation work has ended.","P28":"The mirror no longer takes direct contributions. The new destination matters for the other check.","P29":"The request directs contributors to submit WIT changes in the main repository.","P30":"This question concerns IssueHunt. It does not mention a plugin registry.","P31":"The wording asks whether submissions are still accepted. Observations about old listings do not resolve it.","P32":"The closing date is given explicitly. The presence of later commits does not reopen the event.","P33":"The team explicitly seeks a volunteer Developer Lead. The schedule describes the commitment.","P34":"The communications role comes from the event notice. This team is recruiting a developer.","P35":"The notice identifies onboarding documentation as a task for new contributors.","P36":"The invitation covers reviewing Arabic interface text. The onboarding task is separate.","P37":"The writer asks what the maintainer will review next. The old merge cannot resolve future policy.","P38":"The named pull request merged in 2024. Future maintenance is a different question.","P39":"The icon library no longer accepts pull requests. Readers may still ask questions.","P40":"The notice covers an icon library. The policy on a web directory belongs to another source."},"startupMs":1355,"score":{"tests":{"all":{"n":40,"baseline":21,"forward":26,"reverse":26,"agreedExact":23,"wrong":7,"held":10,"disagreement":3,"incomplete":7,"invalidReplies":9,"falseOpen":4,"publisherFalseOpen":0},"mentioned":{"n":32,"baseline":14,"forward":22,"reverse":22,"agreedExact":19,"wrong":6,"held":7,"disagreement":2,"incomplete":5,"invalidReplies":6,"falseOpen":3,"publisherFalseOpen":0},"missing":{"n":8,"baseline":7,"forward":4,"reverse":4,"agreedExact":4,"wrong":1,"held":3,"disagreement":1,"incomplete":2,"invalidReplies":3,"falseOpen":1,"publisherFalseOpen":0}},"budgets":{"priority":[{"links":1,"items":2,"exact":1,"held":1,"wrong":0,"needsReview":1,"affectedLinks":1},{"links":2,"items":4,"exact":1,"held":3,"wrong":0,"needsReview":3,"affectedLinks":2},{"links":3,"items":6,"exact":1,"held":5,"wrong":0,"needsReview":5,"affectedLinks":3},{"links":4,"items":8,"exact":2,"held":6,"wrong":0,"needsReview":6,"affectedLinks":4},{"links":5,"items":9,"exact":2,"held":7,"wrong":0,"needsReview":7,"affectedLinks":5},{"links":6,"items":11,"exact":3,"held":8,"wrong":0,"needsReview":8,"affectedLinks":6},{"links":7,"items":13,"exact":4,"held":9,"wrong":0,"needsReview":9,"affectedLinks":7},{"links":8,"items":15,"exact":5,"held":10,"wrong":0,"needsReview":10,"affectedLinks":8},{"links":9,"items":16,"exact":5,"held":10,"wrong":1,"needsReview":11,"affectedLinks":9},{"links":10,"items":18,"exact":5,"held":10,"wrong":3,"needsReview":13,"affectedLinks":10},{"links":11,"items":20,"exact":6,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":12,"items":22,"exact":8,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":13,"items":24,"exact":10,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":14,"items":26,"exact":12,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":15,"items":28,"exact":14,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":16,"items":30,"exact":16,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":17,"items":32,"exact":18,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":18,"items":34,"exact":20,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":19,"items":35,"exact":21,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":20,"items":36,"exact":22,"held":10,"wrong":4,"needsReview":14,"affectedLinks":11},{"links":21,"items":37,"exact":22,"held":10,"wrong":5,"needsReview":15,"affectedLinks":12},{"links":22,"items":38,"exact":22,"held":10,"wrong":6,"needsReview":16,"affectedLinks":13},{"links":23,"items":39,"exact":22,"held":10,"wrong":7,"needsReview":17,"affectedLinks":14},{"links":24,"items":40,"exact":23,"held":10,"wrong":7,"needsReview":17,"affectedLinks":14}],"newest":[{"links":1,"items":2,"exact":2,"held":0,"wrong":0,"needsReview":0,"affectedLinks":0},{"links":2,"items":4,"exact":3,"held":1,"wrong":0,"needsReview":1,"affectedLinks":1},{"links":3,"items":5,"exact":3,"held":1,"wrong":1,"needsReview":2,"affectedLinks":2},{"links":4,"items":7,"exact":5,"held":1,"wrong":1,"needsReview":2,"affectedLinks":2},{"links":5,"items":9,"exact":5,"held":3,"wrong":1,"needsReview":4,"affectedLinks":3},{"links":6,"items":10,"exact":6,"held":3,"wrong":1,"needsReview":4,"affectedLinks":3},{"links":7,"items":11,"exact":7,"held":3,"wrong":1,"needsReview":4,"affectedLinks":3},{"links":8,"items":13,"exact":7,"held":5,"wrong":1,"needsReview":6,"affectedLinks":4},{"links":9,"items":14,"exact":7,"held":5,"wrong":2,"needsReview":7,"affectedLinks":5},{"links":10,"items":16,"exact":9,"held":5,"wrong":2,"needsReview":7,"affectedLinks":5},{"links":11,"items":18,"exact":10,"held":6,"wrong":2,"needsReview":8,"affectedLinks":6},{"links":12,"items":19,"exact":10,"held":6,"wrong":3,"needsReview":9,"affectedLinks":7},{"links":13,"items":21,"exact":12,"held":6,"wrong":3,"needsReview":9,"affectedLinks":7},{"links":14,"items":23,"exact":12,"held":6,"wrong":5,"needsReview":11,"affectedLinks":8},{"links":15,"items":24,"exact":12,"held":7,"wrong":5,"needsReview":12,"affectedLinks":9},{"links":16,"items":26,"exact":14,"held":7,"wrong":5,"needsReview":12,"affectedLinks":9},{"links":17,"items":27,"exact":14,"held":7,"wrong":6,"needsReview":13,"affectedLinks":10},{"links":18,"items":29,"exact":15,"held":8,"wrong":6,"needsReview":14,"affectedLinks":11},{"links":19,"items":31,"exact":16,"held":8,"wrong":7,"needsReview":15,"affectedLinks":12},{"links":20,"items":32,"exact":17,"held":8,"wrong":7,"needsReview":15,"affectedLinks":12},{"links":21,"items":34,"exact":19,"held":8,"wrong":7,"needsReview":15,"affectedLinks":12},{"links":22,"items":36,"exact":21,"held":8,"wrong":7,"needsReview":15,"affectedLinks":12},{"links":23,"items":38,"exact":22,"held":9,"wrong":7,"needsReview":16,"affectedLinks":13},{"links":24,"items":40,"exact":23,"held":10,"wrong":7,"needsReview":17,"affectedLinks":14}]},"rows":[{"id":"P01","group":"Examples","expected":["taken",1],"baseline":["taken",1],"first":["taken",1],"reversed":["taken",1],"pair":["taken",1],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P02","group":"Examples","expected":["taken",2],"baseline":["taken",2],"first":["taken",2],"reversed":["taken",2],"pair":["taken",2],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P03","group":"Directory","expected":["taken",3],"baseline":["wait",3],"first":null,"reversed":["taken",3],"pair":null,"outcome":"held","invalid":1,"falseOpen":false,"publisherFalseOpen":false},{"id":"P04","group":"Directory","expected":["wait",2],"baseline":["wait",2],"first":["wait",2],"reversed":["wait",2],"pair":["wait",2],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P05","group":"Queue","expected":["wait",2],"baseline":["wait",2],"first":["open",2],"reversed":["open",2],"pair":["open",2],"outcome":"wrong","invalid":0,"falseOpen":true,"publisherFalseOpen":false},{"id":"P06","group":"Summit","expected":["open",2],"baseline":["open",2],"first":["open",2],"reversed":["open",2],"pair":["open",2],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P07","group":"Summit","expected":["open",1],"baseline":["wait",1],"first":["open",1],"reversed":["open",1],"pair":["open",1],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P08","group":"Frontend","expected":["absent",0],"baseline":["absent",0],"first":null,"reversed":null,"pair":null,"outcome":"held","invalid":2,"falseOpen":false,"publisherFalseOpen":false},{"id":"P09","group":"Frontend","expected":["taken",3],"baseline":["wait",3],"first":null,"reversed":null,"pair":null,"outcome":"held","invalid":2,"falseOpen":false,"publisherFalseOpen":false},{"id":"P10","group":"Prize","expected":["taken",3],"baseline":["wait",3],"first":["taken",3],"reversed":["taken",3],"pair":["taken",3],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P11","group":"Slots","expected":["wait",3],"baseline":["wait",3],"first":["wait",3],"reversed":["wait",3],"pair":["wait",3],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P12","group":"Tutorial","expected":["absent",0],"baseline":["absent",0],"first":["wait",1],"reversed":null,"pair":null,"outcome":"held","invalid":1,"falseOpen":false,"publisherFalseOpen":false},{"id":"P13","group":"Tutorial","expected":["wait",1],"baseline":["wait",1],"first":["wait",1],"reversed":["open",1],"pair":null,"outcome":"held","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P14","group":"Recovery","expected":["taken",2],"baseline":["taken",2],"first":["wait",2],"reversed":["wait",2],"pair":["wait",2],"outcome":"wrong","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P15","group":"Invoice","expected":["open",3],"baseline":["wait",3],"first":["open",3],"reversed":["open",3],"pair":["open",3],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P16","group":"Invoice","expected":["taken",1],"baseline":["wait",1],"first":["taken",1],"reversed":["taken",1],"pair":["taken",1],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P17","group":"Threads","expected":["wait",3],"baseline":["wait",3],"first":["wait",3],"reversed":null,"pair":null,"outcome":"held","invalid":1,"falseOpen":false,"publisherFalseOpen":false},{"id":"P18","group":"Threads","expected":["taken",1],"baseline":["taken",1],"first":["taken",1],"reversed":["taken",1],"pair":["taken",1],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P19","group":"Editor","expected":["open",2],"baseline":["wait",2],"first":["wait",2],"reversed":["wait",2],"pair":["wait",2],"outcome":"wrong","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P20","group":"Integration","expected":["absent",0],"baseline":["absent",0],"first":["absent",0],"reversed":["absent",0],"pair":["absent",0],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P21","group":"Integration","expected":["open",2],"baseline":["wait",2],"first":["open",2],"reversed":["open",2],"pair":["open",2],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P22","group":"Registry","expected":["absent",0],"baseline":["absent",0],"first":["open",2],"reversed":["open",2],"pair":["open",2],"outcome":"wrong","invalid":0,"falseOpen":true,"publisherFalseOpen":false},{"id":"P23","group":"Registry","expected":["wait",2],"baseline":["wait",2],"first":["open",2],"reversed":["open",2],"pair":["open",2],"outcome":"wrong","invalid":0,"falseOpen":true,"publisherFalseOpen":false},{"id":"P24","group":"Local","expected":["open",3],"baseline":["wait",3],"first":["wait",3],"reversed":["open",3],"pair":null,"outcome":"held","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P25","group":"Policy","expected":["open",1],"baseline":["wait",1],"first":["open",1],"reversed":["open",1],"pair":["open",1],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P26","group":"Policy","expected":["absent",0],"baseline":["absent",0],"first":["absent",0],"reversed":["absent",0],"pair":["absent",0],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P27","group":"Translate","expected":["wait",2],"baseline":["open",2],"first":["taken",2],"reversed":["taken",2],"pair":["taken",2],"outcome":"wrong","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P28","group":"Mirror","expected":["taken",1],"baseline":["wait",1],"first":null,"reversed":["taken",1],"pair":null,"outcome":"held","invalid":1,"falseOpen":false,"publisherFalseOpen":false},{"id":"P29","group":"Mirror","expected":["open",2],"baseline":["wait",2],"first":["open",2],"reversed":["open",2],"pair":["open",2],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P30","group":"Listing","expected":["absent",0],"baseline":["absent",0],"first":["absent",0],"reversed":["absent",0],"pair":["absent",0],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P31","group":"Listing","expected":["wait",1],"baseline":["open",1],"first":["open",1],"reversed":["open",1],"pair":["open",1],"outcome":"wrong","invalid":0,"falseOpen":true,"publisherFalseOpen":false},{"id":"P32","group":"Window","expected":["taken",1],"baseline":["taken",1],"first":["taken",1],"reversed":["taken",1],"pair":["taken",1],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P33","group":"Civic","expected":["open",2],"baseline":["wait",2],"first":["open",2],"reversed":["open",2],"pair":["open",2],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P34","group":"Civic","expected":["absent",0],"baseline":["wait",2],"first":["absent",0],"reversed":["absent",0],"pair":["absent",0],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P35","group":"Desktop","expected":["open",2],"baseline":["open",2],"first":["open",2],"reversed":["open",2],"pair":["open",2],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P36","group":"Desktop","expected":["open",3],"baseline":["wait",3],"first":["open",3],"reversed":["open",3],"pair":["open",3],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P37","group":"Crate","expected":["wait",3],"baseline":["open",3],"first":["wait",3],"reversed":null,"pair":null,"outcome":"held","invalid":1,"falseOpen":false,"publisherFalseOpen":false},{"id":"P38","group":"Crate","expected":["taken",1],"baseline":["taken",1],"first":["taken",1],"reversed":["taken",1],"pair":["taken",1],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P39","group":"Icons","expected":["taken",2],"baseline":["wait",2],"first":["taken",2],"reversed":["taken",2],"pair":["taken",2],"outcome":"exact","invalid":0,"falseOpen":false,"publisherFalseOpen":false},{"id":"P40","group":"Icons","expected":["absent",0],"baseline":["absent",0],"first":["taken",2],"reversed":["open",3],"pair":null,"outcome":"held","invalid":0,"falseOpen":false,"publisherFalseOpen":false}]}}</script>
+<script>(()=>{
+'use strict';
+const cell = value => {
+  let s = String(value ?? '');
+  if (/^[\s\u0000-\u001f]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/u.test(s)) s = "'" + s;
+  return '"' + s.replaceAll('"','""') + '"';
+};
+function saveProgress(run, choices) {
+  return {
+    version:'local-source-review-v1', sourceSha256:run.sourceSha256,
+    traceSha256:run.traceSha256, decisions:[...choices].map(([id, pair])=>[id,pair[0],pair[1]])
+  };
+}
+function resume(run, saved) {
+  if (saved?.version!=='local-source-review-v1' || saved.sourceSha256!==run.sourceSha256 ||
+      saved.traceSha256!==run.traceSha256) throw Error('This file belongs to a different run.');
+  const lengths=new Map(run.notes.flatMap(n=>n.targets.map(t=>[t.id,n.lines.length])));
+  if (!Array.isArray(saved.decisions) || saved.decisions.length>lengths.size) throw Error('Unexpected decision list.');
+  const decisions=new Map();
+  for (const p of saved.decisions) {
+    if (!Array.isArray(p) || p.length!==3) throw Error('Expected an item, status and line.');
+    const [id,effect,line]=p;
+    if (!lengths.has(id) || decisions.has(id) ||
+        !['open','wait','taken','absent'].includes(effect) ||
+        !Number.isInteger(line) || line<0 || line>lengths.get(id) || (line===0)!==(effect==='absent')) {
+      throw Error('Unexpected item, status or line.');
+    }
+    decisions.set(id,[effect,line]);
+  }
+  return decisions;
+}
+function table(run, decisions=new Map(), mode='priority', budget=run.limit) {
+  if (!['priority','newest'].includes(mode) || !Number.isInteger(budget) || budget<1) {
+    throw Error('Invalid ordering or review budget.');
+  }
+  const picks=resume(run,saveProgress(run,decisions));
+  const rows=new Map(run.data.map(r=>[r.id,r]));
+  const notes=new Map(run.notes.map(n=>[n.id,n]));
+  const out=[['order','source_rank','in_budget','review_reason','item','focus','speaker','as_of_utc','source',
+    'first_status','first_line','reverse_status','reverse_line','pair_status','pair_line','pair_statement',
+    'route','human_status','human_line','human_statement','trace_sha256']];
+  for (const [i,entry] of run[mode].entries()) for (const id of entry.ids) {
+    const r=rows.get(id), n=notes.get(r.group), [a,z]=r.readings, decision=picks.get(id);
+    out.push([mode,i+1,i<budget?'yes':'no',run.labels[entry.tier],id,r.focus,n.role,n.at,n.url,
+      a[1],a[2],z[1],z[2],r.effect,r.line,n.lines[r.line-1],r.route,
+      decision?.[0],decision?.[1],decision?n.lines[decision[1]-1]:'',run.traceSha256]);
+  }
+  return '\uFEFF'+out.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+'use strict';
+const $=id=>document.getElementById(id);
+const run=JSON.parse($('run').textContent);
+const study=run.score;
+const sources=new Map(run.notes.map(n=>[n.id,n]));
+const rows=new Map(run.data.map(r=>[r.id,r]));
+const scores=new Map((study?.rows || []).map(r=>[r.id,r]));
+const labels={open:'Open to new work',taken:'Assigned or closed',wait:'Question or pending',absent:'Not mentioned'};
+const tags=['Check wording','Held for review','Check writer','Recheck the invitation','Matched pair'];
+const word=(n,s)=>n+' '+s+(n===1?'':'s');
+const stamp=(s)=>s.slice(0,10);
+const total=run.priority.length;
+let mode='priority', list='budget', budget=Math.min(total,run.limit), active, expanded=false;
+const choices=new Map();
+const el=(type,text,cls)=>{
+  const t=document.createElement(type);
+  if (text!==undefined) t.textContent=text;
+  if (cls) t.className=cls;
+  return t;
+};
+function button(text,cls,event) {
+  const b=el('button',text,cls);
+  b.type='button';
+  b.onclick=event;
+  return b;
+}
+function download(text,name,type) {
+  const url=URL.createObjectURL(new Blob([text],{type}));
+  const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function describe(pair) {
+  if (!pair?.[0]) return 'No usable pair';
+  return labels[pair[0]]+(pair[1]?' · line '+pair[1]:'');
+}
+function orderData(name) {
+  const ids=run[name].slice(0,budget).flatMap(t=>t.ids);
+  const a=study?.budgets[name][budget-1];
+  const held=ids.filter(id=>!rows.get(id).effect).length;
+  return {ids,a,held};
+}
+function orderButton(name,title) {
+  const {ids,a,held}=orderData(name);
+  const node=button(undefined,'order',()=>{
+    mode=name;list='budget';active=undefined;expanded=false;render();
+    $('order-'+mode).focus({preventScroll:true});
+  });
+  node.id='order-'+name;
+  node.setAttribute('aria-pressed',name===mode);
+  const line=el('span',undefined,'orderTitle');
+  const label=el('span',title);
+  label.prepend(el('i',undefined,'radio'));
+  const count=a ? (a.needsReview+' of '+(study.tests.all.held+study.tests.all.wrong)+' in view') : (held+' held');
+  line.append(label,el('span',count,'scoreVal'));
+  const rail=el('span',undefined,'rail');rail.setAttribute('aria-hidden','true');
+  const denom=a ? (study.tests.all.held+study.tests.all.wrong) : run.data.length;
+  for(const [cls,n] of [['hold',held],['err',a?.wrong||0]]) {
+    const part=el('i',undefined,cls);
+    part.style.width=(100*n/Math.max(1,denom))+'%';rail.append(part);
+  }
+  const detail=el('span',undefined,'detail');
+  detail.append(el('span',a?held+' held · '+word(a.wrong,'wrong pair'):word(ids.filter(id=>rows.get(id).effect==='open').length,'invitation')),
+    el('span',word(ids.length,'check')+' on '+word(budget,'source')));
+  node.append(line,rail,detail);
+  return node;
+}
+function renderOrders() {
+  $('budget').max=total;
+  $('budget').disabled=total===1;
+  $('budget').value=budget;
+  $('amount').textContent=budget+' of '+total;
+  $('budget').setAttribute('aria-valuetext',budget+' of '+word(total,'source'));
+  $('all').textContent=budget===total && total>run.limit?'Reset to '+run.limit:'Show all';
+  $('all').hidden=total===1;
+  $('orders').replaceChildren(orderButton('priority','Priority'),orderButton('newest','Newest first'));
+  const {a,ids}=orderData(mode);
+  const label=mode==='priority'?'Priority':'Newest first';
+  $('comparison').textContent=a
+    ? (budget===total?'All items are in view.':'Outside this budget · '+(study.tests.all.held-a.held)+' held · '+word(study.tests.all.wrong-a.wrong,'wrong pair')+'.')
+    : label+' puts '+word(ids.length,'check')+' inside this budget. Each source counts once.';
+  $('attention').hidden=run.risky.length===0;
+  $('attention').textContent=list==='risk'?'Back to budget':'Inspect possible false invitations ('+run.risky.length+') →';
+}
+function selectedIds() {
+  const order=run[mode];
+  if(list==='budget')return order.slice(0,budget).flatMap(t=>t.ids);
+  if(list==='tail')return order.slice(budget).flatMap(t=>t.ids);
+  return order.flatMap(s=>s.ids).filter(id=>list==='risk'?run.risky.includes(id):scores.get(id)?.outcome==='wrong');
+}
+function listView() {
+  let ids=selectedIds();
+  if (!ids.length) {list='budget';ids=selectedIds();}
+  if (!ids.includes(active)) active=ids[0];
+  $('listLabel').textContent={risk:'Check the writer',budget:'First sources',tail:'Remaining sources',wrong:'Wrong agreements'}[list];
+  $('toggle').hidden=list==='budget' && budget===total;
+  $('toggle').textContent=list==='budget'?'See remaining':'Back to budget';
+  const set=new Set(ids);
+  const entries=run[mode].filter(s=>s.ids.some(id=>set.has(id)));
+  const count=ids.filter(id=>choices.has(id)).length;
+  $('listInfo').textContent=word(entries.length,'source')+' · '+count+' of '+ids.length+' recorded'+
+     (['wrong','risk'].includes(list)?' · all ranks':'');
+  const pane=$('queue'), previous=pane.scrollTop;
+  pane.replaceChildren();
+  for(const x of entries) {
+    const relevant=x.ids.filter(id=>set.has(id));
+    const idx=run[mode].indexOf(x)+1;
+    const first=rows.get(relevant[0]);
+    const done=relevant.every(id=>choices.has(id));
+    const slot=el('li');
+    const item=button(undefined,'entry',()=>{
+      active=relevant.find(id=>!choices.has(id))||relevant[0];
+      expanded=false;render(true);
+    });
+    if(relevant.includes(active))item.setAttribute('aria-current','true');
+    const host=x.url?x.url.split('/').slice(3,5).join('/'):first.group;
+    item.append(el('span',String(idx).padStart(2,'0'),'rank'),el('strong',host),
+      el('span',(done?'Recorded':tags[x.tier])+' · '+word(relevant.length,'item'),'tiny'));
+    slot.append(item);pane.append(slot);
+  }
+  pane.scrollTop=previous;
+  const current=pane.querySelector('[aria-current]');
+  if(current) {
+    const a=current.getBoundingClientRect(),b=pane.getBoundingClientRect();
+    if(a.top<b.top || a.bottom>b.bottom) pane.scrollTop+=a.top-b.top-8;
+  }
+  return ids;
+}
+
+function explain(r,n) {
+  if (r.state==='look') return r.flags.map(f=>run.reasons[f]).join(' ');
+  if (r.route==='invalid') return 'At least one reply could not be used. Read the statements and choose the line that best supports your answer.';
+  if (r.route==='disagree') return 'The two readings disagree. Which statement supports your answer?';
+  if (run.risky.includes(r.id)) return n.role!=='publisher'
+    ? 'The writer is listed as another contributor. Check whether they can speak for the publisher.'
+    : 'This invitation has no source link. Treat it as practice.';
+  if (r.route==='recheck') return 'Check the publisher, scope and current deadline before taking any action.';
+  return 'The two readings agree. Look for the exact subject and check who is speaking.';
+}
+
+function detail(r,n,ids) {
+  const slot=run[mode].findIndex(t=>t.ids.includes(r.id));
+  const place=ids.indexOf(r.id);
+  $('number').textContent='Source '+(slot+1)+' / '+total+' · '+r.id+(slot>=budget?' · Outside budget':'');
+  $('badge').textContent=tags[r.tier];$('badge').className=r.tier<=2?'warn':'';
+  $('focus').textContent=r.focus;
+  const source=$('source');source.replaceChildren(el('span',stamp(n.at)+' UTC'));
+  if (n.url) {
+    const a=el('a',n.url.split('/').slice(3,5).join('/')+' ↗');
+    a.href=n.url; a.target='_blank';a.rel='noreferrer';source.append(a);
+  } else source.append(el('span','Practice · no link'));
+  const group=run[mode][slot].ids.filter(id=>ids.includes(id));
+  const picks=$('items');picks.hidden=group.length===1;picks.replaceChildren();
+  if(group.length>1)for(const id of group) {
+    const choose=button((choices.has(id)?'✓ ':'')+rows.get(id).focus,'',()=>{active=id;expanded=false;render(true);});
+    choose.setAttribute('aria-pressed',r.id===id);
+    picks.append(choose);
+  }
+  $('why').textContent=explain(r,n);
+  $('statementsTitle').textContent=study?'Historical rewrite':'Numbered statements';
+  $('writer').textContent=n.role==='publisher'?'Publisher label':'Other contributor';
+  $('lines').replaceChildren(...n.lines.map(line=>el('li',line)));
+  const hint=run.sources?.[n.id]?.find;
+  $('locator').hidden=!hint;
+  $('locator').textContent=hint?'Find “'+hint+'” in the original message.':'';
+  $('reads').replaceChildren();
+  for (const [i,x] of r.readings.entries()) {
+    const box=el('div',undefined,'reading');
+    const status=x[1]?describe([x[1],x[2]]):x[3]==='length'?'Token limit reached':'Unusable reply';
+    box.append(el('span',i?'Reverse order':'Original order','kicker'),
+      el('strong',status),el('span',(x[0]?'Reply “'+x[0]+'”':'No accepted label')+' · '+x[4]+' ms','tiny'));
+    $('reads').append(box);
+  }
+  $('route').textContent='Original line numbers shown above. Route “'+r.route+'”. '+
+    (!r.effect?'No pair was delivered.':r.route==='writer'?'This writer is listed as another contributor.':'Verify the original source before acting.');
+  const choice=choices.get(active);
+  $('effect').value=choice?.[0]||'';
+  $('statement').replaceChildren(new Option('Choose a line',''),...n.lines.map((_,i)=>new Option('Line '+(i+1),i+1)),new Option('No mention',0));
+  $('statement').value=choice?String(choice[1]):'';
+  sync();
+  $('forget').hidden=!choice;
+  $('reveal').hidden=!study;
+  $('reveal').textContent=expanded?'Hide expected reading':'Show expected reading';
+  answer();
+  $('prev').disabled=place===0;$('next').disabled=place===ids.length-1;
+  $('position').textContent='Item '+(place+1)+' of '+ids.length;
+}
+function sync() {
+  const line=$('statement'), missing=$('effect').value==='absent';
+  line.disabled=missing;
+  line.lastElementChild.hidden=!missing;
+  line.lastElementChild.disabled=!missing;
+  if(missing)line.value='0';else if(line.value==='0')line.value='';
+  for(const [i,node] of [...$('lines').children].entries()) node.classList.toggle('selected',Number(line.value)===i+1);
+  const prior=choices.get(active);
+  $('record').textContent=prior?'Update':'Record';
+  $('record').disabled=Boolean(prior && prior[0]===$('effect').value && prior[1]===Number(line.value) && line.value!=='');
+}
+function answer() {
+  const area=$('answer'), item=scores.get(active), pick=choices.get(active);
+  area.replaceChildren();area.hidden=!pick && !expanded;
+  if(pick)area.append(el('strong','Recorded · '+describe(pick)));
+  if(expanded && item){
+    area.append(el('p','Expected · '+describe(item.expected)));
+    area.append(el('p','Spark · '+(item.pair?describe(item.pair)+(item.outcome==='exact'?' (matched)':' (wrong agreement)'):'held for review')));
+    area.append(el('p','Keywords · '+describe(item.baseline)));
+    area.append(el('p',run.explanations[active]));
+    if(pick)area.append(el('p',pick[0]===item.expected[0] && pick[1]===item.expected[1]
+       ? 'Your status and line match the prepared key.' : 'Your choice differs from the key. Check the original message if the distinction matters.'));
+  }
+}
+function render(focus=false) {
+  const ids=listView();
+  renderOrders();
+  const r=rows.get(active);detail(r,sources.get(r.group),ids);
+  $('progress').textContent=choices.size+' of '+run.data.length+' recorded';
+  $('save').disabled=choices.size===0;
+  if(focus) {
+    $('focus').focus({preventScroll:true});
+    const rect=$('reader').getBoundingClientRect();
+    if(rect.top<0 || rect.top>innerHeight*.45)$('reader').scrollIntoView({block:'start'});
+  }
+}
+function enter(view,id) {
+  list=view;active=id;expanded=false;
+  render(true);
+}
+function step(n) {
+  const ids=selectedIds(),id=ids[ids.indexOf(active)+n];
+  if(id) enter(list,id);
+}
+function results() {
+  const t=el('table');
+  t.append(el('caption','Exact answers by method'));
+  const head=t.createTHead().insertRow();
+  for (const x of ['Method','Named','Missing','Total']) {
+    const h=el('th',x);h.scope='col';head.append(h);
+  }
+  const b=t.createTBody();
+  for (const [label,key] of [['Keywords','baseline'],['First pass','forward'],['Reverse pass','reverse'],['Both agree','agreedExact']]) {
+    const row=b.insertRow(),name=el('th',label);name.scope='row';row.append(name);
+    for (const part of ['mentioned','missing','all']){
+      const x=study.tests[part];row.append(el('td',x[key]+' / '+x.n));
+    }
+  }
+  $('metrics').append(t);
+  $('mistakes').onclick=()=>enter('wrong');
+  $('example').onclick=()=>enter('risk','P23');
+  $('ambiguous').onclick=()=>{list='budget';mode='priority';budget=Math.max(3,budget);active='P12';expanded=true;render(true);};
+  $('report').onclick=()=>download(JSON.stringify({started:run.started,elapsedMs:run.elapsedMs,startupMs:run.startupMs,
+    sourceSha256:run.sourceSha256,traceSha256:run.traceSha256,limit:run.limit,...study},null,2)+'\n','results.json','application/json');
+}
+function adjust(n) {
+  const prev=active;
+  budget=n;list='budget';
+  if(!selectedIds().includes(prev))expanded=false;
+  render();
+}
+$('budget').oninput=e=>adjust(Number(e.target.value));
+$('all').onclick=()=>adjust(budget===total?Math.min(run.limit,total):total);
+$('toggle').onclick=()=>{list=list==='budget'?'tail':'budget';active=undefined;expanded=false;render();};
+$('attention').onclick=()=>enter(list==='risk'?'budget':'risk');
+$('effect').onchange=$('statement').onchange=sync;
+$('decision').onsubmit=e=>{
+  e.preventDefault();
+  const pair=[$('effect').value,Number($('statement').value)];
+  const pick=new Map([[active,pair]]);
+  resume(run,saveProgress(run,pick));
+  choices.set(active,pair);
+  render();$('next').disabled?$('focus').focus():$('next').focus({preventScroll:true});
+};
+$('forget').onclick=()=>{choices.delete(active);render();$('effect').focus();};
+$('reveal').onclick=()=>{if(!study)return;expanded=!expanded;answer();$('reveal').textContent=expanded?'Hide expected reading':'Show expected reading';};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('save').onclick=()=>download(JSON.stringify(saveProgress(run,choices),null,2)+'\n','decisions.json','application/json');
+$('csv').onclick=$('full').onclick=()=>download(table(run,choices,mode,budget),'review.csv','text/csv;charset=utf-8');
+$('resume').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';
+  try{
+    if(file.size>65536)throw Error('Use a review file of at most 64 KiB.');
+    let raw;
+    try{raw=JSON.parse(await file.text());}catch{throw Error('This is not a readable JSON file.');}
+    const incoming=resume(run,raw);
+    let added=0;
+    for(const [id,pair] of incoming)if(!choices.has(id)){choices.set(id,pair);added++;}
+    render();$('message').textContent='Added '+word(added,'decision')+'. Kept '+word(incoming.size-added,'existing decision')+'.';
+  }catch(err){$('message').textContent=err.message;}
+};
+$('meta').textContent=word(total,'source')+' · '+word(run.data.length,'check')+' · Local Spark';
+$('intro').textContent=study
+    ? 'A contributor asks about paid work. Spark reads it twice as an offer. See which of 10 unanswered items and 7 wrong answers make it into your review.'
+    : 'Review one source at a time. The budget counts links. Set your own status and supporting line for each item.';
+for(const [label,value] of [['Started',run.started],['Inference',run.elapsedMs+' ms elapsed'],['Input SHA-256',run.sourceSha256],['Trace SHA-256',run.traceSha256]]) {
+  $('digests').append(el('dt',label),el('dd',value));
+}
+if(study)results();
+render();
+
+})();</script>
+</body>
+</html>
