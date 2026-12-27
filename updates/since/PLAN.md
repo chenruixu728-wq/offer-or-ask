@@ -1,0 +1,28 @@
+# Since the last check
+
+**Can someone follow up on new comments without re-reading an entire watch list?**
+A contributor may comment on their own request. A maintainer can also reply about a different task. The useful distinction is between a new message, its reported source and its specific effect on an item.
+
+## Fixed before these launches
+
+- Use two **constructed snapshots**. The example runs entirely from local files. They contain English paraphrases of public GitHub messages. Each thread has its own dates. There is no shared calendar day. Links point to the source of each message. The timestamp for an issue is its creation time. The text reflects the version available at collection, which can include later edits. A comment uses its creation time. Role labels were assigned when building the fixtures. They are not authenticated.
+- The sample intentionally revisits the [field examples](../field/README.md) with different source selection and eight later comments. It includes 17 earlier messages with 20 targets and 18 later messages with 22 targets. Eight messages are retained, eight receive a selected later comment, two enter the list and one leaves. A missing message gives no evidence of closure. Use the same target IDs for continuing questions. A new message is read on its own terms.
+- Of eight comments, three are marked as coming from the publisher and five from other participants. Among the latter are two follow-ups by the person who posed the original question. The original organizer closes the current volunteer call. A translation maintainer welcomes existing changes while advising against new work. The desktop project owner discusses a different topic. The source and role fields identify candidate messages. Spark receives only the focus and statements and reads their meaning.
+- Use the existing `anchor` instruction, Harness, local Spark model, quantization and decoding settings. Run the earlier snapshot once, the changed subset once, then the complete later snapshot once, all in fresh processes. Keep the first complete outputs, including missing or wrong readings. No reruns to improve scores. Neither the answer key nor the follow-up notes go to Spark. The example choices and key were prepared by OpenAI Codex. There is no independent annotator.
+- Run the official local model through SparkACEHarness twice per target in opposite statement orders. Report the number of calls, elapsed inference time including startup and startup alone for each launch. The later snapshot is identical at the point of comparison. The changed subset omits retained targets by design. Timing is a single observation per workload. No inference about human time saved or general speedup.
+
+## What gets reused
+
+The comparison key includes the bulletin ID, target ID, focus, exact ordered statements, stated role, timestamp and full source URL. Reordering whole bulletins or targets leaves the target key intact. Any change to a key retires its prior reading and its prior reviewer choice. Each retained reading keeps the original trace identifier. New readings use their own verified delivery. Never splice the traces or describe an old reading as a fresh inference.
+
+Only a later comment URL in the same thread for the same focus is counted as a follow-up. A timestamp change, an older message, a replacement thread, a missing record or a new item have separate treatments. A user supplies the two snapshots. The program cannot discover an omitted reply. The author comparison in [notes.json](notes.json) is a manual fixture annotation for the eight chosen pairs, based on the public account names. It is never inferred from prose.
+
+## Checks
+
+1. Run `partition` without access to model labels. Expect 10 retained targets, 9 in follow-ups, 3 additions and 1 removal. The changed subset should cost 24 calls compared with 44 for the full later input. The earlier run costs another 40. A clean full refresh does not require that earlier run.
+2. Compare the two paths on all 22 current targets, including both individual readings, agreed effect and original statement, missing answers, disagreements and route. Compare the meaningful fields independently of timings and receipt IDs. Record differences even when the full refresh wins. Count the 12 newly computed targets separately.
+3. Assign one internal reference effect and statement per target. A pair is exact only when both readings agree on both fields and match the reference. Invalid or disagreeing readings are held. An incorrect agreement is a separate error. The status describes the text of this message only. A missing topic uses line zero. For the translation message the focus is existing work. For the review-thread request the later conditional reference gives no disposition of the original task. Record these judgment calls.
+4. Use the earlier key as simulated saved choices solely in the carry-over test. Check that the ten unchanged choices remain available and all ten other earlier choices are retired. A missing item is never declared awarded. A third-party message cannot authorize work, even when both readings call it open.
+5. Verify the original deliveries before reading a result. Test edited sources, role and date changes, reordered records, stale choices, a mislabeled subset, changed receipts and changes under the same ID. A changed run must never silently pass as the earlier one.
+
+The local plan records file digests and a local time before the model runs. It has no independent timestamp. The data is selected and partly reused. The workflow test does not estimate accuracy for new customers or anyone's chance of getting paid.

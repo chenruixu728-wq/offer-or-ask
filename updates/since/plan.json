@@ -1,0 +1,27 @@
+{
+  "fixedAt": "2026-12-27T09:40:06.658Z",
+  "base": "fcb55e94f3fabf93adfa8d3378eec13f790ad0f3",
+  "manifest": {
+    "PLAN.md": "61c3d2b9a09bdb3be934f97ec162d509f1761338967055e1b657a036e247c8a2",
+    "earlier.json": "8dfb72b401dd97215b5975f5ae3db8b3bd335a6012d57c43e9480db0640d5aeb",
+    "later.json": "5ae04ad07646c38c1dcf171fc6bf4e3edd068066619784c3c35ccfbf22d04bba",
+    "delta.json": "6d3e91f40e9747d8043b8d0720c98587bf481a7441865ad3551978ecf3376239",
+    "key.json": "24e24e93fb454e0ba2ab8e06f8ba7c6610e68136caccdf9372dbd6bd793df9da",
+    "notes.json": "0724d23c7091a7200a56bb99d46223ce630b8a3b450e5c6585f54a9a8a68e8c2",
+    "plan.mjs": "4e4632e93583b48e98207d7273eb02631c07a424eaba7a0a7ac17f0f9e1c57b8",
+    "../infer.mjs": "aaa51799fd9baa48a6f80030145d64047cf02126ba16362c83be02987828d889",
+    "../input.mjs": "7c5e58d29ced6258f5279a1374d72c9e54b4da733d099f162b8d4bd8e5c896ea",
+    "../run.mjs": "faa8acf53c9251e1fb399d0c08c3a9e8155832d85df597e5e2154ecab948e2ac",
+    "../delivery.mjs": "18bc43c058f0f53aee0f56a57cf2812722f67b5ef1c6410317ce9216996dd3da",
+    "../skill/operations.json": "193c50db3f8ce7aa2676b7181176e96c7ef07043aef82aadabe628cf44b9d860",
+    "../skill/bulletin.py": "15242dd62b59fb74162e50662ca1acb32e92800e667a09793af405ae79a211d0",
+    "../page.html": "521f5c72155cd4af65a07e7c5b9c82727ca4e7d039b5dafba0c7f594c14ef839",
+    "../verify.py": "f138f7ecdbab6d7c073adc6b1fb1318e165cecfc576fe2ab5ede94fcaf8ac089",
+    "../review/proof.py": "976a6adbdb9ea2a4452625b17805ca71a46b3360967c431b38681efdd6b08870",
+    "../review/desk.mjs": "87d742ad1f54723ab19c9734d7d513de8b18ff5732cedb0a2ce5f13b4ea9baaa",
+    "../review/conflicts.mjs": "aa475215462ceb9280d7e00e2732e097b9cdc582ebe71beb94106ecab8bd8ca1",
+    "../field/export.mjs": "146f86e71968623720efedb212a5cbb273422a4dfc9d520b13870ec02f00fc01",
+    "../challenge/trace.json": "ac6094c501d19b782f0338bcce849651d5c936eaf34fae7ebf334f5f318780d3",
+    "../../lib/shared.mjs": "13c7e4bf8868b286504446b6808f3c542c915f7f7b10243d375cda6b72ed30f8"
+  }
+}

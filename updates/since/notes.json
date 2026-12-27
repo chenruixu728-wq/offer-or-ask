@@ -1,0 +1,42 @@
+{
+  "Summit": {
+    "samePoster": true,
+    "role": "publisher",
+    "note": "The original organizer returned. The team is staffed for this planning round. Future opportunities are separate."
+  },
+  "Translate": {
+    "samePoster": false,
+    "role": "publisher",
+    "note": "The repository owner welcomes completed work and recommends against new work on this release. A positive label alone misses that distinction."
+  },
+  "Desktop": {
+    "samePoster": true,
+    "role": "publisher",
+    "note": "The project author really did comment, about a separate implementation topic. The new message says nothing about these volunteer tasks."
+  },
+  "Queue": {
+    "samePoster": false,
+    "role": "other",
+    "note": "Another contributor asks about testing. The earlier question concerned documentation. No funding is confirmed."
+  },
+  "Registry": {
+    "samePoster": false,
+    "role": "other",
+    "note": "A participant expects a review. That does not settle the policy for new submissions. This is an English paraphrase of a short reply."
+  },
+  "Civic": {
+    "samePoster": false,
+    "role": "other",
+    "note": "A prospective volunteer asks to discuss the role. The organization did not select anyone in this comment. The role name comes from the issue."
+  },
+  "Tutorial": {
+    "samePoster": true,
+    "role": "other",
+    "note": "The applicant followed up about a prerequisite. Their local results are not an assignment."
+  },
+  "Threads": {
+    "samePoster": true,
+    "role": "other",
+    "note": "The same contributor raises a different task. Text about the first task is conditional, with no update on its availability."
+  }
+}

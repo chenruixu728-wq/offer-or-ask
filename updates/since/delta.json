@@ -1,0 +1,175 @@
+[
+  {
+    "id": "Summit",
+    "role": "publisher",
+    "url": "https://github.com/kubernetes/community/issues/9269#issuecomment-7712310781",
+    "at": "2026-12-14T20:07:41Z",
+    "lines": [
+      "The organizers have filled the volunteer team needed for current KubeCon EU planning.",
+      "They expect further opportunities around individual events and future cycles."
+    ],
+    "targets": [
+      {
+        "id": "V01",
+        "focus": "Current KubeCon EU planning volunteers"
+      }
+    ]
+  },
+  {
+    "id": "Translate",
+    "role": "publisher",
+    "url": "https://github.com/axcore/tartube/issues/799#issuecomment-5760721516",
+    "at": "2026-09-21T12:47:28Z",
+    "lines": [
+      "The maintainer removed the broken Weblate page and may rewrite the application.",
+      "They advise against starting new translation work on this release.",
+      "They still welcome existing Tartube translation contributions."
+    ],
+    "targets": [
+      {
+        "id": "V02",
+        "focus": "Existing Tartube translation contributions"
+      }
+    ]
+  },
+  {
+    "id": "Desktop",
+    "role": "publisher",
+    "url": "https://github.com/hbx12/aura-work/issues/16#issuecomment-4589340930",
+    "at": "2026-06-01T03:41:03Z",
+    "lines": [
+      "The author opened a tracking issue for desktop accessibility automation.",
+      "There are now separate tasks for Windows and macOS accessibility backends.",
+      "Direct coordinate control would remain available as a fallback."
+    ],
+    "targets": [
+      {
+        "id": "P35",
+        "focus": "Contributor onboarding docs"
+      },
+      {
+        "id": "P36",
+        "focus": "Arabic interface text"
+      }
+    ]
+  },
+  {
+    "id": "Queue",
+    "role": "other",
+    "url": "https://github.com/nick-transition/fitapp/issues/118#issuecomment-7853555815",
+    "at": "2026-12-18T21:15:17Z",
+    "lines": [
+      "A contributor asks what review is required for an automated calendar regression test.",
+      "They also ask if any such test work has a funded bounty."
+    ],
+    "targets": [
+      {
+        "id": "P05",
+        "focus": "Funded documentation work"
+      }
+    ]
+  },
+  {
+    "id": "Registry",
+    "role": "other",
+    "url": "https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71#issuecomment-6095600122",
+    "at": "2026-10-10T08:17:30Z",
+    "lines": [
+      "A reader expects the pending plugin submissions to get a review.",
+      "The reader thinks the team is busy."
+    ],
+    "targets": [
+      {
+        "id": "P23",
+        "focus": "Plugin registry submissions"
+      }
+    ]
+  },
+  {
+    "id": "Civic",
+    "role": "other",
+    "url": "https://github.com/hackforla/CivicTechJobs/issues/729#issuecomment-5079456900",
+    "at": "2026-07-25T17:20:45Z",
+    "lines": [
+      "A commenter expresses interest in this Developer Lead role.",
+      "They request a conversation about the position."
+    ],
+    "targets": [
+      {
+        "id": "P33",
+        "focus": "Developer Lead"
+      }
+    ]
+  },
+  {
+    "id": "Tutorial",
+    "role": "other",
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963035284",
+    "at": "2026-11-17T22:37:21Z",
+    "lines": [
+      "The original proposer tested a local correction related to the trie tutorial.",
+      "They are still waiting for answers on tutorial availability, funding and tool use.",
+      "They have made no payment claim."
+    ],
+    "targets": [
+      {
+        "id": "P13",
+        "focus": "Trie tutorial"
+      }
+    ]
+  },
+  {
+    "id": "Threads",
+    "role": "other",
+    "url": "https://github.com/ZecHub/zec-bounties/issues/426#issuecomment-6456019959",
+    "at": "2026-10-27T23:20:48Z",
+    "lines": [
+      "The requester asks about a separate notification task if the original work is unavailable.",
+      "They have neither claimed a task nor begun implementation."
+    ],
+    "targets": [
+      {
+        "id": "P17",
+        "focus": "Two-way submission review threads"
+      }
+    ]
+  },
+  {
+    "id": "Directory",
+    "role": "publisher",
+    "url": "https://github.com/withkarann/aifoxx/issues/595",
+    "at": "2026-12-25T07:12:58Z",
+    "lines": [
+      "The site itself stays online as usual.",
+      "Existing tool submissions are still in the review queue and do not need to be sent again.",
+      "AIFoxx has closed new submissions until the review team resumes work."
+    ],
+    "targets": [
+      {
+        "id": "P03",
+        "focus": "New submissions"
+      },
+      {
+        "id": "P04",
+        "focus": "Existing tool submissions"
+      }
+    ]
+  },
+  {
+    "id": "Editor",
+    "role": "publisher",
+    "url": "https://github.com/Barman-Zarei/NX-Studio-Code/issues/1",
+    "at": "2026-10-27T14:18:22Z",
+    "lines": [
+      "NX Studio Code is an open source editor.",
+      "The author seeks help testing the editor and checking compatibility.",
+      "Please suggest a specific improvement in the issue for discussion."
+    ],
+    "targets": [
+      {
+        "id": "P19",
+        "focus": "Editor compatibility"
+      }
+    ]
+  }
+]
