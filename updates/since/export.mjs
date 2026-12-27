@@ -32,6 +32,7 @@ export function progress(report, choices) {
 
 export function sourceCheck(row, note) {
   if (!row.after) return 'missing, availability unknown';
+  if (row.returnedFrom) return 'returned after a gap, check availability';
   if (row.kind==='older') return 'check chronology';
   if (row.kind==='replaced') return 'check identity';
   if (note.role!=='publisher') return 'participant, unconfirmed';
@@ -56,10 +57,12 @@ export function spreadsheet(report, choices=new Map()) {
     'route','check','earlier_choice','earlier_choice_line','earlier_choice_state',
     'new_choice','new_choice_line','new_choice_statement','trace_sha256','receipt_sha256',
     'source_check','wording_flags','example_writer_match']];
+  if (report.watch) out[0].push('check_number','last_seen_before_gap','prior_read_at',
+    'current_read_at','earlier_choice_made_at','prior_trace_sha256','prior_receipt_sha256');
   for (const r of report.rows) {
     const m=old.get(r.before?.group), n=current.get(r.after?.group), prev=r.before, now=r.after;
     const [a,b]=now?.readings || [], decision=selected.get(r.id);
-    const provenance=report.origins[r.origin];
+    const provenance=report.watch ? report.origins.byCheck[now?.readAt] : report.origins[r.origin];
     out.push([r.id,names[r.kind],r.fields.join(' '),prev?.focus,now?.focus,m?.url,m?.at,
       n?.url,n?.at,n?.role,prev?.effect,prev?.line,r.origin,a?.[1],a?.[2],b?.[1],b?.[2],
       now?.effect,now?.line,n?.lines[now?.line-1],now?.route,now?.state,
@@ -67,6 +70,11 @@ export function spreadsheet(report, choices=new Map()) {
       decision?.[0],decision?.[1],n?.lines[decision?.[1]-1],
       provenance?.traceSha256,provenance?.receiptSha256,sourceCheck(r,n),now?.flags.join(' '),
       report.study?.notes[n?.id]?.samePoster]);
+    if (report.watch) {
+      const prior=report.origins.byCheck[prev?.readAt];
+      out.at(-1).push(report.watch.number,r.returnedFrom,prev?.readAt,now?.readAt,r.decidedAt,
+        prior?.traceSha256,prior?.receiptSha256);
+    }
   }
   return '\uFEFF'+out.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
 }

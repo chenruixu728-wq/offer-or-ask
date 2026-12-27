@@ -1,8 +1,14 @@
 # Offer or Ask?
 
-**Would you start work because another applicant asked if a job was open?** Local Spark read that kind of question twice and called it an invitation. A separate check on who was speaking kept the answer out of the publisher queue.
+**Someone asked how a bounty would be paid. Who made the offer?** Local Spark read the new comment twice and marked it open. Check the author. Another applicant asked a question. The publisher made no offer in that message.
 
-[Who replied?](https://chenruixu728-wq.github.io/offer-or-ask/since.html#V01) · [Choose eight sources](https://chenruixu728-wq.github.io/offer-or-ask/field.html) · [Play the 56-second demo](https://chenruixu728-wq.github.io/offer-or-ask/) · [Read the illustrated walkthrough](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip)
+[Check the payment question](https://chenruixu728-wq.github.io/offer-or-ask/watch.html#P13) · [Choose eight sources](https://chenruixu728-wq.github.io/offer-or-ask/field.html) · [Play the 56-second demo](https://chenruixu728-wq.github.io/offer-or-ask/) · [Read the illustrated walkthrough](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip)
+
+## Keep checking the same list
+
+Open [the four-check example](updates/watch/index.html) from the extracted ZIP. Compare P13 with [a returning task](https://chenruixu728-wq.github.io/offer-or-ask/watch.html#P32). One publisher reply asks for contributor credit. A volunteer's own reply does not confirm a job. Try **Unconfirmed**, record a correction and export. The CSV keeps the earlier decision separate from the new one and identifies each original Harness delivery.
+
+Check 3 needed no model calls. Check 4 reused 19 tasks and needed 8 new calls. A separate 46-call refresh produced the same 23 paired results, including five wrong agreements. Twelve matched the status and line in the internal key and six were held. [See the plan, timings and commands for your own list](updates/watch/README.md).
 
 ## Who replied since the last check?
 

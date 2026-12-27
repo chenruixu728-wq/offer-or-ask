@@ -46,15 +46,32 @@ function intro() {
   show('scope',examples?'Historical exercise · English paraphrases':'Your supplied snapshots · Local comparison');
   show('totals',plural(links,'later comment link')+' · '+marked+' marked as publisher · '+
     plural(report.later.length,'current message'));
+  if (report.watch) {
+    const total=report.rows.filter(r=>r.after).length;
+    show('totals',plural(links,'later comment')+' · '+marked+' marked as publisher · '+
+      plural(total,'task')+' in '+plural(report.later.length,'message'));
+  }
   const n=report.origins.delta?.targets||0;
   show('usage',n+' of '+report.rows.filter(r=>r.after).length+' current tasks read again or added.');
   if (!n) show('usage','No new model calls needed.');
+  if (report.watch) {
+    show('scope','Check '+report.watch.number+' · '+(examples?'Public examples':'Supplied list'));
+    show('usage',plural(n*2,'new model call')+' · '+plural(report.rows.filter(r=>r.origin==='earlier').length,'retained task'));
+    show('result',plural(report.rows.filter(r=>r.carried).length,'earlier choice')+' retained for reference');
+  }
   if (examples) {
     const {incremental:i,complete:c}=examples.audit;
     show('usage',report.origins.delta.calls+' new calls · '+c.calls+' for a full refresh');
     show('result',i.exact.length+' exact · '+i.held.length+' held · '+i.wrong.length+' wrong agreements');
   }
 }
+const unconfirmed=r=>{
+  if (r.after?.effect!=='open') return false;
+  const note=latest.get(r.after.group);
+  return note.role!=='publisher' || !note.url;
+};
+const belongs=(g,k)=>k==='all' || (k==='unconfirmed' ? g.items.some(unconfirmed) : g.kind===k);
+const lead=g=>bucket==='unconfirmed'?g.items.find(unconfirmed):g.items[0];
 function chooseFilter(next) {
   bucket=next;
   $('search').value='';
@@ -62,19 +79,23 @@ function chooseFilter(next) {
 }
 function filter() {
   const q=$('search').value.trim().toLowerCase();
-  shown=groups.filter(g=>(bucket==='all' || g.kind===bucket) && query(g).includes(q));
+  shown=groups.filter(g=>belongs(g,bucket) && query(g).includes(q));
   const exact=shown.flatMap(g=>g.items).find(r=>r.id.toLowerCase()===q);
   if (exact) active=exact;
-  else if (shown.length && !shown.includes(activeGroup())) active=shown[0].items[0];
+  else if (shown.length && (!shown.includes(activeGroup()) || (bucket==='unconfirmed' && !unconfirmed(active))))
+    active=lead(shown[0]);
   if (shown.length) display();
   else { visible('workspace',false); visible('empty',true); list(); }
 }
 function filters() {
   const items=['all',...Object.keys(kinds)];
+  if (report.watch) items.push('unconfirmed');
   for (const key of items) {
-    const count=key==='all'?groups.length:groups.filter(g=>g.kind===key).length;
+    const count=groups.filter(g=>belongs(g,key)).length;
     if (!count) continue;
-    const button=node('button',(key==='all'?'All':kinds[key])+' '+count);
+    const text=key==='all'?'All':key==='unconfirmed'?'Unconfirmed':kinds[key];
+    const button=node('button',text+' '+count);
+    if (key==='unconfirmed') button.title='Apparent openings with no publisher label or no source link';
     button.id='filter-'+key;
     button.onclick=()=>chooseFilter(key);
     $('filters').append(button);
@@ -91,9 +112,9 @@ function list() {
     b.id='jump-'+g.items[0].id;
     if (g===activeGroup()) b.setAttribute('aria-current','true');
     const picked=g.items.filter(r=>choices.has(r.id)).length;
-    const target=g===activeGroup()?active:g.items[0];
+    const target=g===activeGroup()?active:lead(g);
     const task=target.after||target.before;
-    let sub=names[g.kind]+' · '+pretty(g.note.at);
+    let sub=(g.items.every(r=>r.returnedFrom)?'Returned to list':names[g.kind])+' · '+pretty(g.note.at);
     const author=examples?.notes[g.note.id];
     if (author?.samePoster && g.kind==='participant') sub='Same writer · '+pretty(g.note.at);
     if (g.items.length>1) sub+=' · '+g.items.length+' tasks';
@@ -106,7 +127,9 @@ function list() {
     const a=sel.getBoundingClientRect(),b=menu.getBoundingClientRect();
     if (a.top<b.top || a.bottom>b.bottom) menu.scrollTop+=a.top-b.top-5;
   }
-  show('count',plural(shown.length,'message group')+' visible. Counts group tasks by message and change.');
+  show('count',plural(shown.length,'message group')+(bucket==='unconfirmed'?
+    ' with an apparent opening. Check the writer or missing source. Other tasks in the same message are included.':
+    ' visible. Counts group tasks by message and change.'));
   show('position',index>=0?'Message '+(index+1)+' of '+shown.length:'No results');
   show('reviewed',plural(choices.size,'new decision')+' in this tab');
 }
@@ -132,7 +155,7 @@ function select(row,focus=false) {
 function step(dir) {
   const i=shown.indexOf(activeGroup());
   if (i<0 || !shown.length) return;
-  select(shown[(i+dir+shown.length)%shown.length].items[0]);
+  select(lead(shown[(i+dir+shown.length)%shown.length]));
   const top=$('workspace').getBoundingClientRect().top;
   if (top<0 || top>innerHeight*.4) $('workspace').scrollIntoView({block:'start'});
 }
@@ -150,7 +173,7 @@ function card(n,r,now,sameDay) {
     'verdict '+(uncertain?'held':r.effect||'held')),node('span',position(r),'micro'));
   const ol=node('ol','','lines');
   n.lines.forEach((s,i)=>{
-    const li=node('li','',i+1===r.line ? 'point '+r.effect : '');
+    const li=node('li','',i+1===r.line ? 'point '+(uncertain?'unconfirmed':r.effect) : '');
     const num=node('b',i+1);num.setAttribute('aria-hidden','true');
     li.append(num,node('span',s));ol.append(li);
   });
@@ -172,7 +195,9 @@ function proof(r,title,origin) {
     const extra=effect ? ' → '+(line?'line '+line:'no line') : '';
     box.append(node('p',(i?'Reversed':'Original')+' · '+raw+extra+' · '+ms+' ms'));
   }
-  box.append(node('p','Route · '+r.route+' · '+origin+' trace '+report.origins[origin].traceSha256.slice(0,12),'quiet'));
+  const run=report.watch ? report.origins.byCheck[r.readAt] : report.origins[origin];
+  const name=report.watch ? 'check '+r.readAt : origin;
+  box.append(node('p','Route · '+r.route+' · '+name+' trace '+run.traceSha256.slice(0,12),'quiet'));
   for (const key of r.flags) box.append(node('p',report.reasons[key]||key,'quiet'));
   return box;
 }
@@ -192,6 +217,9 @@ function explain(r) {
   if (!v) {
     title='No current record';
     note='The item left the supplied list. Its availability is unknown. No earlier decision is applied.';
+  } else if (r.returnedFrom) {
+    title='Back on the list after a gap';
+    note='Last seen at check '+r.returnedFrom+'. This reading is fresh. No old choice was restored. A return to the list does not mean the task reopened.';
   } else if (r.kind==='older' || r.kind==='replaced') {
     title='Check which source applies';
     note=r.kind==='older'?'The selected message predates the one on file. Check the timeline.':
@@ -228,7 +256,7 @@ function explain(r) {
   if (v?.state==='look') note+=' A separate wording check flagged this reading.';
   if (r.kind==='participant' && v.state==='held') note+=' The model did not produce a usable pair.';
   show('attention',title);show('interpret',note);
-  const prior=examples?'Example decision':'Earlier choice';
+  const prior=(examples?'Example decision':'Earlier choice')+(r.decidedAt?' from check '+r.decidedAt:'');
   const task=r.prior ? prior+' · '+status(r.prior)+' · '+(r.carried?'retained for reference':'retired') : '';
   show('carried',task);visible('carried',!!task);
 }
@@ -267,7 +295,7 @@ function display() {
   visible('empty',false);
   visible('workspace',true);
   message('info','');
-  show('category',names[r.kind]);show('code',r.id);
+  show('category',r.returnedFrom?'Returned to list':names[r.kind]);show('code',r.id);
   // Only the public exercise puts target IDs in the page address.
   if (examples && location.hash!=='#'+r.id && !(location.hash==='#evidence' && !initialised)) {
     try { history.replaceState(null,'','#'+r.id); } catch { /* Local viewer with a read-only address. */ }
@@ -302,6 +330,7 @@ function display() {
     notes.append(card(latest.get(r.after.group),r.after,true,sameDay));
     detail.append(proof(r.after,r.origin==='earlier'?'Current · retained reading':'Current · fresh reading',r.origin));
   }
+  if (examples?.trail) showHistory(r);
   explain(r);key(r);form(r);list();
 }
 $('effect').onchange=()=>{
@@ -374,15 +403,30 @@ function runCard(title,run) {
 function audit() {
   const box=$('auditBody'), cards=node('div','','audits');
   const {earlier,delta}=report.origins;
-  cards.append(runCard('Earlier delivery',earlier));
-  if (delta) cards.append(runCard('Only changes and additions',delta));
+  if (report.watch) {
+    box.append(node('h3','Checks in this watch list'));
+    const steps=node('ol','','checklist');
+    for (const h of report.watch.history) {
+      steps.append(node('li','Check '+h.number+' · '+plural(h.targets,'task')+' · '+
+        plural(h.reread*2,'new call')+' · '+(h.targets-h.reread)+' retained · '+h.missing+' missing'));
+    }
+    box.append(steps);
+    box.append(node('p','Each card identifies an original run used in these two lists. A check with no new readings has no new trace.'));
+    for (const [n,src] of Object.entries(report.origins.byCheck))
+      cards.append(runCard('Check '+n+(n==='1'?' · first list':' · changed tasks'),src));
+  } else {
+    cards.append(runCard('Earlier delivery',earlier));
+    if (delta) cards.append(runCard('Only changes and additions',delta));
+  }
   if (examples) {
     const {audit:a}=examples;
     cards.append(runCard('Full refresh for comparison',a.complete));
     const inc=a.incremental, full=a.refreshed;
     box.append(node('h3','Same current list, two ways to read it'));
     box.append(node('p','Using the earlier delivery required '+delta.calls+' new model calls. The complete run used '+a.complete.calls+
-      '. Earlier setup cost '+earlier.calls+' separate calls. The comparison found '+plural(a.differences.length,'difference')+
+      (report.watch?'. The three previous checks used '+report.watch.history.slice(0,-1).map(h=>2*h.reread).join(', ')+
+        ' calls respectively.':'. Earlier setup cost '+earlier.calls+' separate calls.')+
+      ' The comparison found '+plural(a.differences.length,'difference')+
       ' across '+a.complete.targets+' tasks in the paired readings, routes and review flags. Timings and trace IDs are separate.'));
     box.append(node('p','With reuse · '+inc.exact.length+' exact status and line, '+inc.held.length+' held, '+
       inc.wrong.length+' wrong agreements. Full run · '+full.exact.length+' exact, '+full.held.length+' held, '+
@@ -399,10 +443,10 @@ function audit() {
     box.append(demo);
     for (const diff of a.differences)
       box.append(node('p',diff.id+' · full refresh · '+label(diff.refresh)+' · '+position(diff.refresh)));
-    box.append(node('p','The two snapshots revisit selected public GitHub conversations from different dates. They are English paraphrases. The examples and labels were prepared by OpenAI Codex. No independent annotator checked them. Each launch ran once. Results describe these messages and this machine only.','quiet'));
+    box.append(node('p','The supplied lists revisit selected public GitHub conversations from different dates. They are English paraphrases. The examples and labels were prepared by OpenAI Codex. No independent annotator checked them. Each launch ran once. Results describe these messages and this machine only.','quiet'));
     box.append(node('p','Windows x64 · RTX 5060 Ti · Spark-X2.6-1.7B Q4_K_M · SparkACEHarness · Vulkan0. The recorded inference intervals exclude file checks and human review.','quiet'));
   }
-  if (!examples) box.append(node('h3','Local delivery records'));
+  if (!examples && !report.watch) box.append(node('h3','Local delivery records'));
   box.append(cards);
   box.append(node('p','The local Harness starts Spark and runs a declared delivery check. Spark sees the target and the numbered statements in both orders. The source label, URL, timestamps and comparison key stay outside the prompt.'));
   box.append(node('p','Only identical task details, source, role, time and ordered statements can reuse a reading. Human choices remain separate. A repeated model answer can still be wrong.'));
@@ -424,7 +468,7 @@ function openId(id,move) {
 let initialised=false;
 viewList(false);
 intro();filters();audit();
-if (!openId(location.hash.slice(1),false)) select(groups[0].items[0]);
+if (!openId(location.hash.slice(1),false) && !(examples?.trail && openId('P13',false))) select(groups[0].items[0]);
 initialised=true;
 if (location.hash==='#evidence') $('showAudit').click();
 addEventListener('hashchange',()=>openId(location.hash.slice(1),true));

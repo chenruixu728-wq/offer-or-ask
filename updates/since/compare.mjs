@@ -8,7 +8,7 @@ function need(test, why) {
   if (!test) throw Error(why);
 }
 const keyed = xs=>new Map(xs.map(x=>[x.id,x]));
-const identify = packet=>{
+export const identify = packet=>{
   const {sourceSha256,traceSha256,receiptSha256,recipeSha256,started,startupMs,elapsedMs}=packet;
   return {sourceSha256,traceSha256,receiptSha256,recipeSha256,started,startupMs,elapsedMs,
     targets:packet.rows.length,calls:packet.rows.length*2};
@@ -37,11 +37,12 @@ export function checkedPlan(before, after) {
   return plan;
 }
 
-export function combine(earlier, later, delta, priorFile) {
-  const a=verified(earlier);
+// A watch list may draw from several real deliveries. Only the individual
+// source runs have receipts. Rebuild all sibling checks on the current rows.
+export function assemble(earlier, later, delta, previous) {
+  const a=makeDesk(earlier);
   const plan=checkedPlan(a.notes,later);
   const old=keyed(earlier.rows);
-  const previous=priorFile===undefined ? new Map() : resume(a,priorFile);
   if (plan.delta.length) {
     need(delta && equal(delta.notes,plan.delta),'Changed delivery does not match the planned subset.');
     verified(delta);
@@ -60,9 +61,20 @@ export function combine(earlier, later, delta, priorFile) {
     const prior=previous.get(entry.id)??null;
     return {...entry,before,after,prior,carried:entry.kind==='same' ? prior : null};
   });
+  return {raw,rows,reasons:b.reasons};
+}
+
+export function comparisonId(earlier,delta,later) {
+  return digest(JSON.stringify(['since-v1',earlier.traceSha256,delta?.traceSha256??null,later]));
+}
+
+export function combine(earlier, later, delta, priorFile) {
+  const a=verified(earlier);
+  const previous=priorFile===undefined ? new Map() : resume(a,priorFile);
+  const {rows,reasons}=assemble(earlier,later,delta,previous);
   const origins={earlier:identify(earlier),delta:delta?identify(delta):null};
-  const signature=digest(JSON.stringify(['since-v1',a.traceSha256,delta?.traceSha256??null,later]));
-  return {version:'since-v1',signature,origins,reasons:b.reasons,earlier:a.notes,later,rows};
+  const signature=comparisonId(a,delta,later);
+  return {version:'since-v1',signature,origins,reasons,earlier:a.notes,later,rows};
 }
 
 const pairs = r=>[r.effect,r.line,r.route,r.state,r.flags,...r.readings.map(p=>p.slice(0,4))];
@@ -83,7 +95,7 @@ export function compareFull(report, complete, reference) {
   const {rows,later,origins}=report;
   const all=verified(complete);
   need(equal(all.notes,later),'Full refresh covers a different watch list.');
-  need(complete.recipeSha256===origins.earlier.recipeSha256,'Different refresh recipe.');
+  need(complete.recipeSha256===(report.watch?.recipeSha256??origins.earlier.recipeSha256),'Different refresh recipe.');
   const current=rows.filter(r=>r.after);
   const earlier=rows.filter(r=>r.before).map(r=>r.before);
   const fresh=current.filter(r=>r.origin==='delta').map(r=>r.after);

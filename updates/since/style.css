@@ -85,7 +85,7 @@ input::placeholder{color:var(--muted);opacity:1}
 .lines .point{background:var(--ice);color:#172e45}
 .lines .point b{color:#164376;font-weight:bold}
 .lines .point.open{background:var(--mint);color:#0d4535}
-.lines .point.wait{background:#fcecdf;color:#732907}
+.lines .point.wait,.lines .point.unconfirmed{background:#fcecdf;color:#732907}
 .source{margin-top:auto;padding-top:11px;border-top:1px solid #dbe0e1;flex-wrap:wrap;gap:5px}
 .interpretation{border-left:3px solid var(--coral);padding:2px 0 2px 15px;margin:21px 0 17px}
 .interpretation p{margin-top:5px}

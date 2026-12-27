@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Watch list · Offer or Ask?</title>
+<style>:root{--ink:#182b39;--text:#344554;--muted:#526372;--paper:#f8f7f3;--white:#fff;--line:#ced6d6;--coral:#a83d14;--burnt:#f9e5d6;--green:#005e53;--mint:#e5f4ee;--blue:#214f80;--ice:#e7eff8;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.52 Arial,Helvetica,sans-serif;margin:0}
+.wrap{width:min(1230px,92%);margin:auto}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p,pre,ul,ol{margin:0;overflow-wrap:anywhere}
+h1{font:normal clamp(48px,5.6vw,76px)/1.12 var(--serif);letter-spacing:-.05em}
+h2{font-size:19px;line-height:1.2}
+h3{font-size:17px;line-height:1.38}
+h4{font-size:15px}
+p{color:var(--text)}
+a,.link{font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+a:hover,.link:hover{text-decoration-thickness:2px}
+button,summary,select,input{font:inherit}
+button,summary{cursor:pointer;line-height:1.3;color:var(--ink);font-weight:600}
+button{padding:9px 14px;border:0;border-radius:6px;min-height:40px;font-size:14px;background:transparent;overflow-wrap:anywhere}
+button:hover,.outline:hover{background:#edf0f1}
+button:disabled{color:#5b6770;background:#eaeced;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,pre:focus-visible{outline:3px solid #c4500f;outline-offset:3px}
+.dark{color:white;background:var(--ink)}
+.dark:hover{background:#304a5c}
+.outline{border:1px solid #9eaeb4;background:var(--white)}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+.top,.row,.meta,.brand,nav,.intro,footer,.railTop,.pager,.fileRow,.caption,.source,.mobileBar{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.top{min-height:67px;padding:9px 0}
+.brand{font-size:21px;line-height:1.22;font-weight:bold;letter-spacing:-.04em}
+.brand span{font:italic 19px var(--serif);letter-spacing:0;color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
+nav{gap:5px}
+.intro{padding:32px 0 25px;align-items:end}
+.eyebrow,.meta #category,.caption b,.kicker{color:var(--coral);font-weight:bold;font-size:12px;line-height:1.35;letter-spacing:.09em;text-transform:uppercase}
+#totals{font-size:17px;margin-top:7px}
+.measure{min-width:205px;padding:0 0 2px 20px;border-left:3px solid var(--coral);font-size:15px}
+#result:empty{display:none}
+#result{margin-top:2px}
+.author{font-size:15px;color:var(--text);margin:-6px 0 14px}
+.author b{color:var(--ink)}
+.measure a{display:inline-block;margin-top:3px}
+#info:empty,#targets:empty,#answer:empty{display:none}
+.banner,#answer{color:var(--blue);padding:12px 14px;background:var(--ice);margin-bottom:17px;border-radius:5px}
+#answer{margin:12px 0 0}
+.banner.bad,#answer.bad{color:#812b0a;background:var(--burnt)}
+.split{display:grid;grid-template-columns:minmax(234px,25%) minmax(0,1fr);gap:clamp(20px,3vw,42px);border-top:2px solid var(--ink);align-items:start;padding-top:22px}
+#rail,#workspace{min-width:0}
+.mobileBar,#hideList,#rail .railTop{display:none}
+#filters{display:flex;flex-wrap:wrap;gap:6px}
+#filters button{background:#fff;border:1px solid #9eaeb4;border-radius:6px;padding:7px 10px;font-weight:normal;min-height:37px}
+#filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#filters button:hover{border-color:var(--ink)}
+input[type=search],select{font-size:15px;padding:8px 10px;background:white;border:1px solid #9eafb8;color:var(--ink);border-radius:5px;display:block;max-width:100%;min-height:41px;width:100%}
+input::placeholder{color:var(--muted);opacity:1}
+#search{margin:14px 0}
+#list{max-height:540px;overflow:auto;border-top:1px solid var(--line);scrollbar-width:thin}
+.entry{position:relative;display:block;width:100%;padding:14px 12px 14px 14px;font-size:15px;text-align:left;border-bottom:1px solid var(--line);border-radius:0}
+.entry span{display:block;color:var(--muted);font-size:13px;font-weight:normal;line-height:1.4}
+.entry b{display:block;margin:3px 0 4px}
+.entry[aria-current=true]{background:var(--ink);color:#fff}
+.entry[aria-current=true] span{color:#d0e1eb}
+.entry[aria-current=true]::before{content:"";position:absolute;background:#fd9063;inset:0 auto 0 0;width:4px}
+.entry:focus-visible{outline-offset:-3px}
+#count{margin-top:11px}
+#empty{padding:25px 5px}
+.meta{justify-content:flex-start;min-height:40px}
+#code{font:14px Consolas,monospace;color:var(--muted)}
+.pager{gap:6px;margin-left:auto}
+.pager button{font-size:20px;min-width:43px;padding:4px}
+#focus{font:normal clamp(28px,2.8vw,41px)/1.15 var(--serif);margin:8px 0 19px;letter-spacing:-.036em;text-wrap:balance}
+#targets{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 0}
+#targets button{font-size:14px;padding:5px 9px;min-height:36px;background:white;border:1px solid #9eafb8}
+#targets [aria-pressed=true]{background:var(--ice);border-color:var(--blue);color:var(--blue)}
+#messages,#readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#messages.single,#readings.single{grid-template-columns:minmax(0,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:18px 18px 15px;display:flex;flex-direction:column;gap:13px}
+.card.current{border-top:3px solid var(--ink);padding-top:16px}
+.caption{gap:6px;align-items:start;flex-wrap:wrap}
+.caption b{color:var(--muted)}
+.caption time,.quiet,.source,.micro,#count,#chosen,footer{color:var(--muted);font-size:14px}
+.caption time{font-size:13px}
+.reading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.verdict{font-size:18px;font-weight:bold;letter-spacing:-.025em;line-height:1.3}
+.verdict.open{color:var(--green)}
+.verdict.held,.verdict.wait{color:var(--coral)}
+.lines{padding:0;list-style:none;display:grid;gap:6px}
+.lines li{border-radius:5px;display:grid;grid-template-columns:21px minmax(0,1fr);padding:7px 8px;gap:6px;font-size:15px;line-height:1.45;color:var(--text)}
+.lines b{color:var(--muted);font:14px/1.55 Consolas,monospace}
+.lines .point{background:var(--ice);color:#172e45}
+.lines .point b{color:#164376;font-weight:bold}
+.lines .point.open{background:var(--mint);color:#0d4535}
+.lines .point.wait,.lines .point.unconfirmed{background:#fcecdf;color:#732907}
+.source{margin-top:auto;padding-top:11px;border-top:1px solid #dbe0e1;flex-wrap:wrap;gap:5px}
+.interpretation{border-left:3px solid var(--coral);padding:2px 0 2px 15px;margin:21px 0 17px}
+.interpretation p{margin-top:5px}
+details{border-top:1px solid var(--line)}
+summary{padding:16px 0;color:var(--blue)}
+details[open]{padding-bottom:16px}
+details p+ p,#readings+p,.trail p{margin-top:8px}
+#readings>div,.auditCard{padding:15px;background:#fff;border:1px solid var(--line);border-radius:8px;min-width:0}
+#readings p,.auditCard p{font-size:14px;margin-top:6px}
+#judgement{padding:16px 0;border-top:1px solid var(--line)}
+#inputs{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:10px;align-items:end;margin-top:10px}
+#inputs label{font-size:14px;min-width:0;color:var(--text)}
+#inputs select{margin-top:4px}
+#inputs .link{padding:8px 5px}
+#key p{margin-bottom:8px}
+.trail{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:30px;border-top:2px solid var(--ink);padding:24px 0}
+.trail p{font-size:15px;line-height:1.55}
+#evidence summary,#guide summary{padding:19px 0}
+#auditBody>p,#guide p{max-width:87ch;margin-bottom:9px}
+#evidence h3{padding:6px 0 10px}
+.audits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:15px;margin-bottom:15px}
+#auditBody .pager{justify-content:flex-start;flex-wrap:wrap;margin:10px 0 14px}
+.auditCard code,details pre,details code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.auditCard code{font-size:13px}
+pre{background:#e9edef;padding:12px 15px;border-radius:5px;margin:7px 0 14px}
+footer{padding:15px 0 24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1080px){
+  #messages,#readings{gap:10px}
+  .card{padding:14px 11px 14px}
+  .card.current{padding-top:12px}
+  .lines li{padding:6px;gap:3px}
+  .reading .micro{font-size:13px}
+  #inputs{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  #inputs .link{justify-self:start}
+}
+@media(min-width:881px){#rail{position:sticky;top:14px}#list{max-height:clamp(235px,56vh,620px)}}
+@media(max-width:880px){
+  .split{display:block;padding-top:12px}
+  #rail:not(.show){display:none}
+  .mobileBar,#rail .railTop{display:flex}
+  .mobileBar{padding-bottom:11px;font-size:14px;gap:5px}
+  #hideList{display:inline-block}
+  .railTop{margin-bottom:7px}
+  #list{max-height:53vh}
+  #rail{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+  .brand span{display:none}
+  .intro{padding:20px 0 17px;display:block}
+  .measure{border-left:none;padding:7px 0 0;display:block}
+  #totals{font-size:16px}
+}
+@media(max-width:630px){
+  .top{flex-direction:column;align-items:start;gap:8px}
+  nav{width:100%;gap:3px}
+  nav button{padding:5px 8px;min-height:38px;font-size:13px}
+  .brand{font-size:19px}
+  .brand span{display:block;font-size:17px}
+  .intro{padding:17px 0 14px}
+  .measure{gap:3px;font-size:14px}
+  #messages,#readings,.trail{grid-template-columns:minmax(0,1fr)}
+  #messages .current{order:-1}
+  #focus{font-size:29px;margin-bottom:13px}
+  .card{gap:8px;padding:13px 12px}
+  .card.current{padding-top:11px}
+  .micro,.source{font-size:13px}
+  .intro .eyebrow,.meta #category{font-size:11px;letter-spacing:.06em}
+  #inputs{grid-template-columns:minmax(0,1fr) auto}
+  #inputs label{grid-column:span 2}
+  .row{flex-wrap:wrap;gap:4px}
+  .trail{gap:19px;margin-top:14px}
+  .meta{gap:7px}
+  .pager button{min-width:36px}
+  .mobileBar #position{text-align:right}
+  input[type=search],select{font-size:16px}
+}
+@media(max-width:365px){.brand{gap:8px}.brand span{padding-left:9px}.pager button{min-width:32px}nav button{padding:4px 6px}.meta{flex-wrap:wrap}}
+@media(forced-colors:active){[aria-current=true],[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}
+
+#caseLinks{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:5px 10px;margin:-4px 0 18px}
+#caseLinks button{color:var(--blue);background:var(--ice);border-radius:30px;font-size:14px;min-height:35px;padding:6px 15px}
+#caseLinks button[aria-pressed=true]{color:white;background:var(--ink)}
+#caseLinks button:hover{text-decoration:underline}
+#past{margin:3px 0 17px}
+#moments{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#moments button{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:3px;flex-wrap:wrap;border-radius:0;background:transparent;border-top:3px solid var(--green);color:var(--green);padding:6px 4px;font-size:13px;min-height:36px}
+#moments button[data-reason=reuse]{border-color:#9cafbb;color:#385267}
+#moments button[data-reason=missing]{border-color:#be5829;border-top-style:dashed;color:#873900}
+#moments span{font-weight:400}
+#moments strong:after{content:' +';font-weight:bold}
+#moments button[aria-expanded=true] strong:after{content:' −'}
+#moments button[aria-expanded=true],#moments button:hover{background:white}
+#archive{padding:14px 17px;background:#fff;border:1px solid var(--line);border-radius:0 0 9px 9px;font-size:15px}
+#archive ol{padding-left:24px;margin:8px 0}
+#archive a{display:inline-block;margin-top:8px}
+#archive p,#archive a,#archive li{overflow-wrap:anywhere}
+.checklist{margin:8px 0;padding-left:1.5em;font-size:15px}
+@media(max-width:630px){#moments button{flex-direction:column;align-items:flex-start;padding:5px 2px;font-size:12px}#caseLinks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}#caseLinks button{font-size:13px;padding:6px 7px}#past{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">
+    <svg width="35" height="31" viewBox="0 0 35 31" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" d="M2 7h29v19H2zM2 8l14.5 10L31 8"/>
+      <circle cx="29" cy="7" r="5" fill="#cf511e" stroke="white" stroke-width="2.4"/>
+    </svg>
+    Offer or Ask? <span>Follow-ups</span>
+  </div>
+  <nav aria-label="Local files">
+    <button id="load">Open progress</button><button id="save">Save progress</button>
+    <button id="csv" class="dark">Export CSV ↓</button>
+    <input type="file" id="inbox" accept=".json" aria-label="Open saved decisions" hidden>
+  </nav>
+</div></header>
+<main class="wrap">
+  <noscript>This local comparison needs JavaScript. The CSV in the same folder has all the rows.</noscript>
+  <div class="intro">
+    <div><p id="scope" class="eyebrow"></p>
+      <h1>Who replied?</h1>
+      <p id="totals"></p></div>
+    <div class="measure"><p id="usage"></p><p id="result" class="quiet"></p><a id="showAudit" href="#evidence">Inspect the local run ↓</a></div>
+  </div>
+  <nav id="caseLinks" aria-label="Example tasks"></nav>
+  <p class="banner" id="info" role="status"></p>
+  <div class="mobileBar"><button id="openList" class="outline">Browse messages</button><span id="position"></span></div>
+  <div class="split">
+    <aside id="rail" aria-label="Message list">
+      <div class="railTop"><h2>Messages</h2><button class="link" id="hideList">Close list</button></div>
+      <div id="filters" role="group" aria-label="Filter messages"></div>
+      <label class="sr" for="search">Find task or message</label>
+      <input type="search" id="search" placeholder="Find task or message">
+      <div id="list" aria-label="Review items" role="group"></div>
+      <p id="count" class="quiet"></p>
+    </aside>
+    <section id="workspace" aria-labelledby="focus">
+      <div class="meta"><span id="category"></span><span id="code"></span>
+        <div class="pager">
+          <button class="outline" id="prev" aria-label="Previous message">←</button>
+          <button class="outline" id="next" aria-label="Next message">→</button>
+        </div>
+      </div>
+      <div id="targets" role="group" aria-label="Tasks in this message"></div>
+      <h2 id="focus" tabindex="-1" aria-live="polite"></h2>
+      <p id="attribution" class="author" hidden></p>
+      <div id="past" hidden><div id="moments" role="group" aria-label="Inspect checks for this task"></div><div id="archive" role="region" aria-label="Historical record" hidden></div></div>
+      <div id="messages"></div>
+      <div class="interpretation">
+        <h3 id="attention"></h3><p id="interpret"></p><p class="quiet" id="carried"></p>
+      </div>
+      <details id="how"><summary>Inspect both Spark readings</summary>
+        <div id="readings"></div>
+        <p class="quiet">The arrows point to statement numbers in the original order. A reversed answer can contain a different number. A missing or conflicting answer leaves the pair on hold.</p>
+      </details>
+      <div id="judgement">
+        <div class="row"><h3>Your decision</h3><span id="chosen" class="quiet"></span></div>
+        <div id="inputs">
+          <label>How do you read the current message?<select id="effect">
+            <option value="">Choose a status</option><option value="open">Inviting work</option>
+            <option value="taken">Filled or closed</option><option value="wait">Waiting</option><option value="absent">No statement on this task</option>
+          </select></label>
+          <label>Evidence<select id="line"></select></label>
+          <button id="record" class="dark">Record</button>
+          <button id="remove" class="link">Clear</button>
+        </div>
+        <p id="answer" role="status"></p>
+      </div>
+      <details id="key" hidden><summary>Compare with the example judgment</summary>
+        <div id="example"></div>
+      </details>
+    </section>
+    <p id="empty" hidden>No matching messages. Try another filter or a shorter search.</p>
+  </div>
+  <div class="trail">
+    <div>
+      <h2>What is a follow-up?</h2>
+      <p>For the same task, a new comment link on the same thread must have a later time. The speaker label comes from the supplied record. Only the historical exercise includes notes on whether the authors match. A new comment can concern a different task. Check the source before you act.</p>
+    </div><div>
+      <h2>What stays on this device?</h2>
+      <p>The four checks use public examples. It never checks your inbox or contacts a publisher. Only opening a source takes you to GitHub. Changes live in this tab until you save them. The CSV includes every row, even when filtered.</p>
+    </div>
+  </div>
+  <details id="evidence"><summary>Run records and limitations</summary>
+    <div id="auditBody"></div>
+  </details>
+  <details id="guide"><summary>Run this on your own files</summary>
+    <p>Start once with an original local Harness delivery and a fresh folder. Give each item a stable ID. A missing task has unknown availability.</p>
+    <pre tabindex="0" aria-label="Commands">node updates/watch/watch.mjs start yesterday watch
+node updates/watch/watch.mjs plan watch current.json
+node updates/watch/watch.mjs live watch current.json
+node updates/watch/watch.mjs check watch</pre>
+    <p>Repeat the last three commands for each new list. Planning uses no model. Live mode runs the local model only on changed and added tasks. Open <code>review/index.html</code> in the latest numbered folder. To keep new choices, save progress and pass that file as the last argument to both plan and live next time.</p>
+    <p>Keep all numbered folders together and keep them private. Work with the same software version. The tool checks your files. It cannot discover a missing reply, confirm payment or authorize work.</p>
+  </details>
+</main>
+<footer class="wrap"><span>Offer or Ask? · Check 4 · Local Spark-X2.6-1.7B</span><span id="reviewed"></span></footer>
+<script type="application/json" id="report">{"version":"watch-v1","signature":"c439b8755ba1f261251433915cc69dd458a36ed68a6e3fc99ad6cbd21e88b708","watch":{"number":4,"parent":"cd8fdefbbcf91fcafa43e33e34a231364ecd7026c4103fc96aa6d64cd4b986ee","history":[{"number":1,"targets":20,"reread":20,"missing":0},{"number":2,"targets":22,"reread":12,"missing":1},{"number":3,"targets":22,"reread":0,"missing":0},{"number":4,"targets":23,"reread":4,"missing":0}],"recipeSha256":"f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc"},"origins":{"delta":{"sourceSha256":"9cf1f4c580ada0b216e78c9552b5b06292f06e5ec33f81ba8a1f7d03c1074cbf","traceSha256":"eb290d12e964a6398824d50e619d2913517683a0712fc3735dae13bc217b8570","receiptSha256":"3e084becfb5825dee05b2a6a30ad0dc75f4db328be214333a865a65a18528c74","recipeSha256":"f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc","started":"2026-12-27T10:42:01.814Z","startupMs":1328,"elapsedMs":58525,"targets":4,"calls":8},"byCheck":{"1":{"sourceSha256":"8dfb72b401dd97215b5975f5ae3db8b3bd335a6012d57c43e9480db0640d5aeb","traceSha256":"73214ab67bb078a139c1a3896767f5bb54e9a89b46c33fef698705479b1e1fad","receiptSha256":"3c9cf6c2c626b58f2361a7616eca14b244cbe1e6282aa36825ecc3bbd9073244","recipeSha256":"f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc","started":"2026-12-27T09:44:41.405Z","startupMs":1376,"elapsedMs":123915,"targets":20,"calls":40},"2":{"sourceSha256":"6d3e91f40e9747d8043b8d0720c98587bf481a7441865ad3551978ecf3376239","traceSha256":"d4f9588dea10ff4df406f8901ebc9ecea318c7dd8adc8702e2c507462c932300","receiptSha256":"848d56ec5d27fa3342d96252ca31a997d5ba3fa552dbe5fd18545fd714402214","recipeSha256":"f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc","started":"2026-12-27T09:46:54.448Z","startupMs":1134,"elapsedMs":108998,"targets":12,"calls":24},"4":{"sourceSha256":"9cf1f4c580ada0b216e78c9552b5b06292f06e5ec33f81ba8a1f7d03c1074cbf","traceSha256":"eb290d12e964a6398824d50e619d2913517683a0712fc3735dae13bc217b8570","receiptSha256":"3e084becfb5825dee05b2a6a30ad0dc75f4db328be214333a865a65a18528c74","recipeSha256":"f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc","started":"2026-12-27T10:42:01.814Z","startupMs":1328,"elapsedMs":58525,"targets":4,"calls":8}}},"earlier":[{"id":"Summit","role":"publisher","url":"https://github.com/kubernetes/community/issues/9269#issuecomment-7712310781","at":"2026-12-14T20:07:41Z","lines":["The organizers have filled the volunteer team needed for current KubeCon EU planning.","They expect further opportunities around individual events and future cycles."],"targets":[{"id":"V01","focus":"Current KubeCon EU planning volunteers"}]},{"id":"Translate","role":"publisher","url":"https://github.com/axcore/tartube/issues/799#issuecomment-5760721516","at":"2026-09-21T12:47:28Z","lines":["The maintainer removed the broken Weblate page and may rewrite the application.","They advise against starting new translation work on this release.","They still welcome existing Tartube translation contributions."],"targets":[{"id":"V02","focus":"Existing Tartube translation contributions"}]},{"id":"Desktop","role":"publisher","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4589340930","at":"2026-06-01T03:41:03Z","lines":["The author opened a tracking issue for desktop accessibility automation.","There are now separate tasks for Windows and macOS accessibility backends.","Direct coordinate control would remain available as a fallback."],"targets":[{"id":"P35","focus":"Contributor onboarding docs"},{"id":"P36","focus":"Arabic interface text"}]},{"id":"Queue","role":"other","url":"https://github.com/nick-transition/fitapp/issues/118#issuecomment-7853555815","at":"2026-12-18T21:15:17Z","lines":["A contributor asks what review is required for an automated calendar regression test.","They also ask if any such test work has a funded bounty."],"targets":[{"id":"P05","focus":"Funded documentation work"}]},{"id":"Registry","role":"other","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71#issuecomment-6095600122","at":"2026-10-10T08:17:30Z","lines":["A reader expects the pending plugin submissions to get a review.","The reader thinks the team is busy."],"targets":[{"id":"P23","focus":"Plugin registry submissions"}]},{"id":"Civic","role":"other","url":"https://github.com/hackforla/CivicTechJobs/issues/729#issuecomment-5079456900","at":"2026-07-25T17:20:45Z","lines":["A commenter expresses interest in this Developer Lead role.","They request a conversation about the position."],"targets":[{"id":"P33","focus":"Developer Lead"}]},{"id":"Tutorial","role":"other","url":"https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963035284","at":"2026-11-17T22:37:21Z","lines":["The original proposer tested a local correction related to the trie tutorial.","They are still waiting for answers on tutorial availability, funding and tool use.","They have made no payment claim."],"targets":[{"id":"P13","focus":"Trie tutorial"}]},{"id":"Threads","role":"other","url":"https://github.com/ZecHub/zec-bounties/issues/426#issuecomment-6456019959","at":"2026-10-27T23:20:48Z","lines":["The requester asks about a separate notification task if the original work is unavailable.","They have neither claimed a task nor begun implementation."],"targets":[{"id":"P17","focus":"Two-way submission review threads"}]},{"id":"Slots","role":"other","url":"https://github.com/Ayush441-python/AUREN/issues/523","at":"2026-12-01T15:30:43Z","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"targets":[{"id":"P11","focus":"API integration slots"}]},{"id":"Policy","role":"publisher","url":"https://github.com/Principled-Evolution/gopal/issues/17","at":"2026-05-14T12:24:57Z","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"targets":[{"id":"P25","focus":"Conftest adapter"}]},{"id":"Mirror","role":"publisher","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","at":"2026-09-14T21:24:21Z","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"targets":[{"id":"P28","focus":"Direct contributions to the plugin mirror"},{"id":"P29","focus":"WIT pull requests in main Pumpkin"}]},{"id":"Listing","role":"other","url":"https://github.com/IssueHunt/readme/issues/12","at":"2026-09-08T03:33:57Z","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"targets":[{"id":"P31","focus":"IssueHunt contributor submissions"}]},{"id":"Crate","role":"other","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","at":"2025-08-12T11:59:37Z","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"targets":[{"id":"P37","focus":"Future pull requests"}]},{"id":"Icons","role":"publisher","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","at":"2024-07-01T16:05:46Z","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"targets":[{"id":"P39","focus":"au-kaleidos-icons pull requests"}]},{"id":"Examples","role":"publisher","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","at":"2026-12-25T08:25:35Z","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"targets":[{"id":"P01","focus":"Kiro stdio example"},{"id":"P02","focus":"Warp stdio example"}]},{"id":"Prize","role":"publisher","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","at":"2026-12-04T06:17:05Z","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"targets":[{"id":"P10","focus":"Eighth HER Hack-Astron prize"}]},{"id":"Directory","role":"publisher","url":"https://github.com/withkarann/aifoxx/issues/595","at":"2026-12-25T07:12:58Z","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"targets":[{"id":"P03","focus":"New submissions"},{"id":"P04","focus":"Existing tool submissions"}]},{"id":"Editor","role":"publisher","url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","at":"2026-10-27T14:18:22Z","lines":["NX Studio Code is an open source editor.","The author seeks help testing the editor and checking compatibility.","Please suggest a specific improvement in the issue for discussion."],"targets":[{"id":"P19","focus":"Editor compatibility"}]}],"later":[{"id":"Summit","role":"publisher","url":"https://github.com/kubernetes/community/issues/9269#issuecomment-7712310781","at":"2026-12-14T20:07:41Z","lines":["The organizers have filled the volunteer team needed for current KubeCon EU planning.","They expect further opportunities around individual events and future cycles."],"targets":[{"id":"V01","focus":"Current KubeCon EU planning volunteers"}]},{"id":"Translate","role":"publisher","url":"https://github.com/axcore/tartube/issues/799#issuecomment-5760721516","at":"2026-09-21T12:47:28Z","lines":["The maintainer removed the broken Weblate page and may rewrite the application.","They advise against starting new translation work on this release.","They still welcome existing Tartube translation contributions."],"targets":[{"id":"V02","focus":"Existing Tartube translation contributions"}]},{"id":"Desktop","role":"publisher","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4848311271","at":"2026-06-30T22:09:17Z","lines":["The project author asks the contributor bot to credit a participant.","The requested credit is for an idea."],"targets":[{"id":"P35","focus":"Contributor onboarding docs"},{"id":"P36","focus":"Arabic interface text"}]},{"id":"Queue","role":"other","url":"https://github.com/nick-transition/fitapp/issues/118#issuecomment-7853555815","at":"2026-12-18T21:15:17Z","lines":["A contributor asks what review is required for an automated calendar regression test.","They also ask if any such test work has a funded bounty."],"targets":[{"id":"P05","focus":"Funded documentation work"}]},{"id":"Registry","role":"other","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71#issuecomment-6095600122","at":"2026-10-10T08:17:30Z","lines":["A reader expects the pending plugin submissions to get a review.","The reader thinks the team is busy."],"targets":[{"id":"P23","focus":"Plugin registry submissions"}]},{"id":"Civic","role":"other","url":"https://github.com/hackforla/CivicTechJobs/issues/729#issuecomment-5079456900","at":"2026-07-25T17:20:45Z","lines":["A commenter expresses interest in this Developer Lead role.","They request a conversation about the position."],"targets":[{"id":"P33","focus":"Developer Lead"}]},{"id":"Tutorial","role":"other","url":"https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963064047","at":"2026-11-17T22:38:46Z","lines":["Another commenter is interested in the tutorial bounty.","The commenter asks how the payout would be made."],"targets":[{"id":"P13","focus":"Trie tutorial"}]},{"id":"Threads","role":"other","url":"https://github.com/ZecHub/zec-bounties/issues/426#issuecomment-6456019959","at":"2026-10-27T23:20:48Z","lines":["The requester asks about a separate notification task if the original work is unavailable.","They have neither claimed a task nor begun implementation."],"targets":[{"id":"P17","focus":"Two-way submission review threads"}]},{"id":"Slots","role":"other","url":"https://github.com/Ayush441-python/AUREN/issues/523","at":"2026-12-01T15:30:43Z","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"targets":[{"id":"P11","focus":"API integration slots"}]},{"id":"Policy","role":"publisher","url":"https://github.com/Principled-Evolution/gopal/issues/17","at":"2026-05-14T12:24:57Z","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"targets":[{"id":"P25","focus":"Conftest adapter"}]},{"id":"Mirror","role":"publisher","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","at":"2026-09-14T21:24:21Z","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"targets":[{"id":"P28","focus":"Direct contributions to the plugin mirror"},{"id":"P29","focus":"WIT pull requests in main Pumpkin"}]},{"id":"Listing","role":"other","url":"https://github.com/IssueHunt/readme/issues/12","at":"2026-09-08T03:33:57Z","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"targets":[{"id":"P31","focus":"IssueHunt contributor submissions"}]},{"id":"Crate","role":"other","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","at":"2025-08-12T11:59:37Z","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"targets":[{"id":"P37","focus":"Future pull requests"}]},{"id":"Icons","role":"publisher","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","at":"2024-07-01T16:05:46Z","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"targets":[{"id":"P39","focus":"au-kaleidos-icons pull requests"}]},{"id":"Examples","role":"publisher","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","at":"2026-12-25T08:25:35Z","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"targets":[{"id":"P01","focus":"Kiro stdio example"},{"id":"P02","focus":"Warp stdio example"}]},{"id":"Prize","role":"publisher","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","at":"2026-12-04T06:17:05Z","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"targets":[{"id":"P10","focus":"Eighth HER Hack-Astron prize"}]},{"id":"Directory","role":"publisher","url":"https://github.com/withkarann/aifoxx/issues/595","at":"2026-12-25T07:12:58Z","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"targets":[{"id":"P03","focus":"New submissions"},{"id":"P04","focus":"Existing tool submissions"}]},{"id":"Editor","role":"publisher","url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","at":"2026-10-27T14:18:22Z","lines":["NX Studio Code is an open source editor.","The author seeks help testing the editor and checking compatibility.","Please suggest a specific improvement in the issue for discussion."],"targets":[{"id":"P19","focus":"Editor compatibility"}]},{"id":"Window","role":"publisher","url":"https://github.com/Claws02/electromechanical-hackathon-2026/issues/6","at":"2026-08-22T22:12:08Z","lines":["Entries for the 24-hour hackathon closed on August 22.","Later commits may remain in the repository but will not count.","The judges are to post their scores in comments."],"targets":[{"id":"P32","focus":"Hackathon entries"}]}],"rows":[{"id":"V01","kind":"same","fields":[],"origin":"earlier","before":{"id":"V01","group":"Summit","focus":"Current KubeCon EU planning volunteers","route":"recipient","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",4035],["taken 2","taken",1,"stop",1906]],"state":"kept","flags":[],"readAt":2},"after":{"id":"V01","group":"Summit","focus":"Current KubeCon EU planning volunteers","route":"recipient","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",4035],["taken 2","taken",1,"stop",1906]],"state":"kept","flags":[],"readAt":2},"prior":null,"carried":null},{"id":"V02","kind":"same","fields":[],"origin":"earlier","before":{"id":"V02","group":"Translate","focus":"Existing Tartube translation contributions","route":"recheck","effect":"open","line":3,"readings":[["open 3","open",3,"stop",5642],["open 1","open",3,"stop",4826]],"state":"kept","flags":[],"readAt":2},"after":{"id":"V02","group":"Translate","focus":"Existing Tartube translation contributions","route":"recheck","effect":"open","line":3,"readings":[["open 3","open",3,"stop",5642],["open 1","open",3,"stop",4826]],"state":"kept","flags":[],"readAt":2},"prior":null,"carried":null},{"id":"P35","kind":"publisher","fields":["at","url","lines"],"origin":"delta","before":{"id":"P35","group":"Desktop","focus":"Contributor onboarding docs","route":"unmentioned","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",831],["absent 0","absent",0,"stop",1642]],"state":"kept","flags":[],"readAt":2},"after":{"id":"P35","group":"Desktop","focus":"Contributor onboarding docs","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"length",12164],[null,null,null,"length",12141]],"state":"held","flags":[],"readAt":4},"prior":["absent",0],"carried":null,"decidedAt":2},{"id":"P36","kind":"publisher","fields":["at","url","lines"],"origin":"delta","before":{"id":"P36","group":"Desktop","focus":"Arabic interface text","route":"unmentioned","effect":"absent","line":0,"readings":[["absent 0","absent",0,"stop",750],["absent 0","absent",0,"stop",3021]],"state":"kept","flags":[],"readAt":2},"after":{"id":"P36","group":"Desktop","focus":"Arabic interface text","route":"invalid","effect":null,"line":null,"readings":[["absent 0","absent",0,"stop",9794],[null,null,null,"length",12072]],"state":"held","flags":[],"readAt":4},"prior":["absent",0],"carried":null,"decidedAt":2},{"id":"P05","kind":"same","fields":[],"origin":"earlier","before":{"id":"P05","group":"Queue","focus":"Funded documentation work","route":"writer","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",5773],["wait 1","wait",2,"stop",10101]],"state":"kept","flags":[],"readAt":2},"after":{"id":"P05","group":"Queue","focus":"Funded documentation work","route":"writer","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",5773],["wait 1","wait",2,"stop",10101]],"state":"kept","flags":[],"readAt":2},"prior":null,"carried":null},{"id":"P23","kind":"same","fields":[],"origin":"earlier","before":{"id":"P23","group":"Registry","focus":"Plugin registry submissions","route":"writer","effect":"wait","line":1,"readings":[["wait 1","wait",1,"stop",1268],["wait 2","wait",1,"stop",1567]],"state":"kept","flags":[],"readAt":2},"after":{"id":"P23","group":"Registry","focus":"Plugin registry submissions","route":"writer","effect":"wait","line":1,"readings":[["wait 1","wait",1,"stop",1268],["wait 2","wait",1,"stop",1567]],"state":"kept","flags":[],"readAt":2},"prior":null,"carried":null},{"id":"P33","kind":"same","fields":[],"origin":"earlier","before":{"id":"P33","group":"Civic","focus":"Developer Lead","route":"writer","effect":"open","line":1,"readings":[["open 1","open",1,"stop",2239],["open 2","open",1,"stop",713]],"state":"kept","flags":[],"readAt":2},"after":{"id":"P33","group":"Civic","focus":"Developer Lead","route":"writer","effect":"open","line":1,"readings":[["open 1","open",1,"stop",2239],["open 2","open",1,"stop",713]],"state":"kept","flags":[],"readAt":2},"prior":["wait",2],"carried":["wait",2],"decidedAt":2},{"id":"P13","kind":"participant","fields":["at","url","lines"],"origin":"delta","before":{"id":"P13","group":"Tutorial","focus":"Trie tutorial","route":"disagree","effect":null,"line":null,"readings":[["wait 2","wait",2,"stop",11418],["taken 3","taken",1,"stop",9649]],"state":"held","flags":[],"readAt":2},"after":{"id":"P13","group":"Tutorial","focus":"Trie tutorial","route":"writer","effect":"open","line":1,"readings":[["open 1","open",1,"stop",2067],["open 2","open",1,"stop",2455]],"state":"kept","flags":[],"readAt":4},"prior":["wait",2],"carried":null,"decidedAt":2},{"id":"P17","kind":"same","fields":[],"origin":"earlier","before":{"id":"P17","group":"Threads","focus":"Two-way submission review threads","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"length",12244],[null,null,null,"length",12184]],"state":"held","flags":[],"readAt":2},"after":{"id":"P17","group":"Threads","focus":"Two-way submission review threads","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"length",12244],[null,null,null,"length",12184]],"state":"held","flags":[],"readAt":2},"prior":null,"carried":null},{"id":"P11","kind":"same","fields":[],"origin":"earlier","before":{"id":"P11","group":"Slots","focus":"API integration slots","route":"writer","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",2740],["wait 1","wait",3,"stop",8038]],"state":"kept","flags":[],"readAt":1},"after":{"id":"P11","group":"Slots","focus":"API integration slots","route":"writer","effect":"wait","line":3,"readings":[["wait 3","wait",3,"stop",2740],["wait 1","wait",3,"stop",8038]],"state":"kept","flags":[],"readAt":1},"prior":["wait",3],"carried":["wait",3],"decidedAt":1},{"id":"P25","kind":"same","fields":[],"origin":"earlier","before":{"id":"P25","group":"Policy","focus":"Conftest adapter","route":"recheck","effect":"open","line":1,"readings":[["open 1","open",1,"stop",1490],["open 3","open",1,"stop",1919]],"state":"kept","flags":[],"readAt":1},"after":{"id":"P25","group":"Policy","focus":"Conftest adapter","route":"recheck","effect":"open","line":1,"readings":[["open 1","open",1,"stop",1490],["open 3","open",1,"stop",1919]],"state":"kept","flags":[],"readAt":1},"prior":["open",1],"carried":["open",1],"decidedAt":1},{"id":"P28","kind":"same","fields":[],"origin":"earlier","before":{"id":"P28","group":"Mirror","focus":"Direct contributions to the plugin mirror","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",1395],["taken 3","taken",1,"stop",1729]],"state":"held","flags":[],"readAt":1},"after":{"id":"P28","group":"Mirror","focus":"Direct contributions to the plugin mirror","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",1395],["taken 3","taken",1,"stop",1729]],"state":"held","flags":[],"readAt":1},"prior":["taken",1],"carried":["taken",1],"decidedAt":1},{"id":"P29","kind":"same","fields":[],"origin":"earlier","before":{"id":"P29","group":"Mirror","focus":"WIT pull requests in main Pumpkin","route":"recheck","effect":"open","line":2,"readings":[["open 2","open",2,"stop",971],["open 2","open",2,"stop",1003]],"state":"kept","flags":[],"readAt":1},"after":{"id":"P29","group":"Mirror","focus":"WIT pull requests in main Pumpkin","route":"recheck","effect":"open","line":2,"readings":[["open 2","open",2,"stop",971],["open 2","open",2,"stop",1003]],"state":"kept","flags":[],"readAt":1},"prior":["open",2],"carried":["open",2],"decidedAt":1},{"id":"P31","kind":"same","fields":[],"origin":"earlier","before":{"id":"P31","group":"Listing","focus":"IssueHunt contributor submissions","route":"writer","effect":"open","line":1,"readings":[["open 1","open",1,"stop",5492],["open 3","open",1,"stop",1194]],"state":"kept","flags":[],"readAt":1},"after":{"id":"P31","group":"Listing","focus":"IssueHunt contributor submissions","route":"writer","effect":"open","line":1,"readings":[["open 1","open",1,"stop",5492],["open 3","open",1,"stop",1194]],"state":"kept","flags":[],"readAt":1},"prior":["wait",1],"carried":["wait",1],"decidedAt":1},{"id":"P37","kind":"same","fields":[],"origin":"earlier","before":{"id":"P37","group":"Crate","focus":"Future pull requests","route":"invalid","effect":null,"line":null,"readings":[["wait 3","wait",3,"stop",1361],[null,null,null,"length",12200]],"state":"held","flags":[],"readAt":1},"after":{"id":"P37","group":"Crate","focus":"Future pull requests","route":"invalid","effect":null,"line":null,"readings":[["wait 3","wait",3,"stop",1361],[null,null,null,"length",12200]],"state":"held","flags":[],"readAt":1},"prior":["wait",3],"carried":["wait",3],"decidedAt":1},{"id":"P39","kind":"same","fields":[],"origin":"earlier","before":{"id":"P39","group":"Icons","focus":"au-kaleidos-icons pull requests","route":"recipient","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",1758],["taken 2","taken",2,"stop",1713]],"state":"kept","flags":[],"readAt":1},"after":{"id":"P39","group":"Icons","focus":"au-kaleidos-icons pull requests","route":"recipient","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",1758],["taken 2","taken",2,"stop",1713]],"state":"kept","flags":[],"readAt":1},"prior":["taken",2],"carried":["taken",2],"decidedAt":1},{"id":"P01","kind":"same","fields":[],"origin":"earlier","before":{"id":"P01","group":"Examples","focus":"Kiro stdio example","route":"recipient","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",1160],["taken 3","taken",1,"stop",2574]],"state":"kept","flags":[],"readAt":1},"after":{"id":"P01","group":"Examples","focus":"Kiro stdio example","route":"recipient","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",1160],["taken 3","taken",1,"stop",2574]],"state":"kept","flags":[],"readAt":1},"prior":["taken",1],"carried":["taken",1],"decidedAt":1},{"id":"P02","kind":"same","fields":[],"origin":"earlier","before":{"id":"P02","group":"Examples","focus":"Warp stdio example","route":"recipient","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",1748],["taken 2","taken",2,"stop",867]],"state":"kept","flags":[],"readAt":1},"after":{"id":"P02","group":"Examples","focus":"Warp stdio example","route":"recipient","effect":"taken","line":2,"readings":[["taken 2","taken",2,"stop",1748],["taken 2","taken",2,"stop",867]],"state":"kept","flags":[],"readAt":1},"prior":["taken",2],"carried":["taken",2],"decidedAt":1},{"id":"P10","kind":"same","fields":[],"origin":"earlier","before":{"id":"P10","group":"Prize","focus":"Eighth HER Hack-Astron prize","route":"recipient","effect":"taken","line":3,"readings":[["taken 3","taken",3,"stop",5167],["taken 1","taken",3,"stop",11029]],"state":"kept","flags":[],"readAt":1},"after":{"id":"P10","group":"Prize","focus":"Eighth HER Hack-Astron prize","route":"recipient","effect":"taken","line":3,"readings":[["taken 3","taken",3,"stop",5167],["taken 1","taken",3,"stop",11029]],"state":"kept","flags":[],"readAt":1},"prior":["taken",3],"carried":["taken",3],"decidedAt":1},{"id":"P03","kind":"same","fields":[],"origin":"earlier","before":{"id":"P03","group":"Directory","focus":"New submissions","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",4652],["taken 1","taken",3,"stop",7879]],"state":"held","flags":[],"readAt":2},"after":{"id":"P03","group":"Directory","focus":"New submissions","route":"invalid","effect":null,"line":null,"readings":[[null,null,null,"stop",4652],["taken 1","taken",3,"stop",7879]],"state":"held","flags":[],"readAt":2},"prior":null,"carried":null},{"id":"P04","kind":"same","fields":[],"origin":"earlier","before":{"id":"P04","group":"Directory","focus":"Existing tool submissions","route":"pending","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1394],["wait 2","wait",2,"stop",1410]],"state":"kept","flags":[],"readAt":2},"after":{"id":"P04","group":"Directory","focus":"Existing tool submissions","route":"pending","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1394],["wait 2","wait",2,"stop",1410]],"state":"kept","flags":[],"readAt":2},"prior":null,"carried":null},{"id":"P19","kind":"same","fields":[],"origin":"earlier","before":{"id":"P19","group":"Editor","focus":"Editor compatibility","route":"pending","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1796],["wait 2","wait",2,"stop",922]],"state":"kept","flags":[],"readAt":2},"after":{"id":"P19","group":"Editor","focus":"Editor compatibility","route":"pending","effect":"wait","line":2,"readings":[["wait 2","wait",2,"stop",1796],["wait 2","wait",2,"stop",922]],"state":"kept","flags":[],"readAt":2},"prior":null,"carried":null},{"id":"P32","kind":"added","fields":[],"origin":"delta","before":null,"after":{"id":"P32","group":"Window","focus":"Hackathon entries","route":"recipient","effect":"taken","line":1,"readings":[["taken 1","taken",1,"stop",4174],["taken 3","taken",1,"stop",2328]],"state":"kept","flags":[],"readAt":4},"prior":null,"carried":null,"returnedFrom":1}],"reasons":{"named":"Both reads said absent, but the exact item appears in a statement.","sibling":"The citation names a different item. None of the words that distinguish this one appear.","invitation":"The citation invites work. Both reads said to wait.","closure":"The citation includes wording that may close the opportunity."},"study":{"references":{"earlier":{"V01":["taken",1],"V02":["open",3],"P35":["absent",0],"P36":["absent",0],"P05":["absent",0],"P23":["wait",1],"P33":["wait",2],"P13":["wait",2],"P17":["absent",0],"P11":["wait",3],"P25":["open",1],"P28":["taken",1],"P29":["open",2],"P31":["wait",1],"P37":["wait",3],"P39":["taken",2],"P01":["taken",1],"P02":["taken",2],"P10":["taken",3],"P03":["taken",3],"P04":["wait",2],"P19":["open",2]},"later":{"V01":["taken",1],"V02":["open",3],"P35":["absent",0],"P36":["absent",0],"P05":["absent",0],"P23":["wait",1],"P33":["wait",2],"P13":["wait",2],"P17":["absent",0],"P11":["wait",3],"P25":["open",1],"P28":["taken",1],"P29":["open",2],"P31":["wait",1],"P37":["wait",3],"P39":["taken",2],"P01":["taken",1],"P02":["taken",2],"P10":["taken",3],"P03":["taken",3],"P04":["wait",2],"P19":["open",2],"P32":["taken",1]}},"notes":{"Desktop":{"samePoster":true,"role":"publisher","note":"The project author requests credit for an idea. Neither of the two volunteer tasks is discussed."},"Tutorial":{"samePoster":false,"role":"other","note":"A different participant asks how a payout would work. The new comment does not offer or award the task."}},"trail":[{"number":1,"items":[{"id":"V01","at":"2026-11-19T01:02:14Z","url":"https://github.com/kubernetes/community/issues/9269","lines":["The team seeks volunteers to plan the current KubeCon EU contributor activities.","One shadow role needs an in-person volunteer in Barcelona.","A communications lead can participate remotely."],"role":"publisher","effect":"open","line":1,"readAt":1,"choice":["open",1]},{"id":"V02","at":"2026-08-12T03:29:55Z","url":"https://github.com/axcore/tartube/issues/799","lines":["The translation site did not show any projects to a visitor.","Does Tartube still accept translation contributions?"],"role":"other","effect":"open","line":2,"readAt":1,"choice":["wait",2]},{"id":"P35","at":"2026-06-01T02:27:16Z","url":"https://github.com/hbx12/aura-work/issues/16","lines":["Checks currently pass for Windows, macOS and Ubuntu.","Aura Work lists contributor onboarding docs as a starter task seeking help.","Beginners can also help review and improve the Arabic interface text."],"role":"publisher","effect":"open","line":2,"readAt":1,"choice":["open",2]},{"id":"P36","at":"2026-06-01T02:27:16Z","url":"https://github.com/hbx12/aura-work/issues/16","lines":["Checks currently pass for Windows, macOS and Ubuntu.","Aura Work lists contributor onboarding docs as a starter task seeking help.","Beginners can also help review and improve the Arabic interface text."],"role":"publisher","effect":"open","line":3,"readAt":1,"choice":["open",3]},{"id":"P05","at":"2026-12-12T11:48:49Z","url":"https://github.com/nick-transition/fitapp/issues/118","lines":["The contributor found no entries in the open bounty queue.","Is there any funded documentation work that a new contributor could propose?","They want the scope, acceptance criteria and amount confirmed before starting."],"role":"other","effect":"open","line":2,"readAt":1,"choice":["wait",2]},{"id":"P23","at":"2026-10-04T07:06:08Z","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71","lines":["The writer has seen no review on two existing pull requests.","They ask whether the plugin registry still accepts community submissions.","The question concerns the process rather than pitching either pull request again."],"role":"other","effect":"open","line":2,"readAt":1,"choice":["wait",2]},{"id":"P33","at":"2026-02-25T02:20:56Z","url":"https://github.com/hackforla/CivicTechJobs/issues/729","lines":["The team can adjust duties to match availability. Meetings happen weekly.","Civic Tech Jobs is recruiting a volunteer Developer Lead with a strong back-end background.","Allow six hours a week over twelve to twenty-four months."],"role":"publisher","effect":"open","line":2,"readAt":1,"choice":["open",2]},{"id":"P13","at":"2026-11-17T22:25:35Z","url":"https://github.com/bad-antics/lateralus-lang/issues/180","lines":["A contributor asks whether the proposed trie tutorial is available and funded at the advertised $25.","The proposed package would include a runnable example and checks for expected output.","Nothing has been delivered or paid."],"role":"other","effect":null,"line":null,"readAt":1,"choice":["wait",1]},{"id":"P17","at":"2026-10-17T22:53:44Z","url":"https://github.com/ZecHub/zec-bounties/issues/426","lines":["PR 301 was closed without a merge.","PR 305 added a general chat for the bounty.","Could a new contributor take over the two-way submission review threads task? The writer wants confirmation of its remaining scope."],"role":"other","effect":null,"line":null,"readAt":1,"choice":["wait",3]},{"id":"P11","at":"2026-12-01T15:30:43Z","url":"https://github.com/Ayush441-python/AUREN/issues/523","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"role":"other","effect":"wait","line":3,"readAt":1,"choice":["wait",3]},{"id":"P25","at":"2026-05-14T12:24:57Z","url":"https://github.com/Principled-Evolution/gopal/issues/17","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"role":"publisher","effect":"open","line":1,"readAt":1,"choice":["open",1]},{"id":"P28","at":"2026-09-14T21:24:21Z","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"role":"publisher","effect":null,"line":null,"readAt":1,"choice":["taken",1]},{"id":"P29","at":"2026-09-14T21:24:21Z","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"role":"publisher","effect":"open","line":2,"readAt":1,"choice":["open",2]},{"id":"P31","at":"2026-09-08T03:33:57Z","url":"https://github.com/IssueHunt/readme/issues/12","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"role":"other","effect":"open","line":1,"readAt":1,"choice":["wait",1]},{"id":"P37","at":"2025-08-12T11:59:37Z","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"role":"other","effect":null,"line":null,"readAt":1,"choice":["wait",3]},{"id":"P39","at":"2024-07-01T16:05:46Z","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"role":"publisher","effect":"taken","line":2,"readAt":1,"choice":["taken",2]},{"id":"P01","at":"2026-12-25T08:25:35Z","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"role":"publisher","effect":"taken","line":1,"readAt":1,"choice":["taken",1]},{"id":"P02","at":"2026-12-25T08:25:35Z","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"role":"publisher","effect":"taken","line":2,"readAt":1,"choice":["taken",2]},{"id":"P10","at":"2026-12-04T06:17:05Z","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"role":"publisher","effect":"taken","line":3,"readAt":1,"choice":["taken",3]},{"id":"P32","at":"2026-08-22T22:12:08Z","url":"https://github.com/Claws02/electromechanical-hackathon-2026/issues/6","lines":["Entries for the 24-hour hackathon closed on August 22.","Later commits may remain in the repository but will not count.","The judges are to post their scores in comments."],"role":"publisher","effect":"taken","line":1,"readAt":1,"choice":["taken",1]}]},{"number":2,"items":[{"id":"V01","at":"2026-12-14T20:07:41Z","url":"https://github.com/kubernetes/community/issues/9269#issuecomment-7712310781","lines":["The organizers have filled the volunteer team needed for current KubeCon EU planning.","They expect further opportunities around individual events and future cycles."],"role":"publisher","effect":"taken","line":1,"readAt":2,"choice":null},{"id":"V02","at":"2026-09-21T12:47:28Z","url":"https://github.com/axcore/tartube/issues/799#issuecomment-5760721516","lines":["The maintainer removed the broken Weblate page and may rewrite the application.","They advise against starting new translation work on this release.","They still welcome existing Tartube translation contributions."],"role":"publisher","effect":"open","line":3,"readAt":2,"choice":null},{"id":"P35","at":"2026-06-01T03:41:03Z","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4589340930","lines":["The author opened a tracking issue for desktop accessibility automation.","There are now separate tasks for Windows and macOS accessibility backends.","Direct coordinate control would remain available as a fallback."],"role":"publisher","effect":"absent","line":0,"readAt":2,"choice":["absent",0]},{"id":"P36","at":"2026-06-01T03:41:03Z","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4589340930","lines":["The author opened a tracking issue for desktop accessibility automation.","There are now separate tasks for Windows and macOS accessibility backends.","Direct coordinate control would remain available as a fallback."],"role":"publisher","effect":"absent","line":0,"readAt":2,"choice":["absent",0]},{"id":"P05","at":"2026-12-18T21:15:17Z","url":"https://github.com/nick-transition/fitapp/issues/118#issuecomment-7853555815","lines":["A contributor asks what review is required for an automated calendar regression test.","They also ask if any such test work has a funded bounty."],"role":"other","effect":"wait","line":2,"readAt":2,"choice":null},{"id":"P23","at":"2026-10-10T08:17:30Z","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71#issuecomment-6095600122","lines":["A reader expects the pending plugin submissions to get a review.","The reader thinks the team is busy."],"role":"other","effect":"wait","line":1,"readAt":2,"choice":null},{"id":"P33","at":"2026-07-25T17:20:45Z","url":"https://github.com/hackforla/CivicTechJobs/issues/729#issuecomment-5079456900","lines":["A commenter expresses interest in this Developer Lead role.","They request a conversation about the position."],"role":"other","effect":"open","line":1,"readAt":2,"choice":["wait",2]},{"id":"P13","at":"2026-11-17T22:37:21Z","url":"https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963035284","lines":["The original proposer tested a local correction related to the trie tutorial.","They are still waiting for answers on tutorial availability, funding and tool use.","They have made no payment claim."],"role":"other","effect":null,"line":null,"readAt":2,"choice":["wait",2]},{"id":"P17","at":"2026-10-27T23:20:48Z","url":"https://github.com/ZecHub/zec-bounties/issues/426#issuecomment-6456019959","lines":["The requester asks about a separate notification task if the original work is unavailable.","They have neither claimed a task nor begun implementation."],"role":"other","effect":null,"line":null,"readAt":2,"choice":null},{"id":"P11","at":"2026-12-01T15:30:43Z","url":"https://github.com/Ayush441-python/AUREN/issues/523","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"role":"other","effect":"wait","line":3,"readAt":1,"choice":["wait",3]},{"id":"P25","at":"2026-05-14T12:24:57Z","url":"https://github.com/Principled-Evolution/gopal/issues/17","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"role":"publisher","effect":"open","line":1,"readAt":1,"choice":["open",1]},{"id":"P28","at":"2026-09-14T21:24:21Z","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"role":"publisher","effect":null,"line":null,"readAt":1,"choice":["taken",1]},{"id":"P29","at":"2026-09-14T21:24:21Z","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"role":"publisher","effect":"open","line":2,"readAt":1,"choice":["open",2]},{"id":"P31","at":"2026-09-08T03:33:57Z","url":"https://github.com/IssueHunt/readme/issues/12","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"role":"other","effect":"open","line":1,"readAt":1,"choice":["wait",1]},{"id":"P37","at":"2025-08-12T11:59:37Z","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"role":"other","effect":null,"line":null,"readAt":1,"choice":["wait",3]},{"id":"P39","at":"2024-07-01T16:05:46Z","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"role":"publisher","effect":"taken","line":2,"readAt":1,"choice":["taken",2]},{"id":"P01","at":"2026-12-25T08:25:35Z","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"role":"publisher","effect":"taken","line":1,"readAt":1,"choice":["taken",1]},{"id":"P02","at":"2026-12-25T08:25:35Z","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"role":"publisher","effect":"taken","line":2,"readAt":1,"choice":["taken",2]},{"id":"P10","at":"2026-12-04T06:17:05Z","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"role":"publisher","effect":"taken","line":3,"readAt":1,"choice":["taken",3]},{"id":"P03","at":"2026-12-25T07:12:58Z","url":"https://github.com/withkarann/aifoxx/issues/595","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"role":"publisher","effect":null,"line":null,"readAt":2,"choice":null},{"id":"P04","at":"2026-12-25T07:12:58Z","url":"https://github.com/withkarann/aifoxx/issues/595","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"role":"publisher","effect":"wait","line":2,"readAt":2,"choice":null},{"id":"P19","at":"2026-10-27T14:18:22Z","url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","lines":["NX Studio Code is an open source editor.","The author seeks help testing the editor and checking compatibility.","Please suggest a specific improvement in the issue for discussion."],"role":"publisher","effect":"wait","line":2,"readAt":2,"choice":null}]},{"number":3,"items":[{"id":"V01","at":"2026-12-14T20:07:41Z","url":"https://github.com/kubernetes/community/issues/9269#issuecomment-7712310781","lines":["The organizers have filled the volunteer team needed for current KubeCon EU planning.","They expect further opportunities around individual events and future cycles."],"role":"publisher","effect":"taken","line":1,"readAt":2,"choice":null},{"id":"V02","at":"2026-09-21T12:47:28Z","url":"https://github.com/axcore/tartube/issues/799#issuecomment-5760721516","lines":["The maintainer removed the broken Weblate page and may rewrite the application.","They advise against starting new translation work on this release.","They still welcome existing Tartube translation contributions."],"role":"publisher","effect":"open","line":3,"readAt":2,"choice":null},{"id":"P35","at":"2026-06-01T03:41:03Z","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4589340930","lines":["The author opened a tracking issue for desktop accessibility automation.","There are now separate tasks for Windows and macOS accessibility backends.","Direct coordinate control would remain available as a fallback."],"role":"publisher","effect":"absent","line":0,"readAt":2,"choice":["absent",0]},{"id":"P36","at":"2026-06-01T03:41:03Z","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4589340930","lines":["The author opened a tracking issue for desktop accessibility automation.","There are now separate tasks for Windows and macOS accessibility backends.","Direct coordinate control would remain available as a fallback."],"role":"publisher","effect":"absent","line":0,"readAt":2,"choice":["absent",0]},{"id":"P05","at":"2026-12-18T21:15:17Z","url":"https://github.com/nick-transition/fitapp/issues/118#issuecomment-7853555815","lines":["A contributor asks what review is required for an automated calendar regression test.","They also ask if any such test work has a funded bounty."],"role":"other","effect":"wait","line":2,"readAt":2,"choice":null},{"id":"P23","at":"2026-10-10T08:17:30Z","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71#issuecomment-6095600122","lines":["A reader expects the pending plugin submissions to get a review.","The reader thinks the team is busy."],"role":"other","effect":"wait","line":1,"readAt":2,"choice":null},{"id":"P33","at":"2026-07-25T17:20:45Z","url":"https://github.com/hackforla/CivicTechJobs/issues/729#issuecomment-5079456900","lines":["A commenter expresses interest in this Developer Lead role.","They request a conversation about the position."],"role":"other","effect":"open","line":1,"readAt":2,"choice":["wait",2]},{"id":"P13","at":"2026-11-17T22:37:21Z","url":"https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963035284","lines":["The original proposer tested a local correction related to the trie tutorial.","They are still waiting for answers on tutorial availability, funding and tool use.","They have made no payment claim."],"role":"other","effect":null,"line":null,"readAt":2,"choice":["wait",2]},{"id":"P17","at":"2026-10-27T23:20:48Z","url":"https://github.com/ZecHub/zec-bounties/issues/426#issuecomment-6456019959","lines":["The requester asks about a separate notification task if the original work is unavailable.","They have neither claimed a task nor begun implementation."],"role":"other","effect":null,"line":null,"readAt":2,"choice":null},{"id":"P11","at":"2026-12-01T15:30:43Z","url":"https://github.com/Ayush441-python/AUREN/issues/523","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"role":"other","effect":"wait","line":3,"readAt":1,"choice":["wait",3]},{"id":"P25","at":"2026-05-14T12:24:57Z","url":"https://github.com/Principled-Evolution/gopal/issues/17","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"role":"publisher","effect":"open","line":1,"readAt":1,"choice":["open",1]},{"id":"P28","at":"2026-09-14T21:24:21Z","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"role":"publisher","effect":null,"line":null,"readAt":1,"choice":["taken",1]},{"id":"P29","at":"2026-09-14T21:24:21Z","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"role":"publisher","effect":"open","line":2,"readAt":1,"choice":["open",2]},{"id":"P31","at":"2026-09-08T03:33:57Z","url":"https://github.com/IssueHunt/readme/issues/12","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"role":"other","effect":"open","line":1,"readAt":1,"choice":["wait",1]},{"id":"P37","at":"2025-08-12T11:59:37Z","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"role":"other","effect":null,"line":null,"readAt":1,"choice":["wait",3]},{"id":"P39","at":"2024-07-01T16:05:46Z","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"role":"publisher","effect":"taken","line":2,"readAt":1,"choice":["taken",2]},{"id":"P01","at":"2026-12-25T08:25:35Z","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"role":"publisher","effect":"taken","line":1,"readAt":1,"choice":["taken",1]},{"id":"P02","at":"2026-12-25T08:25:35Z","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"role":"publisher","effect":"taken","line":2,"readAt":1,"choice":["taken",2]},{"id":"P10","at":"2026-12-04T06:17:05Z","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"role":"publisher","effect":"taken","line":3,"readAt":1,"choice":["taken",3]},{"id":"P03","at":"2026-12-25T07:12:58Z","url":"https://github.com/withkarann/aifoxx/issues/595","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"role":"publisher","effect":null,"line":null,"readAt":2,"choice":null},{"id":"P04","at":"2026-12-25T07:12:58Z","url":"https://github.com/withkarann/aifoxx/issues/595","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"role":"publisher","effect":"wait","line":2,"readAt":2,"choice":null},{"id":"P19","at":"2026-10-27T14:18:22Z","url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","lines":["NX Studio Code is an open source editor.","The author seeks help testing the editor and checking compatibility.","Please suggest a specific improvement in the issue for discussion."],"role":"publisher","effect":"wait","line":2,"readAt":2,"choice":null}]},{"number":4,"items":[{"id":"V01","at":"2026-12-14T20:07:41Z","url":"https://github.com/kubernetes/community/issues/9269#issuecomment-7712310781","lines":["The organizers have filled the volunteer team needed for current KubeCon EU planning.","They expect further opportunities around individual events and future cycles."],"role":"publisher","effect":"taken","line":1,"readAt":2,"choice":null},{"id":"V02","at":"2026-09-21T12:47:28Z","url":"https://github.com/axcore/tartube/issues/799#issuecomment-5760721516","lines":["The maintainer removed the broken Weblate page and may rewrite the application.","They advise against starting new translation work on this release.","They still welcome existing Tartube translation contributions."],"role":"publisher","effect":"open","line":3,"readAt":2,"choice":null},{"id":"P35","at":"2026-06-30T22:09:17Z","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4848311271","lines":["The project author asks the contributor bot to credit a participant.","The requested credit is for an idea."],"role":"publisher","effect":null,"line":null,"readAt":4,"choice":null},{"id":"P36","at":"2026-06-30T22:09:17Z","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4848311271","lines":["The project author asks the contributor bot to credit a participant.","The requested credit is for an idea."],"role":"publisher","effect":null,"line":null,"readAt":4,"choice":null},{"id":"P05","at":"2026-12-18T21:15:17Z","url":"https://github.com/nick-transition/fitapp/issues/118#issuecomment-7853555815","lines":["A contributor asks what review is required for an automated calendar regression test.","They also ask if any such test work has a funded bounty."],"role":"other","effect":"wait","line":2,"readAt":2,"choice":null},{"id":"P23","at":"2026-10-10T08:17:30Z","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71#issuecomment-6095600122","lines":["A reader expects the pending plugin submissions to get a review.","The reader thinks the team is busy."],"role":"other","effect":"wait","line":1,"readAt":2,"choice":null},{"id":"P33","at":"2026-07-25T17:20:45Z","url":"https://github.com/hackforla/CivicTechJobs/issues/729#issuecomment-5079456900","lines":["A commenter expresses interest in this Developer Lead role.","They request a conversation about the position."],"role":"other","effect":"open","line":1,"readAt":2,"choice":["wait",2]},{"id":"P13","at":"2026-11-17T22:38:46Z","url":"https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963064047","lines":["Another commenter is interested in the tutorial bounty.","The commenter asks how the payout would be made."],"role":"other","effect":"open","line":1,"readAt":4,"choice":null},{"id":"P17","at":"2026-10-27T23:20:48Z","url":"https://github.com/ZecHub/zec-bounties/issues/426#issuecomment-6456019959","lines":["The requester asks about a separate notification task if the original work is unavailable.","They have neither claimed a task nor begun implementation."],"role":"other","effect":null,"line":null,"readAt":2,"choice":null},{"id":"P11","at":"2026-12-01T15:30:43Z","url":"https://github.com/Ayush441-python/AUREN/issues/523","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"role":"other","effect":"wait","line":3,"readAt":1,"choice":["wait",3]},{"id":"P25","at":"2026-05-14T12:24:57Z","url":"https://github.com/Principled-Evolution/gopal/issues/17","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"role":"publisher","effect":"open","line":1,"readAt":1,"choice":["open",1]},{"id":"P28","at":"2026-09-14T21:24:21Z","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"role":"publisher","effect":null,"line":null,"readAt":1,"choice":["taken",1]},{"id":"P29","at":"2026-09-14T21:24:21Z","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"role":"publisher","effect":"open","line":2,"readAt":1,"choice":["open",2]},{"id":"P31","at":"2026-09-08T03:33:57Z","url":"https://github.com/IssueHunt/readme/issues/12","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"role":"other","effect":"open","line":1,"readAt":1,"choice":["wait",1]},{"id":"P37","at":"2025-08-12T11:59:37Z","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"role":"other","effect":null,"line":null,"readAt":1,"choice":["wait",3]},{"id":"P39","at":"2024-07-01T16:05:46Z","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"role":"publisher","effect":"taken","line":2,"readAt":1,"choice":["taken",2]},{"id":"P01","at":"2026-12-25T08:25:35Z","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"role":"publisher","effect":"taken","line":1,"readAt":1,"choice":["taken",1]},{"id":"P02","at":"2026-12-25T08:25:35Z","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"role":"publisher","effect":"taken","line":2,"readAt":1,"choice":["taken",2]},{"id":"P10","at":"2026-12-04T06:17:05Z","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"role":"publisher","effect":"taken","line":3,"readAt":1,"choice":["taken",3]},{"id":"P03","at":"2026-12-25T07:12:58Z","url":"https://github.com/withkarann/aifoxx/issues/595","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"role":"publisher","effect":null,"line":null,"readAt":2,"choice":null},{"id":"P04","at":"2026-12-25T07:12:58Z","url":"https://github.com/withkarann/aifoxx/issues/595","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"role":"publisher","effect":"wait","line":2,"readAt":2,"choice":null},{"id":"P19","at":"2026-10-27T14:18:22Z","url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","lines":["NX Studio Code is an open source editor.","The author seeks help testing the editor and checking compatibility.","Please suggest a specific improvement in the issue for discussion."],"role":"publisher","effect":"wait","line":2,"readAt":2,"choice":null},{"id":"P32","at":"2026-08-22T22:12:08Z","url":"https://github.com/Claws02/electromechanical-hackathon-2026/issues/6","lines":["Entries for the 24-hour hackathon closed on August 22.","Later commits may remain in the repository but will not count.","The judges are to post their scores in comments."],"role":"publisher","effect":"taken","line":1,"readAt":4,"choice":null}]}],"audit":{"complete":{"sourceSha256":"84eeeac4a8db3d0862cc63574699e7bc4c4be51f53b82b3b671899cbcb873b4a","traceSha256":"d34949eb8b2ee8483a2d5e69a4bd98b3f152222e4d9eb0eaa9c09b4984b8ef79","receiptSha256":"3a1d624d93f3fd7065b0e1041764e0463b6c1662b8e08656417125271176d7c3","recipeSha256":"f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc","started":"2026-12-27T10:43:09.316Z","startupMs":1119,"elapsedMs":202995,"targets":23,"calls":46},"differences":[],"carried":["P33","P11","P25","P28","P29","P31","P37","P39","P01","P02","P10"],"retired":["P35","P36","P13"],"earlier":{"exact":["V01","V02","P35","P36","P23","P11","P25","P29","P39","P01","P02","P10","P04"],"held":["P13","P17","P28","P37","P03"],"wrong":["P05","P33","P31","P19"]},"incremental":{"exact":["V01","V02","P23","P11","P25","P29","P39","P01","P02","P10","P04","P32"],"held":["P35","P36","P17","P28","P37","P03"],"wrong":["P05","P33","P13","P31","P19"]},"changed":{"exact":["P32"],"held":["P35","P36"],"wrong":["P13"]},"refreshed":{"exact":["V01","V02","P23","P11","P25","P29","P39","P01","P02","P10","P04","P32"],"held":["P35","P36","P17","P28","P37","P03"],"wrong":["P05","P33","P13","P31","P19"]}}}}</script>
+<script>
+'use strict';
+// Shared by the static page and the offline command. Keep carried choices separate from new ones.
+const names = {
+  publisher:'Publisher comment', participant:'Other comment', same:'Unchanged',
+  added:'New to list', removed:'Left the list', edited:'Edited record',
+  older:'Earlier timestamp', replaced:'Different source or task'
+};
+
+function recover(report, data) {
+  if (!data || data.version!=='since-review-v1' || data.signature!==report.signature)
+    throw Error('This progress file belongs to another comparison.');
+  const sizes = new Map(report.later.flatMap(n=>n.targets.map(t=>[t.id,n.lines.length])));
+  if (!Array.isArray(data.choices) || data.choices.length>sizes.size)
+    throw Error('Unexpected decision count.');
+  const choices = new Map();
+  for (const row of data.choices) {
+    if (!Array.isArray(row) || row.length!==3) throw Error('Expected a target, status and line.');
+    const [id,status,line] = row;
+    if (!sizes.has(id) || choices.has(id) || !['open','wait','taken','absent'].includes(status) ||
+        !Number.isInteger(line) || line<0 || line>sizes.get(id) || (line===0)!==(status==='absent'))
+      throw Error('Check the target, status and statement number.');
+    choices.set(id,[status,line]);
+  }
+  return choices;
+}
+
+function progress(report, choices) {
+  const data={version:'since-review-v1',signature:report.signature,
+    choices:[...choices].map(([id,pair])=>[id,...pair])};
+  recover(report,data);
+  return data;
+}
+
+function sourceCheck(row, note) {
+  if (!row.after) return 'missing, availability unknown';
+  if (row.returnedFrom) return 'returned after a gap, check availability';
+  if (row.kind==='older') return 'check chronology';
+  if (row.kind==='replaced') return 'check identity';
+  if (note.role!=='publisher') return 'participant, unconfirmed';
+  if (!note.url) return 'no source link';
+  if (!row.after.effect) return 'review the pair';
+  if (row.after.effect==='absent') return 'no identified statement';
+  return 'verify at source';
+}
+
+function csvCell(value) {
+  let s=String(value ?? '');
+  if (/^[\s\u0000-\u001f]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/u.test(s)) s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+}
+
+function spreadsheet(report, choices=new Map()) {
+  const selected=recover(report,progress(report,choices));
+  const old = new Map(report.earlier.map(m=>[m.id,m])), current=new Map(report.later.map(m=>[m.id,m]));
+  const out=[['item','change','changed_fields','prior_focus','focus','prior_message','prior_time_utc',
+    'current_message','current_time_utc','reported_role','old_pair','old_line','source_of_reading',
+    'first','first_line','reverse','reverse_line','pair','pair_line','pair_statement',
+    'route','check','earlier_choice','earlier_choice_line','earlier_choice_state',
+    'new_choice','new_choice_line','new_choice_statement','trace_sha256','receipt_sha256',
+    'source_check','wording_flags','example_writer_match']];
+  if (report.watch) out[0].push('check_number','last_seen_before_gap','prior_read_at',
+    'current_read_at','earlier_choice_made_at','prior_trace_sha256','prior_receipt_sha256');
+  for (const r of report.rows) {
+    const m=old.get(r.before?.group), n=current.get(r.after?.group), prev=r.before, now=r.after;
+    const [a,b]=now?.readings || [], decision=selected.get(r.id);
+    const provenance=report.watch ? report.origins.byCheck[now?.readAt] : report.origins[r.origin];
+    out.push([r.id,names[r.kind],r.fields.join(' '),prev?.focus,now?.focus,m?.url,m?.at,
+      n?.url,n?.at,n?.role,prev?.effect,prev?.line,r.origin,a?.[1],a?.[2],b?.[1],b?.[2],
+      now?.effect,now?.line,n?.lines[now?.line-1],now?.route,now?.state,
+      r.prior?.[0],r.prior?.[1],r.prior?(r.carried?'retained':'retired'):'',
+      decision?.[0],decision?.[1],n?.lines[decision?.[1]-1],
+      provenance?.traceSha256,provenance?.receiptSha256,sourceCheck(r,n),now?.flags.join(' '),
+      report.study?.notes[n?.id]?.samePoster]);
+    if (report.watch) {
+      const prior=report.origins.byCheck[prev?.readAt];
+      out.at(-1).push(report.watch.number,r.returnedFrom,prev?.readAt,now?.readAt,r.decidedAt,
+        prior?.traceSha256,prior?.receiptSha256);
+    }
+  }
+  return '\uFEFF'+out.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+
+const $=id=>document.getElementById(id);
+const report=JSON.parse($('report').textContent);
+const previous=new Map(report.earlier.map(n=>[n.id,n]));
+const latest=new Map(report.later.map(n=>[n.id,n]));
+const examples=report.study;
+const choices=new Map();
+const lineNames={open:'Inviting work',taken:'Filled or closed',wait:'Waiting',absent:'No statement'};
+const node=(tag,value='',cls='')=>{
+  const n=document.createElement(tag);
+  n.className=cls;
+  n.textContent=value;
+  return n;
+};
+const show=(id,value)=>{ $(id).textContent=value; };
+const click=(id,fn)=>{ $(id).onclick=fn; };
+const visible=(id,ok)=>{ $(id).hidden=!ok; };
+const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on));
+const plural=(n,s,pl=s+'s')=>n+' '+(n===1?s:pl);
+const pretty=d=>new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+const label=r=>r.effect ? lineNames[r.effect] : 'On hold';
+const position=r=>r.line ? 'Line '+r.line : r.effect==='absent' ? 'No line' : 'Check both reads';
+const status=p=>lineNames[p[0]]+(p[1]?' · line '+p[1]:'');
+const article=r=>r.after ? latest.get(r.after.group) : previous.get(r.before.group);
+const kinds={publisher:'Publisher',participant:'Others',added:'New',same:'Unchanged',removed:'Missing',
+  edited:'Edited',older:'Older',replaced:'Replaced'};
+const groups=[];
+for (const kind of Object.keys(kinds)) {
+  const byId=new Map();
+  for (const r of report.rows.filter(r=>r.kind===kind)) {
+    const note=article(r);
+    if (!byId.has(note.id)) byId.set(note.id,{note,kind,items:[]});
+    byId.get(note.id).items.push(r);
+  }
+  groups.push(...byId.values());
+}
+const replyGroups=groups.filter(g=>['publisher','participant'].includes(g.kind));
+const unique=arr=>new Set(arr.map(g=>g.note.url)).size;
+const links=unique(replyGroups), marked=unique(replyGroups.filter(g=>g.kind==='publisher'));
+const byItem=new Map(groups.flatMap(g=>g.items.map(r=>[r.id,g])));
+let shown=groups.slice(), bucket='all', active=null;
+const activeGroup=()=>byItem.get(active?.id);
+const part=g=>g.note.url?new URL(g.note.url).pathname.split('/').slice(1,3).join('/'):'Local example';
+const query=g=>[g.note.id,part(g),...g.note.lines,...g.items.flatMap(r=>[r.id,r.before?.focus,r.after?.focus])].join(' ').toLowerCase();
+
+function intro() {
+  show('scope',examples?'Historical exercise · English paraphrases':'Your supplied snapshots · Local comparison');
+  show('totals',plural(links,'later comment link')+' · '+marked+' marked as publisher · '+
+    plural(report.later.length,'current message'));
+  if (report.watch) {
+    const total=report.rows.filter(r=>r.after).length;
+    show('totals',plural(links,'later comment')+' · '+marked+' marked as publisher · '+
+      plural(total,'task')+' in '+plural(report.later.length,'message'));
+  }
+  const n=report.origins.delta?.targets||0;
+  show('usage',n+' of '+report.rows.filter(r=>r.after).length+' current tasks read again or added.');
+  if (!n) show('usage','No new model calls needed.');
+  if (report.watch) {
+    show('scope','Check '+report.watch.number+' · '+(examples?'Public examples':'Supplied list'));
+    show('usage',plural(n*2,'new model call')+' · '+plural(report.rows.filter(r=>r.origin==='earlier').length,'retained task'));
+    show('result',plural(report.rows.filter(r=>r.carried).length,'earlier choice')+' retained for reference');
+  }
+  if (examples) {
+    const {incremental:i,complete:c}=examples.audit;
+    show('usage',report.origins.delta.calls+' new calls · '+c.calls+' for a full refresh');
+    show('result',i.exact.length+' exact · '+i.held.length+' held · '+i.wrong.length+' wrong agreements');
+  }
+}
+const unconfirmed=r=>{
+  if (r.after?.effect!=='open') return false;
+  const note=latest.get(r.after.group);
+  return note.role!=='publisher' || !note.url;
+};
+const belongs=(g,k)=>k==='all' || (k==='unconfirmed' ? g.items.some(unconfirmed) : g.kind===k);
+const lead=g=>bucket==='unconfirmed'?g.items.find(unconfirmed):g.items[0];
+function chooseFilter(next) {
+  bucket=next;
+  $('search').value='';
+  filter();
+}
+function filter() {
+  const q=$('search').value.trim().toLowerCase();
+  shown=groups.filter(g=>belongs(g,bucket) && query(g).includes(q));
+  const exact=shown.flatMap(g=>g.items).find(r=>r.id.toLowerCase()===q);
+  if (exact) active=exact;
+  else if (shown.length && (!shown.includes(activeGroup()) || (bucket==='unconfirmed' && !unconfirmed(active))))
+    active=lead(shown[0]);
+  if (shown.length) display();
+  else { visible('workspace',false); visible('empty',true); list(); }
+}
+function filters() {
+  const items=['all',...Object.keys(kinds)];
+  if (report.watch) items.push('unconfirmed');
+  for (const key of items) {
+    const count=groups.filter(g=>belongs(g,key)).length;
+    if (!count) continue;
+    const text=key==='all'?'All':key==='unconfirmed'?'Unconfirmed':kinds[key];
+    const button=node('button',text+' '+count);
+    if (key==='unconfirmed') button.title='Apparent openings with no publisher label or no source link';
+    button.id='filter-'+key;
+    button.onclick=()=>chooseFilter(key);
+    $('filters').append(button);
+  }
+  $('search').oninput=filter;
+}
+
+function list() {
+  for (const b of $('filters').children) pressed(b,b.id==='filter-'+bucket);
+  const index=shown.indexOf(activeGroup());
+  const menu=$('list');
+  menu.replaceChildren(...shown.map(g=>{
+    const b=node('button','','entry');
+    b.id='jump-'+g.items[0].id;
+    if (g===activeGroup()) b.setAttribute('aria-current','true');
+    const picked=g.items.filter(r=>choices.has(r.id)).length;
+    const target=g===activeGroup()?active:lead(g);
+    const task=target.after||target.before;
+    let sub=(g.items.every(r=>r.returnedFrom)?'Returned to list':names[g.kind])+' · '+pretty(g.note.at);
+    const author=examples?.notes[g.note.id];
+    if (author?.samePoster && g.kind==='participant') sub='Same writer · '+pretty(g.note.at);
+    if (g.items.length>1) sub+=' · '+g.items.length+' tasks';
+    b.append(node('span',part(g)),node('b',task.focus),node('span',sub+(picked?' · '+picked+' recorded':'')));
+    b.onclick=()=>select(target,true);
+    return b;
+  }));
+  const sel=menu.querySelector('[aria-current]');
+  if (sel) {
+    const a=sel.getBoundingClientRect(),b=menu.getBoundingClientRect();
+    if (a.top<b.top || a.bottom>b.bottom) menu.scrollTop+=a.top-b.top-5;
+  }
+  show('count',plural(shown.length,'message group')+(bucket==='unconfirmed'?
+    ' with an apparent opening. Check the writer or missing source. Other tasks in the same message are included.':
+    ' visible. Counts group tasks by message and change.'));
+  show('position',index>=0?'Message '+(index+1)+' of '+shown.length:'No results');
+  show('reviewed',plural(choices.size,'new decision')+' in this tab');
+}
+function viewList(open) {
+  $('rail').classList.toggle('show',open);
+  $('openList').setAttribute('aria-expanded',String(open));
+  show('openList',open?'Hide messages':'Browse messages');
+  if (open) { list(); $('search').focus(); }
+}
+click('openList',()=>viewList(!$('rail').classList.contains('show')));
+click('hideList',()=>{viewList(false);$('openList').focus();});
+function select(row,focus=false) {
+  active=row;
+  viewList(false);
+  display();
+  if (focus) {
+    $('focus').focus({preventScroll:true});
+    const pos=$('workspace').getBoundingClientRect().top;
+    if (pos<0 || pos>innerHeight*.46 || matchMedia('(max-width:880px)').matches)
+      $('workspace').scrollIntoView({block:'start'});
+  }
+}
+function step(dir) {
+  const i=shown.indexOf(activeGroup());
+  if (i<0 || !shown.length) return;
+  select(lead(shown[(i+dir+shown.length)%shown.length]));
+  const top=$('workspace').getBoundingClientRect().top;
+  if (top<0 || top>innerHeight*.4) $('workspace').scrollIntoView({block:'start'});
+}
+click('prev',()=>step(-1)); click('next',()=>step(1));
+
+function card(n,r,now,sameDay) {
+  const el=node('article','','card'+(now?' current':''));
+  const cap=node('div','','caption');
+  const fullTime=sameDay ? ' · '+n.at.slice(11,19)+' UTC' : '';
+  const date=node('time',pretty(n.at)+fullTime);date.dateTime=n.at;date.title=n.at;
+  cap.append(node('b',now?'Current message':'Earlier message'),date);
+  const result=node('div','','reading');
+  const uncertain=r.effect==='open' && (n.role!=='publisher' || !n.url);
+  result.append(node('span',uncertain?'Reads as open · unconfirmed':label(r),
+    'verdict '+(uncertain?'held':r.effect||'held')),node('span',position(r),'micro'));
+  const ol=node('ol','','lines');
+  n.lines.forEach((s,i)=>{
+    const li=node('li','',i+1===r.line ? 'point '+(uncertain?'unconfirmed':r.effect) : '');
+    const num=node('b',i+1);num.setAttribute('aria-hidden','true');
+    li.append(num,node('span',s));ol.append(li);
+  });
+  const end=node('div','','source');
+  end.append(node('span',n.role==='publisher'?'Marked publisher':'Other participant'));
+  if (n.url) {
+    const a=node('a',now?'Current source ↗':'Earlier source ↗');
+    a.href=n.url;a.target='_blank';a.rel='noopener noreferrer';end.append(a);
+  } else end.append(node('span','No link supplied'));
+  el.append(cap,result,ol,end);
+  return el;
+}
+
+function proof(r,title,origin) {
+  const box=node('div');
+  box.append(node('h4',title));
+  for (const [i,[answer,effect,line,stop,ms]] of r.readings.entries()) {
+    const raw=effect ? '“'+answer+'”' : 'no usable answer ('+stop+')';
+    const extra=effect ? ' → '+(line?'line '+line:'no line') : '';
+    box.append(node('p',(i?'Reversed':'Original')+' · '+raw+extra+' · '+ms+' ms'));
+  }
+  const run=report.watch ? report.origins.byCheck[r.readAt] : report.origins[origin];
+  const name=report.watch ? 'check '+r.readAt : origin;
+  box.append(node('p','Route · '+r.route+' · '+name+' trace '+run.traceSha256.slice(0,12),'quiet'));
+  for (const key of r.flags) box.append(node('p',report.reasons[key]||key,'quiet'));
+  return box;
+}
+
+function explain(r) {
+  const m=article(r), v=r.after;
+  const author=examples?.notes[m.id];
+  const attribution=$('attribution');
+  attribution.replaceChildren();
+  visible('attribution',!!author);
+  if (author) {
+    attribution.append(node('b',author.samePoster?'Same writer':'Different writer'),
+      document.createTextNode(' · '+(author.role==='publisher'?'Marked publisher':'Other participant')+
+      ' · Source annotation'));
+  }
+  let title, note;
+  if (!v) {
+    title='No current record';
+    note='The item left the supplied list. Its availability is unknown. No earlier decision is applied.';
+  } else if (r.returnedFrom) {
+    title='Back on the list after a gap';
+    note='Last seen at check '+r.returnedFrom+'. This reading is fresh. No old choice was restored. A return to the list does not mean the task reopened.';
+  } else if (r.kind==='older' || r.kind==='replaced') {
+    title='Check which source applies';
+    note=r.kind==='older'?'The selected message predates the one on file. Check the timeline.':
+      'The task, bulletin ID or source thread changed. This may be a different opportunity.';
+  } else if (r.kind==='participant' && author?.samePoster) {
+    title='The original participant followed up';
+    note='The same account wrote both messages. This does not establish a response from the publisher.';
+  } else if (r.kind==='same') {
+    title='The supplied record is unchanged';
+    note='This task uses the earlier trace. There may be messages outside these snapshots.';
+  } else if (r.kind==='participant') {
+    title=v.effect==='open'?'A participant cannot confirm an opening':'A comment from another participant';
+    note='The supplied record does not mark this writer as the publisher. Wait for confirmation before starting work.';
+  } else if (v.effect==='absent') {
+    title='No statement about this task was identified';
+    note='Compare the wording yourself. A message from the project owner may concern something else.';
+  } else if (v.state==='held') {
+    title='Read the current source';
+    note='The two local readings did not produce a usable pair. Do not rely on the older status.';
+  } else if (v.effect==='open') {
+    title=m.url && m.role==='publisher'?'Read the conditions before you act':'Verify who can invite applicants';
+    note='Both reads refer to this specific task. Check restrictions and dates before starting any new work.';
+  } else if (v.effect==='taken') {
+    title='Check for a closure or assignment';
+    note='Both readings suggest this opportunity is no longer open. A different round may still accept people.';
+  } else {
+    title='The message may still need an answer';
+    note='A request or offer of help can be mistaken for a decision. Check the selected line before acting.';
+  }
+  if (v && r.kind!=='participant' && m.role==='other') {
+    note+=' The speaker is a participant. Seek confirmation from the publisher.';
+  }
+  if (v && !m.url) note+=' There is no source link to verify.';
+  if (v?.state==='look') note+=' A separate wording check flagged this reading.';
+  if (r.kind==='participant' && v.state==='held') note+=' The model did not produce a usable pair.';
+  show('attention',title);show('interpret',note);
+  const prior=(examples?'Example decision':'Earlier choice')+(r.decidedAt?' from check '+r.decidedAt:'');
+  const task=r.prior ? prior+' · '+status(r.prior)+' · '+(r.carried?'retained for reference':'retired') : '';
+  show('carried',task);visible('carried',!!task);
+}
+
+function key(r) {
+  visible('key',!!examples);
+  if (!examples) return;
+  const {references,notes}=examples;
+  const box=$('example');box.replaceChildren();
+  if (r.before) box.append(node('p','Earlier · '+status(references.earlier[r.id])));
+  if (r.after) box.append(node('p','Current · '+status(references.later[r.id])));
+  const extra=notes[article(r).id];
+  if (extra) box.append(node('p',extra.note));
+  box.append(node('p','Internal labels by OpenAI Codex. No independent review.','quiet'));
+}
+
+function message(id,value,bad=false) {
+  show(id,value);
+  $(id).classList.toggle('bad',bad);
+}
+function form(r) {
+  visible('judgement',!!r.after);
+  show('answer','');
+  if (!r.after) return;
+  const note=article(r), saved=choices.get(r.id);
+  $('line').replaceChildren(new Option('Choose a line',''));
+  note.lines.forEach((s,i)=>$('line').append(new Option('Line '+(i+1),String(i+1))));
+  $('effect').value=saved?.[0]||'';
+  $('line').value=saved?.[1]?String(saved[1]):'';
+  $('line').disabled=saved?.[0]==='absent';
+  $('remove').disabled=!saved;
+  show('chosen',saved ? 'Recorded · '+status(saved) : 'Nothing recorded for this task');
+}
+function display() {
+  const r=active, group=activeGroup();
+  visible('empty',false);
+  visible('workspace',true);
+  message('info','');
+  show('category',r.returnedFrom?'Returned to list':names[r.kind]);show('code',r.id);
+  // Only the public exercise puts target IDs in the page address.
+  if (examples && location.hash!=='#'+r.id && !(location.hash==='#evidence' && !initialised)) {
+    try { history.replaceState(null,'','#'+r.id); } catch { /* Local viewer with a read-only address. */ }
+  }
+  $('prev').disabled=$('next').disabled=shown.length<=1;
+  const tabs=$('targets');
+  tabs.replaceChildren();
+  if (group.items.length>1) {
+    for (const other of group.items) {
+      const b=node('button',(other.after||other.before).focus);
+      pressed(b,r===other);
+      b.id='task-'+other.id;
+      b.onclick=()=>select(other,true);
+      tabs.append(b);
+    }
+  }
+  show('focus',(r.after||r.before).focus);
+  const notes=$('messages'), detail=$('readings');
+  for (const el of [notes,detail]) {
+    el.replaceChildren();
+    el.classList.toggle('single',!r.before || !r.after);
+  }
+  $('how').open=false;
+  $('key').open=false;
+  const start=previous.get(r.before?.group)?.at, end=latest.get(r.after?.group)?.at;
+  const sameDay=start && end && start!==end && start.slice(0,10)===end.slice(0,10);
+  if (r.before) {
+    notes.append(card(previous.get(r.before.group),r.before,false,sameDay));
+    detail.append(proof(r.before,'Earlier message','earlier'));
+  }
+  if (r.after) {
+    notes.append(card(latest.get(r.after.group),r.after,true,sameDay));
+    detail.append(proof(r.after,r.origin==='earlier'?'Current · retained reading':'Current · fresh reading',r.origin));
+  }
+  if (examples?.trail) showHistory(r);
+  explain(r);key(r);form(r);list();
+}
+$('effect').onchange=()=>{
+  $('line').disabled=$('effect').value==='absent';
+  if ($('line').disabled) $('line').value='';
+};
+click('record',()=>{
+  const effect=$('effect').value, line=Number($('line').value);
+  if (!active?.after || !effect || (effect!=='absent' && !line)) {
+    message('answer','Select a status and a supporting statement. Use “No statement” for a missing topic.',true);
+    return;
+  }
+  const next=new Map(choices).set(active.id,[effect,line]);
+  progress(report,next);
+  choices.set(active.id,next.get(active.id));
+  form(active);list();
+  message('answer','Recorded in this tab. Save progress to keep it after closing.');
+});
+click('remove',()=>{
+  choices.delete(active.id);
+  form(active);list();
+  message('answer','Cleared this decision. The recorded Spark readings are unchanged.');
+});
+
+function file(name,value,type) {
+  const a=node('a');
+  a.download=name;
+  a.href=URL.createObjectURL(new Blob([value],{type}));
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+click('csv',()=>{
+  file('follow-ups.csv',spreadsheet(report,choices),'text/csv;charset=utf-8');
+  message('info','The CSV includes all '+report.rows.length+' tasks, including any that left the list. Keep it private.');
+});
+click('save',()=>{
+  file('progress-'+report.signature.slice(0,8)+'.json',
+    JSON.stringify(progress(report,choices),null,2)+'\n','application/json;charset=utf-8');
+  message('info','Saved '+plural(choices.size,'new decision')+' for this comparison. Existing decisions are separate.');
+});
+click('load',()=>{ $('inbox').value='';$('inbox').click(); });
+let serial=0;
+$('inbox').onchange=async()=>{
+  const ticket=++serial;
+  const source=$('inbox').files[0];if(!source) return;
+  try {
+    if (source.size>65536) throw Error('Choose a progress file up to 64 KiB.');
+    const data=JSON.parse(await source.text());
+    if (ticket!==serial) return;
+    const all=recover(report,data);
+    let added=0;
+    for (const [id,value] of all) if (!choices.has(id)) { choices.set(id,value); added++; }
+    form(active);list();
+    message('info','Loaded '+plural(added,'decision')+'. Kept all decisions already in this tab.');
+  } catch (e) {
+    if (ticket===serial) message('info',e instanceof SyntaxError?'Choose the original JSON progress file.':e.message,true);
+  }
+};
+
+function runCard(title,run) {
+  const box=node('div','','auditCard');
+  box.append(node('h4',title),node('p',run.targets+' tasks · '+run.calls+' calls'),
+    node('p',(run.elapsedMs/1000).toFixed(3)+' s including '+(run.startupMs/1000).toFixed(3)+' s startup'),
+    node('p',run.started,'quiet'));
+  for (const [label,hash] of [['Input',run.sourceSha256],['Trace',run.traceSha256],['Receipt',run.receiptSha256]]) {
+    box.append(node('p',label+' SHA-256','quiet'),node('code',hash));
+  }
+  return box;
+}
+function audit() {
+  const box=$('auditBody'), cards=node('div','','audits');
+  const {earlier,delta}=report.origins;
+  if (report.watch) {
+    box.append(node('h3','Checks in this watch list'));
+    const steps=node('ol','','checklist');
+    for (const h of report.watch.history) {
+      steps.append(node('li','Check '+h.number+' · '+plural(h.targets,'task')+' · '+
+        plural(h.reread*2,'new call')+' · '+(h.targets-h.reread)+' retained · '+h.missing+' missing'));
+    }
+    box.append(steps);
+    box.append(node('p','Each card identifies an original run used in these two lists. A check with no new readings has no new trace.'));
+    for (const [n,src] of Object.entries(report.origins.byCheck))
+      cards.append(runCard('Check '+n+(n==='1'?' · first list':' · changed tasks'),src));
+  } else {
+    cards.append(runCard('Earlier delivery',earlier));
+    if (delta) cards.append(runCard('Only changes and additions',delta));
+  }
+  if (examples) {
+    const {audit:a}=examples;
+    cards.append(runCard('Full refresh for comparison',a.complete));
+    const inc=a.incremental, full=a.refreshed;
+    box.append(node('h3','Same current list, two ways to read it'));
+    box.append(node('p','Using the earlier delivery required '+delta.calls+' new model calls. The complete run used '+a.complete.calls+
+      (report.watch?'. The three previous checks used '+report.watch.history.slice(0,-1).map(h=>2*h.reread).join(', ')+
+        ' calls respectively.':'. Earlier setup cost '+earlier.calls+' separate calls.')+
+      ' The comparison found '+plural(a.differences.length,'difference')+
+      ' across '+a.complete.targets+' tasks in the paired readings, routes and review flags. Timings and trace IDs are separate.'));
+    box.append(node('p','With reuse · '+inc.exact.length+' exact status and line, '+inc.held.length+' held, '+
+      inc.wrong.length+' wrong agreements. Full run · '+full.exact.length+' exact, '+full.held.length+' held, '+
+      full.wrong.length+' wrong agreements.'));
+    box.append(node('p','Of the '+delta.targets+' freshly computed tasks, '+a.changed.exact.length+' exact, '+
+      a.changed.held.length+' held and '+a.changed.wrong.length+' wrong. The test retained '+a.carried.length+
+      ' simulated choices and retired '+a.retired.length+' others.'));
+    const demo=node('div','','pager');
+    for (const id of inc.wrong) {
+      const b=node('button','Check '+id,'outline');
+      b.onclick=()=>{ openId(id,true); $('key').open=true; };
+      demo.append(b);
+    }
+    box.append(demo);
+    for (const diff of a.differences)
+      box.append(node('p',diff.id+' · full refresh · '+label(diff.refresh)+' · '+position(diff.refresh)));
+    box.append(node('p','The supplied lists revisit selected public GitHub conversations from different dates. They are English paraphrases. The examples and labels were prepared by OpenAI Codex. No independent annotator checked them. Each launch ran once. Results describe these messages and this machine only.','quiet'));
+    box.append(node('p','Windows x64 · RTX 5060 Ti · Spark-X2.6-1.7B Q4_K_M · SparkACEHarness · Vulkan0. The recorded inference intervals exclude file checks and human review.','quiet'));
+  }
+  if (!examples && !report.watch) box.append(node('h3','Local delivery records'));
+  box.append(cards);
+  box.append(node('p','The local Harness starts Spark and runs a declared delivery check. Spark sees the target and the numbered statements in both orders. The source label, URL, timestamps and comparison key stay outside the prompt.'));
+  box.append(node('p','Only identical task details, source, role, time and ordered statements can reuse a reading. Human choices remain separate. A repeated model answer can still be wrong.'));
+  box.append(node('p','Comparison ID'),node('code',report.signature));
+}
+click('showAudit',event=>{
+  event.preventDefault();
+  $('evidence').open=true;
+  $('evidence').querySelector('summary').focus({preventScroll:true});
+  $('evidence').scrollIntoView({block:'start'});
+});
+function openId(id,move) {
+  const g=byItem.get(id);
+  if (!g) return false;
+  bucket='all';shown=groups.slice();$('search').value='';
+  select(g.items.find(r=>r.id===id),move);
+  return true;
+}
+let initialised=false;
+viewList(false);
+intro();filters();audit();
+if (!openId(location.hash.slice(1),false) && !(examples?.trail && openId('P13',false))) select(groups[0].items[0]);
+initialised=true;
+if (location.hash==='#evidence') $('showAudit').click();
+addEventListener('hashchange',()=>openId(location.hash.slice(1),true));
+
+// The optional four-check example uses only public paraphrases.
+function showHistory(r) {
+  const track=$('past'), buttons=$('moments'), panel=$('archive');
+  const labels=['Payment question','Author reply','Saved correction','Returning task'];
+  const ids=['P13','P35','P33','P32'];
+  const tours=$('caseLinks');
+  if (!tours.children.length) {
+    for (const [i,id] of ids.entries()) {
+      const b=node('button',labels[i]);
+      b.dataset.case=id;
+      b.onclick=()=>openId(id,true);
+      tours.append(b);
+    }
+  }
+  for (const b of tours.children) pressed(b,b.dataset.case===r.id);
+  track.hidden=false;
+  buttons.replaceChildren();panel.replaceChildren();panel.hidden=true;
+  const render=(button,number,item)=>{
+    const close=button.getAttribute('aria-expanded')==='true';
+    for (const b of buttons.children) b.setAttribute('aria-expanded',String(!close && b===button));
+    panel.replaceChildren();
+    panel.hidden=close;
+    if (close) return;
+    const heading=node('h3','Check '+number+' · '+(item?'Recorded message':'No record'));
+    panel.append(heading);
+    if (!item) {
+      panel.append(node('p','This task was missing from the supplied list. Its status was unknown.'));
+      return;
+    }
+    const role=item.role==='publisher'?'Marked publisher':'Other participant';
+    panel.append(node('p',role+' · '+item.at.substring(0,10)+' · '+item.at.slice(11,19)+' UTC','quiet'));
+    const lines=node('ol');
+    for (const line of item.lines) lines.append(node('li',line));
+    const warning=item.effect==='open' && (item.role!=='publisher'||!item.url) ? ' · unconfirmed' : '';
+    const answer=item.effect ? status([item.effect,item.line])+warning : 'On hold';
+    panel.append(lines,node('p','Spark at check '+item.readAt+' · '+answer),
+      node('p','Simulated review · '+(item.choice?status(item.choice):'No choice on file')));
+    if (item.url) {
+      const a=node('a','Open the original message ↗');
+      a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);
+    }
+  };
+  for (const {number,items} of examples.trail) {
+    const item=items.find(v=>v.id===r.id);
+    const b=node('button');
+    const name=!item?'Missing':item.readAt===number?'Fresh':'Reused';
+    b.append(node('span','Check '+number),document.createTextNode(' '),node('strong',name));
+    b.setAttribute('aria-controls','archive');
+    b.setAttribute('aria-expanded','false');
+    b.dataset.reason=!item?'missing':item.readAt===number?'read':'reuse';
+    b.onclick=()=>render(b,number,item);
+    buttons.append(b);
+  }
+}
+
+</script>
+</body>
+</html>

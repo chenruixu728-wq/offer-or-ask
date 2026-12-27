@@ -38,16 +38,32 @@ export function example() {
 
 export function html(report) {
   const data=JSON.stringify(report).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
-  const code=read('export.mjs').replace(/^export /gm,'')+'\n'+read('client.js');
+  const trail=!!report.study?.trail;
+  const code=read('export.mjs').replace(/^export /gm,'')+'\n'+read('client.js')+
+    (trail?'\n'+read('../watch/trail.js'):'');
   if (/<\/script/i.test(code)) throw Error('Unexpected script boundary.');
-  return read('frame.html').replace('@@CSS@@',()=>read('style.css'))
-    .replace('@@REPORT@@',()=>data).replace('@@CODE@@',()=>code);
+  const fields={
+    TITLE:report.watch?'Watch list':'Since the last check',
+    GUIDE:read(report.watch?'../watch/guide.html':'guide.html').trimEnd(),
+    LABEL:report.watch?'Check '+report.watch.number:'Two snapshots',
+    PRIVACY:trail?'The four checks use public examples.':'The page compares two supplied snapshots.',
+    CASES:trail?'<nav id="caseLinks" aria-label="Example tasks"></nav>\n  ':'',
+    HISTORY:trail?'<div id="past" hidden><div id="moments" role="group" aria-label="Inspect checks for this task"></div><div id="archive" role="region" aria-label="Historical record" hidden></div></div>\n      ':'',
+    CSS:read('style.css')+(trail?'\n'+read('../watch/trail.css'):''),
+    REPORT:data,CODE:code
+  };
+  // Replace only tokens from the template. A message may itself contain @@CODE@@.
+  return read('frame.html').replace(/@@([A-Z]+)@@/g,(_,name)=>{
+    if (!Object.hasOwn(fields,name)) throw Error('Unknown page field '+name);
+    return fields[name];
+  });
 }
 
 export function output(report) {
   return {'index.html':html(report),'changes.csv':spreadsheet(report),
     'sources.json':fmt({version:report.version,signature:report.signature,origins:report.origins,rows:
-      report.rows.map(({id,kind,origin,fields})=>({id,kind,origin,fields}))})};
+      report.rows.map(({id,kind,origin,fields,before,after,returnedFrom,decidedAt})=>({id,kind,origin,fields,
+        beforeCheck:before?.readAt,afterCheck:after?.readAt,returnedFrom,decidedAt})),watch:report.watch})};
 }
 
 function deliver(report,dir) {
@@ -57,7 +73,7 @@ function deliver(report,dir) {
   console.log('Open index.html locally.',report.rows.length,'rows including removals.');
   console.log('New Spark calls in the changed batch',report.origins.delta?.calls??0);
 }
-function selected(path) {
+export function selected(path) {
   const st=lstatSync(path);
   if (!st.isFile() || st.size>(2<<20)) throw Error('Choose a regular JSON file up to 2 MiB.');
   const raw=readFileSync(path);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Since the last check · Offer or Ask?</title>
+<title>@@TITLE@@ · Offer or Ask?</title>
 <style>@@CSS@@</style>
 </head>
 <body>
@@ -31,7 +31,7 @@
       <p id="totals"></p></div>
     <div class="measure"><p id="usage"></p><p id="result" class="quiet"></p><a id="showAudit" href="#evidence">Inspect the local run ↓</a></div>
   </div>
-  <p class="banner" id="info" role="status"></p>
+  @@CASES@@<p class="banner" id="info" role="status"></p>
   <div class="mobileBar"><button id="openList" class="outline">Browse messages</button><span id="position"></span></div>
   <div class="split">
     <aside id="rail" aria-label="Message list">
@@ -52,7 +52,7 @@
       <div id="targets" role="group" aria-label="Tasks in this message"></div>
       <h2 id="focus" tabindex="-1" aria-live="polite"></h2>
       <p id="attribution" class="author" hidden></p>
-      <div id="messages"></div>
+      @@HISTORY@@<div id="messages"></div>
       <div class="interpretation">
         <h3 id="attention"></h3><p id="interpret"></p><p class="quiet" id="carried"></p>
       </div>
@@ -85,20 +85,17 @@
       <p>For the same task, a new comment link on the same thread must have a later time. The speaker label comes from the supplied record. Only the historical exercise includes notes on whether the authors match. A new comment can concern a different task. Check the source before you act.</p>
     </div><div>
       <h2>What stays on this device?</h2>
-      <p>The page compares two supplied snapshots. It never checks your inbox or contacts a publisher. Only opening a source takes you to GitHub. Changes live in this tab until you save them. The CSV includes every row, even when filtered.</p>
+      <p>@@PRIVACY@@ It never checks your inbox or contacts a publisher. Only opening a source takes you to GitHub. Changes live in this tab until you save them. The CSV includes every row, even when filtered.</p>
     </div>
   </div>
   <details id="evidence"><summary>Run records and limitations</summary>
     <div id="auditBody"></div>
   </details>
   <details id="guide"><summary>Run this on your own files</summary>
-    <p>Use the installed project with an earlier, verified Harness delivery and a current bulletin file. Keep task IDs stable. Each output folder must be new.</p>
-    <pre tabindex="0" aria-label="Commands">node updates/since/desk.mjs plan yesterday current.json check-plan
-node updates/since/desk.mjs live yesterday current.json today</pre>
-    <p>Planning works offline without a model. A live run needs the pinned local model and Harness. Open <code>today/review/index.html</code>. Check the source before spending time on a job. This tool cannot confirm payment or authorize work.</p>
+@@GUIDE@@
   </details>
 </main>
-<footer class="wrap"><span>Offer or Ask? · Two snapshots · Local Spark-X2.6-1.7B</span><span id="reviewed"></span></footer>
+<footer class="wrap"><span>Offer or Ask? · @@LABEL@@ · Local Spark-X2.6-1.7B</span><span id="reviewed"></span></footer>
 <script type="application/json" id="report">@@REPORT@@</script>
 <script>
 'use strict';
