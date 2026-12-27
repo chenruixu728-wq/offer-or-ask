@@ -1,0 +1,96 @@
+{
+  "first": [
+    {
+      "id": "Guide",
+      "role": "publisher",
+      "url": "",
+      "at": "2026-10-15T06:04:07Z",
+      "lines": [
+        "We need a volunteer to draw a map of the reading room.",
+        "We also welcome help writing a checkout guide."
+      ],
+      "targets": [
+        {
+          "id": "T01",
+          "focus": "Reading room map"
+        },
+        {
+          "id": "T02",
+          "focus": "Checkout guide"
+        }
+      ]
+    },
+    {
+      "id": "Cover",
+      "role": "other",
+      "url": "",
+      "at": "2026-10-15T07:00:00Z",
+      "lines": [
+        "I would like to design the handbook cover.",
+        "Has anyone already taken it?"
+      ],
+      "targets": [
+        {
+          "id": "T03",
+          "focus": "Handbook cover"
+        }
+      ]
+    }
+  ],
+  "next": [
+    {
+      "id": "Guide",
+      "role": "publisher",
+      "url": "",
+      "at": "2026-10-15T06:04:07Z",
+      "lines": [
+        "We need a volunteer to draw a map of the reading room.",
+        "We also welcome help writing a checkout guide."
+      ],
+      "targets": [
+        {
+          "id": "T01",
+          "focus": "Reading room map"
+        },
+        {
+          "id": "T02",
+          "focus": "Checkout guide"
+        }
+      ]
+    },
+    {
+      "id": "Cover",
+      "role": "publisher",
+      "url": "",
+      "at": "2026-10-16T09:15:27Z",
+      "lines": [
+        "We have assigned the handbook cover to an illustrator.",
+        "We still welcome volunteers to proofread the index."
+      ],
+      "targets": [
+        {
+          "id": "T03",
+          "focus": "Handbook cover"
+        }
+      ]
+    }
+  ],
+  "removed": [
+    {
+      "id": "Cover",
+      "role": "publisher",
+      "url": "",
+      "at": "2026-10-16T09:15:27Z",
+      "lines": [
+        "We have assigned the handbook cover to an illustrator.",
+        "We still welcome volunteers to proofread the index."
+      ],
+      "targets": [
+        {
+          "id": "T03",
+          "focus": "Handbook cover"
+        }
+      ]
+    }
+  ]
+}

@@ -48,6 +48,8 @@ The first command reconstructs four recorded deliveries in temporary folders, re
 
 ## Continue your own list
 
+[Edit the full list in your browser](https://chenruixu728-wq.github.io/offer-or-ask/prepare.html) or open [the standalone file](../prepare/index.html). Import the most recent list from your watch folder. Change a message, check affected IDs and save the whole list. Compare the preview to the plan command below. The [three-step example](../prepare/README.md) shows how a first run, an updated message and a removal travel through that process.
+
 Keep your inputs, reports and saved progress outside a public checkout. Start once with a complete trusted [local delivery](../docs/RUN.md). Use an existing output directory for `yesterday` in this example. A new watch folder must not exist yet.
 
 ```sh

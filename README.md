@@ -4,6 +4,12 @@
 
 [Check the payment question](https://chenruixu728-wq.github.io/offer-or-ask/watch.html#P13) · [Choose eight sources](https://chenruixu728-wq.github.io/offer-or-ask/field.html) · [Play the 56-second demo](https://chenruixu728-wq.github.io/offer-or-ask/) · [Read the illustrated walkthrough](updates/docs/REVIEW.md) · [Download the ZIP](https://github.com/chenruixu728-wq/offer-or-ask/archive/refs/heads/main.zip)
 
+## Start with your own messages
+
+[Prepare a list](https://chenruixu728-wq.github.io/offer-or-ask/prepare.html) or open [the editor](updates/prepare/index.html) from the ZIP. Add a message, give each question an ID and see which tasks need another reading before launching the model. Save the full list as `current.json`. No manual JSON editing is required.
+
+[Try the library example](https://chenruixu728-wq.github.io/offer-or-ask/prepare.html#library). A volunteer asks about the cover. The organizer later assigns it. The three downloads took 6, 2 and 0 local calls. Inspect the mistaken first reading, the writer check and the [offline replay](updates/prepare/README.md).
+
 ## Keep checking the same list
 
 Open [the four-check example](updates/watch/index.html) from the extracted ZIP. Compare P13 with [a returning task](https://chenruixu728-wq.github.io/offer-or-ask/watch.html#P32). One publisher reply asks for contributor credit. A volunteer's own reply does not confirm a job. Try **Unconfirmed**, record a correction and export. The CSV keeps the earlier decision separate from the new one and identifies each original Harness delivery.

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Prepare a list · Offer or Ask?</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a href="#edit-panel" class="skip">Jump to message</a>
+<header><div class="frame brand"><div><b>Offer or Ask?</b><span>List editor</span></div>
+<span class="local"><i></i>Works offline</span></div></header>
+<main class="frame">
+  <div class="intro">
+    <div>
+      <h1>Prepare the next check</h1>
+      <p>Update one message and see which tasks Spark would read again. No uploads or model calls here.</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="example">Bounty example</button>
+      <button type="button" id="blank">Start blank</button>
+      <button type="button" id="open" class="main">Open previous list</button>
+      <input type="file" id="previousFile" hidden accept=".json,application/json" aria-label="Previous list">
+    </div>
+  </div>
+  <div id="overview" class="bar"><div>
+    <strong id="context">Two example lists</strong>
+    <span id="info">Public GitHub paraphrases · Checks 3 and 4</span>
+  </div><div class="actions">
+    <button type="button" id="compare">Load next list</button>
+    <input type="file" id="nextFile" hidden accept=".json,application/json" aria-label="Next list">
+    <button type="button" id="undo" disabled>Undo</button>
+    <button type="button" id="save" class="main">Save current.json</button>
+  </div></div>
+  <div id="notice" role="status" aria-atomic="true"></div>
+  <section aria-label="Estimated work" class="metrics">
+    <div><strong id="total">–</strong><span>Current tasks</span></div>
+    <div><strong id="same">–</strong><span>Unchanged</span></div>
+    <div><strong id="fresh">–</strong><span>To read</span></div>
+    <div><strong id="gone">–</strong><span>Removed</span></div>
+    <div class="calls"><strong id="calls">–</strong><span>Planned calls</span></div>
+  </section>
+  <details class="report" id="plan">
+    <summary id="planTitle">Review the plan</summary>
+    <p id="cost"></p>
+    <p id="pointers"></p>
+    <ul id="changes"></ul>
+    <p>Counts assume the previous file matches your last verified run. A return after a gap is new to this two-list comparison. Use the watch command to see the full history.</p>
+  </details>
+  <details class="report" id="exercise">
+    <summary>Try a three-step practice list · A library needs a cover</summary>
+    <div class="actions snapshots" role="group" aria-label="Load a recorded input">
+      <button type="button" data-case="1">1 · Start with three tasks</button>
+      <button type="button" data-case="2">2 · An organizer replies</button>
+      <button type="button" data-case="3">3 · Remove two tasks</button>
+    </div>
+    <p id="caseNote">Load a step to inspect the corresponding inputs. The recorded answers below refer to the original exercise only.</p>
+    <div id="recorded" hidden>
+      <p id="finding"></p>
+      <small id="runNote"></small>
+    </div>
+    <p>These fictional messages have no source links. The browser never starts the local model.
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/chenruixu728-wq/offer-or-ask/tree/main/updates/prepare/practice">Inspect the two saved runs</a>.</p>
+  </details>
+  <div class="board">
+    <section class="rail" aria-labelledby="labelRail">
+      <div class="head"><h2 id="labelRail">Messages</h2><button type="button" id="add">+ Add</button></div>
+      <label class="sr" for="search">Find a message, task or ID</label>
+      <input type="search" id="search" spellcheck="false" placeholder="Search text or ID" autocomplete="off">
+      <div class="seg" aria-label="Filter messages" role="group">
+        <button type="button" id="all" aria-pressed="true">All</button>
+        <button type="button" id="changed" aria-pressed="false">To read</button>
+      </div>
+      <div id="results"></div>
+      <div id="messages"></div>
+      <button type="button" id="append">Add JSON files</button>
+      <input type="file" id="moreFiles" hidden multiple accept=".json,application/json" aria-label="Add message files">
+      <small>Combine one or more lists. IDs must be unique.</small>
+    </section>
+    <section id="edit-panel" aria-labelledby="editTitle" tabindex="-1">
+      <div class="head"><h2 id="editTitle">Message</h2><span id="tag"></span></div>
+      <div id="guide"></div>
+      <a id="returnPlan" href="#overview">Review totals and save ↑</a>
+      <div id="prior"></div>
+      <div id="formError" role="alert" tabindex="-1"></div>
+      <form id="editor" spellcheck="false" autocomplete="off" novalidate>
+        <fieldset id="fields">
+          <legend class="sr">Message details</legend>
+          <div class="twocol">
+            <label>Message ID<input id="mid" type="text" dir="ltr" spellcheck="false" required></label>
+            <label>Who wrote it?<select id="role">
+              <option value="other">Another person or unsure</option>
+              <option value="publisher">Publisher or organizer</option>
+            </select></label>
+          </div>
+          <label>GitHub link <span>Optional for practice</span><input id="url" type="text" dir="ltr" inputmode="url" spellcheck="false" placeholder="Issue, pull request or comment"></label>
+          <label>Message time <span>Include seconds and Z or an offset</span>
+            <input type="text" dir="ltr" id="at" placeholder="2026-10-28T15:00:00+08:00" required aria-describedby="utc" spellcheck="false">
+          </label>
+          <small id="utc">The saved list uses UTC.</small>
+          <label>Statements <span>2–6 different lines from this speaker</span>
+            <textarea rows="4" id="lines" placeholder="One statement per line" aria-describedby="limit" required></textarea>
+          </label>
+          <small id="limit">Paraphrase one public message. Keep the context that changes the answer.</small>
+          <div class="head taskHeading"><h3>Tasks in this message</h3><button id="plus" type="button">+ Task</button></div>
+          <p class="muted">Keep the same task ID to follow a question. Start IDs with a letter. A new ID starts a separate record.</p>
+          <div id="targets"></div>
+          <div class="actions bottom">
+            <button type="submit" id="apply" class="main">Apply changes</button>
+            <button type="button" id="discard">Discard draft</button>
+            <button type="button" id="remove" class="remove">Remove message</button>
+          </div>
+        </fieldset>
+      </form>
+      <p id="empty" hidden>Select <strong>+ Add</strong> to write a message, or open a previous list above.</p>
+    </section>
+  </div>
+  <details class="report" id="steps">
+    <summary>Use this list with local Spark</summary>
+    <ol>
+      <li>For a new list, choose <b>Start blank</b>. For a follow-up, open the previous <code>list.json</code> or <code>bulletins.json</code> from a trusted delivery. Change the messages that need it or load a second complete list. A saved decision file is a separate input.</li>
+      <li>Apply your edits, inspect the plan, then save the <b>entire</b> current list. Keep a copy before closing. The page keeps edits in this tab only. The page cannot read a mailbox or confirm a speaker.</li>
+      <li>Install the pinned local runtime using the setup guide. Keep your files outside the public source folder. The examples use <code>../work/current.json</code> and assume the command runs from the repository root.</li>
+    </ol>
+    <h3>First run only</h3>
+    <pre>node updates/run.mjs live ../work/current.json ../work/first
+python -B updates/verify.py ../work/first
+node updates/watch/watch.mjs start ../work/first ../work/watch</pre>
+    <h3>Each later list</h3>
+    <pre>node updates/watch/watch.mjs plan ../work/watch ../work/current.json
+node updates/watch/watch.mjs live ../work/watch ../work/current.json
+node updates/watch/watch.mjs check ../work/watch</pre>
+    <p>Compare the planned IDs with the page before going live. Add the previous progress file to both <code>plan</code> and <code>live</code> to carry over choices. Open the latest numbered folder's <code>review/index.html</code> after the first update. The page estimates work from input lists only. The command verifies the original deliveries.</p>
+  </details>
+  <footer><span>60 messages · 120 tasks · UTF-8 JSON</span><nav aria-label="Related guides">
+    <a href="https://chenruixu728-wq.github.io/offer-or-ask/watch.html#P13" target="_blank" rel="noopener noreferrer">Four recorded checks</a>
+    <a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/main/updates/docs/RUN.md" target="_blank" rel="noopener noreferrer">Setup guide</a>
+  </nav></footer>
+</main>
+<dialog id="confirm" aria-labelledby="promptTitle" aria-describedby="reason">
+  <h2 id="promptTitle">Replace this list?</h2><p id="reason"></p>
+  <div class="actions"><button type="button" id="no" autofocus>Cancel</button><button type="button" id="yes" class="main">Continue</button></div>
+</dialog>
+<script>/*PROGRAM*/</script>
+</body>
+</html>

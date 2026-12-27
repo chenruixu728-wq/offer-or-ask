@@ -41,7 +41,7 @@ Open `runs/my-live-01/updates.html`. Never reuse an existing output folder. You 
 
 For your own case, use **Prepare another note** in the offline page. Choose 2–6 self-contained statements. Give each target a stable ID and a specific focus. When possible split a long thread into dated, single-author messages and include the relevant qualifications. The task assumes a single supporting statement per item. Conflicting statements, pronouns and references to earlier replies may need manual resolution. Prefer the newest authoritative update. Check all original terms before acting.
 
-The editor downloads just one note. To run a batch, prepare a JSON array like [sample.json](../sample.json) with unique item IDs, up to 60 notes and 120 targets. Mark an uncertain writer `other`. A blank link denotes practice. The tool accepts public GitHub issue, pull request or comment links. A user-entered link does not verify the author's authority.
+This first editor downloads one note. For a batch, open the [offline list editor](../prepare/index.html). Choose **Start blank**, then **Add JSON files** to combine exported notes. Edit the tasks, check the planned calls and save the complete list. Follow the [three-step example](../prepare/README.md) or prepare a JSON array like [sample.json](../sample.json) with unique item IDs, up to 60 notes and 120 targets. Mark an uncertain writer `other`. A blank link denotes practice. The tool accepts public GitHub issue, pull request or comment links. A user-entered link does not verify the author's authority.
 
 ```sh
 node updates/run.mjs live bulletin.json runs/my-update

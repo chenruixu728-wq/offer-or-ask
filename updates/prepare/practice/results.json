@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-12-27T11:57:49.5269385Z",
+  "plans": [
+    {
+      "check": 2,
+      "targets": 3,
+      "changed": [
+        "T03"
+      ],
+      "calls": 2,
+      "removed": []
+    },
+    {
+      "check": 3,
+      "targets": 1,
+      "changed": [],
+      "calls": 0,
+      "removed": [
+        "T01",
+        "T02"
+      ]
+    }
+  ],
+  "launches": [
+    {
+      "data": {
+        "sourceSha256": "d3b49553b7c5e8b1c9dd2c7afae501fd1b0230f1fb64ff0cd07a25b15eeb0c81",
+        "traceSha256": "95deb886e2d7380ec0a7513d79f4a3f791963a99771b5bfdc65d7425caae57ef",
+        "receiptSha256": "a536994d6b9316d02b79a9968582b1627f9dd03a7f44592ff23698daa0e7693f",
+        "recipeSha256": "f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc",
+        "started": "2026-12-27T11:59:48.100Z",
+        "startupMs": 1355,
+        "elapsedMs": 21794,
+        "targets": 3,
+        "calls": 6
+      },
+      "results": [
+        {
+          "id": "T01",
+          "effect": "open",
+          "line": 1,
+          "forward": "open 1",
+          "reverse": "open 2",
+          "next_check": "practice"
+        },
+        {
+          "id": "T02",
+          "effect": "open",
+          "line": 2,
+          "forward": "open 2",
+          "reverse": "open 1",
+          "next_check": "practice"
+        },
+        {
+          "id": "T03",
+          "effect": "open",
+          "line": 1,
+          "forward": "open 1",
+          "reverse": "open 2",
+          "next_check": "writer"
+        }
+      ]
+    },
+    {
+      "data": {
+        "sourceSha256": "cb293df877cf77708b18ae014b018f168d7bb677dc91612d5f0f0fe15719e425",
+        "traceSha256": "d1c6f6d077ee371aac1d461a545102011e34bd04d207928917d9cc3c905a8843",
+        "receiptSha256": "9d6914dc750ebeec391dcb3cfbf980ebe3c284d026f543b795c02ca65c6f9c5d",
+        "recipeSha256": "f9c4576d9f6019a11f4595d538aa1690d1ecdb2f85594ee31357d848e19f1adc",
+        "started": "2026-12-27T12:00:19.622Z",
+        "startupMs": 1148,
+        "elapsedMs": 3847,
+        "targets": 1,
+        "calls": 2
+      },
+      "results": [
+        {
+          "id": "T03",
+          "effect": "taken",
+          "line": 1,
+          "forward": "taken 1",
+          "reverse": "taken 2",
+          "next_check": "practice"
+        }
+      ]
+    }
+  ],
+  "last": "bf0311086611d565a148a36296d215136f56d87219af8485108391fc6cb1a632"
+}
