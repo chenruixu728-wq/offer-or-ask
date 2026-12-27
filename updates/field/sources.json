@@ -1,0 +1,98 @@
+{
+  "Examples": {
+    "url": "https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697",
+    "find": "#2302"
+  },
+  "Directory": {
+    "url": "https://github.com/withkarann/aifoxx/issues/595",
+    "find": "Already submitted"
+  },
+  "Queue": {
+    "url": "https://github.com/nick-transition/fitapp/issues/118",
+    "find": "test fixtures"
+  },
+  "Summit": {
+    "url": "https://github.com/kubernetes/community/issues/9269",
+    "find": "Open Roles"
+  },
+  "Frontend": {
+    "url": "https://github.com/PecanProject/pecan/issues/4202",
+    "find": "new contributions"
+  },
+  "Prize": {
+    "url": "https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519",
+    "find": "CrossFoot-Local"
+  },
+  "Slots": {
+    "url": "https://github.com/Ayush441-python/AUREN/issues/523",
+    "find": "paid slots"
+  },
+  "Tutorial": {
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/180",
+    "find": "trie-tutorial"
+  },
+  "Recovery": {
+    "url": "https://github.com/NSPG13/agent-bounties/issues/590",
+    "find": "Parent round 3"
+  },
+  "Invoice": {
+    "url": "https://github.com/Iman-Rashidi/Online-Rechnungsgenerator/issues/1",
+    "find": "Automated testing"
+  },
+  "Threads": {
+    "url": "https://github.com/ZecHub/zec-bounties/issues/426",
+    "find": "PR #301"
+  },
+  "Editor": {
+    "url": "https://github.com/Barman-Zarei/NX-Studio-Code/issues/1",
+    "find": "Testing and compatibility"
+  },
+  "Integration": {
+    "url": "https://github.com/vllm-project/vllm-omni/issues/8889",
+    "find": "Community Help Wanted"
+  },
+  "Registry": {
+    "url": "https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71",
+    "find": "process question"
+  },
+  "Local": {
+    "url": "https://github.com/InferMatrixLab/system1-omni/issues/3",
+    "find": "M-series Macs"
+  },
+  "Policy": {
+    "url": "https://github.com/Principled-Evolution/gopal/issues/17",
+    "find": "Conftest adapter"
+  },
+  "Translate": {
+    "url": "https://github.com/axcore/tartube/issues/799",
+    "find": "By any chance"
+  },
+  "Mirror": {
+    "url": "https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44",
+    "find": "direct"
+  },
+  "Listing": {
+    "url": "https://github.com/IssueHunt/readme/issues/12",
+    "find": "OSS bounty service"
+  },
+  "Window": {
+    "url": "https://github.com/Claws02/electromechanical-hackathon-2026/issues/6",
+    "find": "24-hour window"
+  },
+  "Civic": {
+    "url": "https://github.com/hackforla/CivicTechJobs/issues/729",
+    "find": "Name of Role"
+  },
+  "Desktop": {
+    "url": "https://github.com/hbx12/aura-work/issues/16",
+    "find": "Beginner-friendly tasks"
+  },
+  "Crate": {
+    "url": "https://github.com/Michael-F-Bryan/include_dir/issues/114",
+    "find": "future PRs"
+  },
+  "Icons": {
+    "url": "https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6",
+    "find": "pull requests"
+  }
+}

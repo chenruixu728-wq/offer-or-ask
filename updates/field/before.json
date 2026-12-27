@@ -1,0 +1,21 @@
+{
+  "fixedAt": "2026-12-27T07:46:29.360Z",
+  "base": "26d39200003ea7a639e13891bc8aaafae9f6a712",
+  "manifest": {
+    "PLAN.md": "947c18433f81c58b70e9b4a5aa806770ba68e0d66d9cffb1596ff287b175a0e0",
+    "priority.mjs": "0d6e17d903e01286e063598e82fd6f99b8f8d7b9601c44f247551c62c74376a8",
+    "notices.json": "2ee78ff62e13291977415a443ae9de3f194cb279ed1dce1294efb4bd5c11b863",
+    "key.json": "8e81ec8000ebe3c974fd5903fe6a320496bda42c66122db1226c0add025cdbaf",
+    "sources.json": "6774ff6edbd70ea1317e214a024c691bc569c0e013beb240174ede89e00b13b1",
+    "../infer.mjs": "aaa51799fd9baa48a6f80030145d64047cf02126ba16362c83be02987828d889",
+    "../tests/compare.py": "a0528849e012b95a37da09b55bf843857376eb2861e0f064aea605106afaf6ce",
+    "../review/conflicts.mjs": "aa475215462ceb9280d7e00e2732e097b9cdc582ebe71beb94106ecab8bd8ca1",
+    "../input.mjs": "7c5e58d29ced6258f5279a1374d72c9e54b4da733d099f162b8d4bd8e5c896ea",
+    "../skill/bulletin.py": "15242dd62b59fb74162e50662ca1acb32e92800e667a09793af405ae79a211d0",
+    "../run.mjs": "faa8acf53c9251e1fb399d0c08c3a9e8155832d85df597e5e2154ecab948e2ac",
+    "../delivery.mjs": "18bc43c058f0f53aee0f56a57cf2812722f67b5ef1c6410317ce9216996dd3da",
+    "../page.html": "521f5c72155cd4af65a07e7c5b9c82727ca4e7d039b5dafba0c7f594c14ef839",
+    "../verify.py": "f138f7ecdbab6d7c073adc6b1fb1318e165cecfc576fe2ab5ede94fcaf8ac089",
+    "../../lib/shared.mjs": "13c7e4bf8868b286504446b6808f3c542c915f7f7b10243d375cda6b72ed30f8"
+  }
+}

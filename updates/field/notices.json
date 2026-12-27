@@ -1,0 +1,473 @@
+[
+  {
+    "id": "Examples",
+    "url": "https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697",
+    "at": "2026-12-25T08:25:35Z",
+    "role": "publisher",
+    "lines": [
+      "The Kiro stdio example in PR 2302 merged into staging.",
+      "The same staging pass also merged the Warp stdio example in PR 2304.",
+      "The main branch stayed at its previous revision."
+    ],
+    "targets": [
+      {
+        "id": "P01",
+        "focus": "Kiro stdio example"
+      },
+      {
+        "id": "P02",
+        "focus": "Warp stdio example"
+      }
+    ]
+  },
+  {
+    "id": "Directory",
+    "url": "https://github.com/withkarann/aifoxx/issues/595",
+    "at": "2026-12-25T07:49:42Z",
+    "role": "publisher",
+    "lines": [
+      "The site itself stays online as usual.",
+      "Existing tool submissions are still in the review queue and do not need to be sent again.",
+      "AIFoxx has closed new submissions until the review team resumes work."
+    ],
+    "targets": [
+      {
+        "id": "P03",
+        "focus": "New submissions"
+      },
+      {
+        "id": "P04",
+        "focus": "Existing tool submissions"
+      }
+    ]
+  },
+  {
+    "id": "Queue",
+    "url": "https://github.com/nick-transition/fitapp/issues/118",
+    "at": "2026-12-18T21:15:17Z",
+    "role": "other",
+    "lines": [
+      "The contributor found no entries in the open bounty queue.",
+      "Is there any funded documentation work that a new contributor could propose?",
+      "They want the scope, acceptance criteria and amount confirmed before starting."
+    ],
+    "targets": [
+      {
+        "id": "P05",
+        "focus": "Funded documentation work"
+      }
+    ]
+  },
+  {
+    "id": "Summit",
+    "url": "https://github.com/kubernetes/community/issues/9269",
+    "at": "2026-12-14T20:07:41Z",
+    "role": "publisher",
+    "lines": [
+      "An Overall Event Shadow is needed in person at the Barcelona event.",
+      "The Contributor Activity Communications Lead is also open to volunteers who can only join remotely.",
+      "SIG Contributor Experience will choose people based on the event's needs and their experience."
+    ],
+    "targets": [
+      {
+        "id": "P06",
+        "focus": "Communications Lead"
+      },
+      {
+        "id": "P07",
+        "focus": "Overall Event Shadow"
+      }
+    ]
+  },
+  {
+    "id": "Frontend",
+    "url": "https://github.com/PecanProject/pecan/issues/4202",
+    "at": "2026-12-04T07:41:40Z",
+    "role": "publisher",
+    "lines": [
+      "The team plans to remove its PHP interface in a future release.",
+      "Existing users should prepare to move away from it.",
+      "PEcAn is no longer taking new contributions for code under the web directory."
+    ],
+    "targets": [
+      {
+        "id": "P08",
+        "focus": "Direct contributions to the plugin mirror"
+      },
+      {
+        "id": "P09",
+        "focus": "Web directory contributions"
+      }
+    ]
+  },
+  {
+    "id": "Prize",
+    "url": "https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519",
+    "at": "2026-12-04T06:17:05Z",
+    "role": "publisher",
+    "lines": [
+      "The write-up includes a benchmark and a local run on Apple hardware.",
+      "The tests examine amounts in ten synthetic filing cases.",
+      "CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."
+    ],
+    "targets": [
+      {
+        "id": "P10",
+        "focus": "Eighth HER Hack-Astron prize"
+      }
+    ]
+  },
+  {
+    "id": "Slots",
+    "url": "https://github.com/Ayush441-python/AUREN/issues/523",
+    "at": "2026-12-01T15:39:10Z",
+    "role": "other",
+    "lines": [
+      "The listing described a reward for the first six working integrations.",
+      "An applicant asks which channel to use for a demo.",
+      "Are any paid slots for the API integration left, and can eligibility be checked first?"
+    ],
+    "targets": [
+      {
+        "id": "P11",
+        "focus": "API integration slots"
+      }
+    ]
+  },
+  {
+    "id": "Tutorial",
+    "url": "https://github.com/bad-antics/lateralus-lang/issues/180",
+    "at": "2026-11-17T23:03:10Z",
+    "role": "other",
+    "lines": [
+      "A contributor asks whether the proposed trie tutorial is available and funded at the advertised $25.",
+      "The proposed package would include a runnable example and checks for expected output.",
+      "Nothing has been delivered or paid."
+    ],
+    "targets": [
+      {
+        "id": "P12",
+        "focus": "Funded documentation work"
+      },
+      {
+        "id": "P13",
+        "focus": "Trie tutorial"
+      }
+    ]
+  },
+  {
+    "id": "Recovery",
+    "url": "https://github.com/NSPG13/agent-bounties/issues/590",
+    "at": "2026-11-15T20:09:01Z",
+    "role": "publisher",
+    "lines": [
+      "The recovery for child issue 1531 is complete.",
+      "Parent round 3 remains claimed after the deadline and is unavailable.",
+      "The notice warns readers against putting up any funds."
+    ],
+    "targets": [
+      {
+        "id": "P14",
+        "focus": "Parent round 3"
+      }
+    ]
+  },
+  {
+    "id": "Invoice",
+    "url": "https://github.com/Iman-Rashidi/Online-Rechnungsgenerator/issues/1",
+    "at": "2026-11-08T02:32:56Z",
+    "role": "publisher",
+    "lines": [
+      "The GitHub Pages deployment ran successfully.",
+      "The latest browser test result still needs to be checked.",
+      "Rechnio invites experienced contributors to improve Playwright coverage and CI reliability."
+    ],
+    "targets": [
+      {
+        "id": "P15",
+        "focus": "Playwright coverage"
+      },
+      {
+        "id": "P16",
+        "focus": "GitHub Pages deployment"
+      }
+    ]
+  },
+  {
+    "id": "Threads",
+    "url": "https://github.com/ZecHub/zec-bounties/issues/426",
+    "at": "2026-10-27T23:20:48Z",
+    "role": "other",
+    "lines": [
+      "PR 301 was closed without a merge.",
+      "PR 305 added a general chat for the bounty.",
+      "Could a new contributor take over the two-way submission review threads task? The writer wants confirmation of its remaining scope."
+    ],
+    "targets": [
+      {
+        "id": "P17",
+        "focus": "Two-way submission review threads"
+      },
+      {
+        "id": "P18",
+        "focus": "PR 301"
+      }
+    ]
+  },
+  {
+    "id": "Editor",
+    "url": "https://github.com/Barman-Zarei/NX-Studio-Code/issues/1",
+    "at": "2026-10-27T14:18:22Z",
+    "role": "publisher",
+    "lines": [
+      "NX Studio Code is an open source editor.",
+      "The author seeks help testing the editor and checking compatibility.",
+      "Please suggest a specific improvement in the issue for discussion."
+    ],
+    "targets": [
+      {
+        "id": "P19",
+        "focus": "Editor compatibility"
+      }
+    ]
+  },
+  {
+    "id": "Integration",
+    "url": "https://github.com/vllm-project/vllm-omni/issues/8889",
+    "at": "2026-10-13T12:48:27Z",
+    "role": "publisher",
+    "lines": [
+      "The Clef-Omni team welcomes help with individual milestones.",
+      "One request is for validation volunteers to contribute text and multimodal parity tests.",
+      "Coordinate scope in the issue before starting substantial work."
+    ],
+    "targets": [
+      {
+        "id": "P20",
+        "focus": "M-series Mac benchmarks"
+      },
+      {
+        "id": "P21",
+        "focus": "Multimodal parity tests"
+      }
+    ]
+  },
+  {
+    "id": "Registry",
+    "url": "https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71",
+    "at": "2026-10-11T04:05:59Z",
+    "role": "other",
+    "lines": [
+      "The writer has seen no review on two existing pull requests.",
+      "They ask whether the plugin registry still accepts community submissions.",
+      "The question concerns the process rather than pitching either pull request again."
+    ],
+    "targets": [
+      {
+        "id": "P22",
+        "focus": "IssueHunt contributor submissions"
+      },
+      {
+        "id": "P23",
+        "focus": "Plugin registry submissions"
+      }
+    ]
+  },
+  {
+    "id": "Local",
+    "url": "https://github.com/InferMatrixLab/system1-omni/issues/3",
+    "at": "2026-10-03T07:53:37Z",
+    "role": "publisher",
+    "lines": [
+      "Work on the shared front end and transport belongs in issue 1.",
+      "For local Laya serving on Apple Silicon, volunteers can contribute a single part.",
+      "Help is requested with repeatable benchmarks on M-series Macs, including output checks and hardware details."
+    ],
+    "targets": [
+      {
+        "id": "P24",
+        "focus": "M-series Mac benchmarks"
+      }
+    ]
+  },
+  {
+    "id": "Policy",
+    "url": "https://github.com/Principled-Evolution/gopal/issues/17",
+    "at": "2026-09-29T20:42:43Z",
+    "role": "publisher",
+    "lines": [
+      "GOPAL wants contributors for a Conftest adapter in issue 23.",
+      "Issue 25 seeks a checked failing example for a transparency rule.",
+      "Each linked task sets out its own deliverables and verification steps."
+    ],
+    "targets": [
+      {
+        "id": "P25",
+        "focus": "Conftest adapter"
+      },
+      {
+        "id": "P26",
+        "focus": "Playwright coverage"
+      }
+    ]
+  },
+  {
+    "id": "Translate",
+    "url": "https://github.com/axcore/tartube/issues/799",
+    "at": "2026-09-21T12:47:28Z",
+    "role": "other",
+    "lines": [
+      "The translation site did not show any projects to a visitor.",
+      "Has Tartube stopped accepting translation contributions?"
+    ],
+    "targets": [
+      {
+        "id": "P27",
+        "focus": "Tartube translation contributions"
+      }
+    ]
+  },
+  {
+    "id": "Mirror",
+    "url": "https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44",
+    "at": "2026-09-14T21:24:21Z",
+    "role": "publisher",
+    "lines": [
+      "Direct contributions to the plugin mirror have stopped.",
+      "Contributors should now file their WIT pull requests in the main Pumpkin repository.",
+      "Merged work is copied back to the mirror automatically."
+    ],
+    "targets": [
+      {
+        "id": "P28",
+        "focus": "Direct contributions to the plugin mirror"
+      },
+      {
+        "id": "P29",
+        "focus": "WIT pull requests in main Pumpkin"
+      }
+    ]
+  },
+  {
+    "id": "Listing",
+    "url": "https://github.com/IssueHunt/readme/issues/12",
+    "at": "2026-09-08T03:33:57Z",
+    "role": "other",
+    "lines": [
+      "Is IssueHunt still accepting contributor submissions for open source bounties in 2026?",
+      "Several task links lead to issues that closed years ago.",
+      "The newest and most funded sorts looked alike to the writer."
+    ],
+    "targets": [
+      {
+        "id": "P30",
+        "focus": "Plugin registry submissions"
+      },
+      {
+        "id": "P31",
+        "focus": "IssueHunt contributor submissions"
+      }
+    ]
+  },
+  {
+    "id": "Window",
+    "url": "https://github.com/Claws02/electromechanical-hackathon-2026/issues/6",
+    "at": "2026-08-22T22:12:08Z",
+    "role": "publisher",
+    "lines": [
+      "Entries for the 24-hour hackathon closed on August 22.",
+      "Later commits may remain in the repository but will not count.",
+      "The judges are to post their scores in comments."
+    ],
+    "targets": [
+      {
+        "id": "P32",
+        "focus": "Hackathon entries"
+      }
+    ]
+  },
+  {
+    "id": "Civic",
+    "url": "https://github.com/hackforla/CivicTechJobs/issues/729",
+    "at": "2026-07-25T17:20:45Z",
+    "role": "publisher",
+    "lines": [
+      "The team can adjust duties to match availability. Meetings happen weekly.",
+      "Civic Tech Jobs is recruiting a volunteer Developer Lead with a strong back-end background.",
+      "Allow six hours a week over twelve to twenty-four months."
+    ],
+    "targets": [
+      {
+        "id": "P33",
+        "focus": "Developer Lead"
+      },
+      {
+        "id": "P34",
+        "focus": "Communications Lead"
+      }
+    ]
+  },
+  {
+    "id": "Desktop",
+    "url": "https://github.com/hbx12/aura-work/issues/16",
+    "at": "2026-06-30T22:09:27Z",
+    "role": "publisher",
+    "lines": [
+      "Checks currently pass for Windows, macOS and Ubuntu.",
+      "Aura Work lists contributor onboarding docs as a starter task seeking help.",
+      "Beginners can also help review and improve the Arabic interface text."
+    ],
+    "targets": [
+      {
+        "id": "P35",
+        "focus": "Contributor onboarding docs"
+      },
+      {
+        "id": "P36",
+        "focus": "Arabic interface text"
+      }
+    ]
+  },
+  {
+    "id": "Crate",
+    "url": "https://github.com/Michael-F-Bryan/include_dir/issues/114",
+    "at": "2025-08-12T11:59:37Z",
+    "role": "other",
+    "lines": [
+      "The writer saw that PR 100 merged in June 2024.",
+      "Their company needs patches to the crate.",
+      "They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."
+    ],
+    "targets": [
+      {
+        "id": "P37",
+        "focus": "Future pull requests"
+      },
+      {
+        "id": "P38",
+        "focus": "PR 100"
+      }
+    ]
+  },
+  {
+    "id": "Icons",
+    "url": "https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6",
+    "at": "2024-07-01T16:05:46Z",
+    "role": "publisher",
+    "lines": [
+      "The maintainer points to the replacement icons in another library.",
+      "The au-kaleidos-icons repository no longer accepts pull requests.",
+      "Readers are still welcome to post questions under the notice."
+    ],
+    "targets": [
+      {
+        "id": "P39",
+        "focus": "au-kaleidos-icons pull requests"
+      },
+      {
+        "id": "P40",
+        "focus": "Web directory contributions"
+      }
+    ]
+  }
+]
