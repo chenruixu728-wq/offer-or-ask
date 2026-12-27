@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Prepare a list · Offer or Ask?</title>
+<style>:root{--ink:#152e3c;--sub:#435d69;--teal:#0c6355;--pale:#e3f4ed;--rule:#c5d5d6;--blue:#1d597e;--warm:#934512;--wash:#fff1db;--red:#9e3422;--focus:#225fce}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f3f6f5;font:16px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+header{color:#fff;background:var(--ink)}
+.frame{width:min(1160px,93%);margin:0 auto}
+.brand,.actions,.bar,.intro,.head,footer,nav,.metrics>div,.rowTitle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{min-height:63px;padding:12px 0;font-size:14px}
+.brand b{font-family:Georgia,serif;font-size:22px;letter-spacing:-.5px}
+.brand div span{color:#c9dfdf;border-left:1px solid #77919d;margin-left:14px;padding-left:14px}
+.local{font-size:13px;display:inline-flex;align-items:center;gap:8px;color:#e1faf3}
+.local i{height:8px;width:8px;background:#7cdbb7;border-radius:50%}
+.intro{margin:25px 0 22px;gap:15px}
+.intro>div:first-child{flex:1 1 410px}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(31px,4vw,45px)/1.12 Georgia,serif;letter-spacing:-1.3px;margin-bottom:8px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.5px}
+h3{font-size:16px}
+.intro p{max-width:63ch;color:var(--sub)}
+button,input,textarea,select{font:inherit;max-width:100%;min-width:0;border:1px solid #81979d;border-radius:7px;background:#fff;color:var(--ink)}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{font-size:14px;font-weight:660;line-height:1.4;min-height:40px;padding:8px 14px}
+button:hover:enabled{background:#eff6f6;border-color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+.main,.main:enabled:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.main:enabled:hover{background:#06463e}
+.remove{color:var(--red);border-color:#c99d94}
+button.remove:enabled:hover{background:#fff5eb;border-color:var(--red)}
+.actions{justify-content:flex-start;gap:7px}
+.bar,.board>section,.report,.metrics{background:white;border-radius:13px;border:1px solid var(--rule)}
+.bar{padding:13px 18px;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.bar span{display:block;color:var(--sub);font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden;border-radius:0;border-top:none}
+.metrics div{flex-direction:column;gap:0;align-items:start;padding:14px 18px;border-right:1px solid #dae4e5}
+.metrics strong{font-size:29px;font-weight:680;line-height:1.18;font-variant-numeric:tabular-nums}
+.metrics span{font-size:14px;color:var(--sub)}
+.metrics .calls{background:var(--ink);color:#fff;border:0}
+.calls span{color:#d8edeb}
+.report{padding:0;overflow:hidden}
+#plan{border-radius:0 0 13px 13px;border-top:none}
+summary{font-size:15px;font-weight:670;color:var(--blue);padding:12px 18px}
+summary:hover,a:hover{text-decoration:underline}
+.report>p,.report>h3,.report>pre{margin:0 18px 14px}
+.report>ol,.report>ul{padding:0 20px 0 37px;margin-top:0}
+.report li{margin:5px 0}
+.report li button{margin-right:8px}
+.report>pre{background:#eef4f5;color:#15394d;border-radius:8px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+code,pre{font-size:14px}
+.board{display:grid;grid-template-columns:minmax(232px,31fr) minmax(0,69fr);align-items:start;margin:20px 0;gap:18px}
+.board>section{min-width:0;padding:20px}
+.head{margin:0 0 12px;gap:6px}
+.head button{min-height:35px;padding:6px 12px}
+#guide,#formError:not(:empty),#notice:not(:empty){background:#eaf2f8;border-left:4px solid var(--blue);font-size:14px;padding:10px 14px;border-radius:4px}
+#guide{margin-bottom:12px}
+#notice:not(:empty){background:var(--pale);border-color:var(--teal)}
+#notice[data-error]:not(:empty),#formError:not(:empty){color:#7f2719;background:#fff0eb;border-color:#b13b29}
+#formError:not(:empty){margin:12px 0;font-size:16px}
+#prior details{background:#f5f7f8;border-radius:7px;margin-bottom:9px;font-size:14px}
+#prior summary{padding:8px 12px}
+#prior p{padding:0 12px 10px}
+#prior ol{margin:0 10px 7px;padding-left:27px}
+#tag,.mark{font-weight:690;color:var(--teal);background:var(--pale);padding:4px 9px;border-radius:5px;font-size:13px}
+#tag.new,.mark.new{color:var(--warm);background:var(--wash)}
+fieldset{padding:0;border:0;margin:0;min-inline-size:0}
+label{display:block;font-size:14px;font-weight:660;margin-top:12px}
+label span,small,.muted,#results{font-size:13px;color:var(--sub);font-weight:420}
+label span{margin-left:6px}
+input,textarea,select{padding:9px 11px;display:block;width:100%;min-height:42px;font-size:16px;font-weight:400;margin-top:4px;line-height:1.45}
+textarea{resize:vertical}
+small{display:block;margin-top:4px}
+.twocol,.target{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 13px}
+.taskHeading{margin:18px 0 5px;padding-top:14px;border-top:1px solid var(--rule)}
+.target{grid-template-columns:minmax(80px,1fr) minmax(0,3.3fr) auto;align-items:end;gap:0 9px}
+.target button{min-height:43px}
+.bottom{margin-top:20px;border-top:1px solid var(--rule);padding-top:15px}
+#remove{margin-left:auto}
+.seg{display:flex;gap:7px;margin:10px 0}
+.seg button{flex:1;min-height:36px;padding:6px}
+.seg [aria-pressed=true],.seg [aria-pressed=true]:enabled:hover{color:#fff;background:var(--ink);border-color:var(--ink)}
+#messages{max-height:690px;overflow:auto;scrollbar-gutter:stable;padding:5px 6px 6px 0}
+#messages button{display:block;width:100%;padding:12px 10px;text-align:left;font-weight:500;margin-top:6px;border-color:#d2dedf;overflow-wrap:anywhere}
+#messages button[aria-current=true]{border-color:var(--teal);background:#effaf6;box-shadow:inset 3px 0 var(--teal)}
+#messages :focus-visible{outline-offset:-3px}
+.rowTitle{font-weight:700;font-size:14px;gap:5px;margin-bottom:4px}
+#messages small{font-size:12px}
+a{color:var(--blue);text-underline-offset:3px}
+footer{margin:20px 0 48px;font-size:14px;color:var(--sub)}
+nav{gap:14px}
+dialog{width:min(92%,440px);border:1px solid var(--rule);padding:22px;border-radius:12px;color:inherit}
+dialog::backdrop{background:rgba(15,38,51,.52)}
+dialog p{margin:12px 0 18px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:absolute;top:6px;left:8px;background:white;padding:12px;z-index:5}
+@media(max-width:800px){
+ .board{grid-template-columns:1fr;gap:13px}
+ .board>section{padding:16px}
+ #messages{max-height:230px}
+ .metrics div{padding:11px}
+ .intro{margin:18px 0}
+ #remove{margin-left:0}
+}
+@media(max-width:580px){
+ .frame{width:94%}
+ .brand{min-height:50px;gap:4px}
+ .brand b{font-size:19px}
+ .brand div span{font-size:12px;margin-left:7px;padding-left:7px}
+ .local{font-size:12px;gap:4px}
+ .intro p{font-size:15px}
+ .intro .actions,.bar .actions{width:100%;gap:5px}
+ .actions button{flex-grow:1;padding:8px 9px}
+ .bar{padding:12px}
+ .metrics{grid-template-columns:1fr 1fr}
+ .metrics div{flex-direction:row;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid #e5eded}
+ .metrics strong{font-size:23px}
+ .metrics span{font-size:13px}
+ .metrics .calls{grid-column:1/-1;justify-content:flex-start;gap:12px;padding:9px 12px}
+ .board>section{padding:13px}
+ .twocol{display:block}
+ .target{grid-template-columns:1fr auto}
+ .target label:nth-child(2){grid-row:2;grid-column:1/-1;margin-top:5px}
+ .target button{grid-column:2;grid-row:1}
+ .report>pre,.report>p,.report>h3{margin-left:12px;margin-right:12px}
+}
+@media(max-width:366px){.brand div span{display:none}.metrics div{padding:7px}.metrics span{font-size:12px}}
+
+#exercise{margin-top:10px}
+.snapshots{margin:0 18px 14px}
+.snapshots [aria-pressed=true]{background:var(--ink);color:#fff}
+#recorded{padding:13px 16px;border-left:4px solid var(--teal);background:var(--pale);margin:0 18px 12px}
+#recorded small{font-size:14px}
+#append{width:100%;margin-top:10px}
+#returnPlan{display:inline-block;margin-bottom:8px;font-size:14px}
+#overview{scroll-margin-block-start:8px}
+@media(max-width:580px){#recorded,.snapshots{margin-left:12px;margin-right:12px}}
+</style>
+</head>
+<body>
+<a href="#edit-panel" class="skip">Jump to message</a>
+<header><div class="frame brand"><div><b>Offer or Ask?</b><span>List editor</span></div>
+<span class="local"><i></i>Works offline</span></div></header>
+<main class="frame">
+  <div class="intro">
+    <div>
+      <h1>Prepare the next check</h1>
+      <p>Update one message and see which tasks Spark would read again. No uploads or model calls here.</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="example">Bounty example</button>
+      <button type="button" id="blank">Start blank</button>
+      <button type="button" id="open" class="main">Open previous list</button>
+      <input type="file" id="previousFile" hidden accept=".json,application/json" aria-label="Previous list">
+    </div>
+  </div>
+  <div id="overview" class="bar"><div>
+    <strong id="context">Two example lists</strong>
+    <span id="info">Public GitHub paraphrases · Checks 3 and 4</span>
+  </div><div class="actions">
+    <button type="button" id="compare">Load next list</button>
+    <input type="file" id="nextFile" hidden accept=".json,application/json" aria-label="Next list">
+    <button type="button" id="undo" disabled>Undo</button>
+    <button type="button" id="save" class="main">Save current.json</button>
+  </div></div>
+  <div id="notice" role="status" aria-atomic="true"></div>
+  <section aria-label="Estimated work" class="metrics">
+    <div><strong id="total">–</strong><span>Current tasks</span></div>
+    <div><strong id="same">–</strong><span>Unchanged</span></div>
+    <div><strong id="fresh">–</strong><span>To read</span></div>
+    <div><strong id="gone">–</strong><span>Removed</span></div>
+    <div class="calls"><strong id="calls">–</strong><span>Planned calls</span></div>
+  </section>
+  <details class="report" id="plan">
+    <summary id="planTitle">Review the plan</summary>
+    <p id="cost"></p>
+    <p id="pointers"></p>
+    <ul id="changes"></ul>
+    <p>Counts assume the previous file matches your last verified run. A return after a gap is new to this two-list comparison. Use the watch command to see the full history.</p>
+  </details>
+  <details class="report" id="exercise">
+    <summary>Try a three-step practice list · A library needs a cover</summary>
+    <div class="actions snapshots" role="group" aria-label="Load a recorded input">
+      <button type="button" data-case="1">1 · Start with three tasks</button>
+      <button type="button" data-case="2">2 · An organizer replies</button>
+      <button type="button" data-case="3">3 · Remove two tasks</button>
+    </div>
+    <p id="caseNote">Load a step to inspect the corresponding inputs. The recorded answers below refer to the original exercise only.</p>
+    <div id="recorded" hidden>
+      <p id="finding"></p>
+      <small id="runNote"></small>
+    </div>
+    <p>These fictional messages have no source links. The browser never starts the local model.
+    <a target="_blank" rel="noopener noreferrer" href="https://github.com/chenruixu728-wq/offer-or-ask/tree/main/updates/prepare/practice">Inspect the two saved runs</a>.</p>
+  </details>
+  <div class="board">
+    <section class="rail" aria-labelledby="labelRail">
+      <div class="head"><h2 id="labelRail">Messages</h2><button type="button" id="add">+ Add</button></div>
+      <label class="sr" for="search">Find a message, task or ID</label>
+      <input type="search" id="search" spellcheck="false" placeholder="Search text or ID" autocomplete="off">
+      <div class="seg" aria-label="Filter messages" role="group">
+        <button type="button" id="all" aria-pressed="true">All</button>
+        <button type="button" id="changed" aria-pressed="false">To read</button>
+      </div>
+      <div id="results"></div>
+      <div id="messages"></div>
+      <button type="button" id="append">Add JSON files</button>
+      <input type="file" id="moreFiles" hidden multiple accept=".json,application/json" aria-label="Add message files">
+      <small>Combine one or more lists. IDs must be unique.</small>
+    </section>
+    <section id="edit-panel" aria-labelledby="editTitle" tabindex="-1">
+      <div class="head"><h2 id="editTitle">Message</h2><span id="tag"></span></div>
+      <div id="guide"></div>
+      <a id="returnPlan" href="#overview">Review totals and save ↑</a>
+      <div id="prior"></div>
+      <div id="formError" role="alert" tabindex="-1"></div>
+      <form id="editor" spellcheck="false" autocomplete="off" novalidate>
+        <fieldset id="fields">
+          <legend class="sr">Message details</legend>
+          <div class="twocol">
+            <label>Message ID<input id="mid" type="text" dir="ltr" spellcheck="false" required></label>
+            <label>Who wrote it?<select id="role">
+              <option value="other">Another person or unsure</option>
+              <option value="publisher">Publisher or organizer</option>
+            </select></label>
+          </div>
+          <label>GitHub link <span>Optional for practice</span><input id="url" type="text" dir="ltr" inputmode="url" spellcheck="false" placeholder="Issue, pull request or comment"></label>
+          <label>Message time <span>Include seconds and Z or an offset</span>
+            <input type="text" dir="ltr" id="at" placeholder="2026-10-28T15:00:00+08:00" required aria-describedby="utc" spellcheck="false">
+          </label>
+          <small id="utc">The saved list uses UTC.</small>
+          <label>Statements <span>2–6 different lines from this speaker</span>
+            <textarea rows="4" id="lines" placeholder="One statement per line" aria-describedby="limit" required></textarea>
+          </label>
+          <small id="limit">Paraphrase one public message. Keep the context that changes the answer.</small>
+          <div class="head taskHeading"><h3>Tasks in this message</h3><button id="plus" type="button">+ Task</button></div>
+          <p class="muted">Keep the same task ID to follow a question. Start IDs with a letter. A new ID starts a separate record.</p>
+          <div id="targets"></div>
+          <div class="actions bottom">
+            <button type="submit" id="apply" class="main">Apply changes</button>
+            <button type="button" id="discard">Discard draft</button>
+            <button type="button" id="remove" class="remove">Remove message</button>
+          </div>
+        </fieldset>
+      </form>
+      <p id="empty" hidden>Select <strong>+ Add</strong> to write a message, or open a previous list above.</p>
+    </section>
+  </div>
+  <details class="report" id="steps">
+    <summary>Use this list with local Spark</summary>
+    <ol>
+      <li>For a new list, choose <b>Start blank</b>. For a follow-up, open the previous <code>list.json</code> or <code>bulletins.json</code> from a trusted delivery. Change the messages that need it or load a second complete list. A saved decision file is a separate input.</li>
+      <li>Apply your edits, inspect the plan, then save the <b>entire</b> current list. Keep a copy before closing. The page keeps edits in this tab only. The page cannot read a mailbox or confirm a speaker.</li>
+      <li>Install the pinned local runtime using the setup guide. Keep your files outside the public source folder. The examples use <code>../work/current.json</code> and assume the command runs from the repository root.</li>
+    </ol>
+    <h3>First run only</h3>
+    <pre>node updates/run.mjs live ../work/current.json ../work/first
+python -B updates/verify.py ../work/first
+node updates/watch/watch.mjs start ../work/first ../work/watch</pre>
+    <h3>Each later list</h3>
+    <pre>node updates/watch/watch.mjs plan ../work/watch ../work/current.json
+node updates/watch/watch.mjs live ../work/watch ../work/current.json
+node updates/watch/watch.mjs check ../work/watch</pre>
+    <p>Compare the planned IDs with the page before going live. Add the previous progress file to both <code>plan</code> and <code>live</code> to carry over choices. Open the latest numbered folder's <code>review/index.html</code> after the first update. The page estimates work from input lists only. The command verifies the original deliveries.</p>
+  </details>
+  <footer><span>60 messages · 120 tasks · UTF-8 JSON</span><nav aria-label="Related guides">
+    <a href="https://chenruixu728-wq.github.io/offer-or-ask/watch.html#P13" target="_blank" rel="noopener noreferrer">Four recorded checks</a>
+    <a href="https://github.com/chenruixu728-wq/offer-or-ask/blob/main/updates/docs/RUN.md" target="_blank" rel="noopener noreferrer">Setup guide</a>
+  </nav></footer>
+</main>
+<dialog id="confirm" aria-labelledby="promptTitle" aria-describedby="reason">
+  <h2 id="promptTitle">Replace this list?</h2><p id="reason"></p>
+  <div class="actions"><button type="button" id="no" autofocus>Cancel</button><button type="button" id="yes" class="main">Continue</button></div>
+</dialog>
+<script>'use strict';
+(()=>{
+// Shared by the local page and the Node tests. Never load model output as input.
+
+
+const asciiId=/^[A-Za-z0-9_-]{1,32}$/;
+const source=/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:issues|pull)\/[1-9]\d*(?:#(?:issuecomment|discussion_r)-?\d+)?$/;
+const forbidden=/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\ud800-\udfff]/u;
+const bytes=s=>new TextEncoder().encode(s).byteLength;
+function expect(ok,why){if (!ok) throw Error(why);}
+function fields(obj,keys,where){
+  expect(obj && !Array.isArray(obj) && typeof obj==='object' &&
+    Object.keys(obj).length===keys.length && keys.every(k=>Object.hasOwn(obj,k)),
+    where+' needs exactly these fields: '+keys.join(', ')+'.');
+}
+function plain(s,limit,where){
+  expect(typeof s==='string' && s && s===s.trim() && !forbidden.test(s),
+    where+' needs one line of plain text with no spaces at the ends.');
+  expect(bytes(s)<=limit,where+' is too long. Limit: '+limit+' UTF-8 bytes.');
+}
+function identifier(s,seen,where){
+  expect(typeof s==='string' && asciiId.test(s),where+' needs 1–32 letters A–Z, digits, dashes or underscores.');
+  expect(!seen.has(s),where+' is already used ('+s+'). Keep each ID unique.');
+  seen.add(s);
+}
+
+// UTC and numeric offsets are explicit. Never fill a missing time from this computer.
+function canonicalTime(raw) {
+  const syntax='Use a real date and time with seconds and zone, e.g. 2026-10-28T07:00:00Z.';
+  expect(typeof raw==='string',syntax);
+  const m=/^(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d:\d\d)(Z|[+-]\d\d:\d\d)$/.exec(raw);
+  expect(m && !m[1].startsWith('0000-'),syntax);
+  const utc=m[1]+'T'+m[2]+'Z';
+  const wall=new Date(utc);
+  expect(Number.isFinite(+wall) && wall.toISOString().replace('.000Z','Z')===utc,syntax);
+  let minute=0;
+  if(m[3]!=='Z'){
+    const h=Number(m[3].slice(1,3)),n=Number(m[3].slice(-2));
+    expect(h<=14 && n<60 && (h<14 || n===0) && m[3]!=='-00:00',syntax);
+    minute=(h*60+n)*(m[3][0]==='+'?1:-1);
+  }
+  const z=new Date(+wall-minute*60000);
+  expect(z.getUTCFullYear()>0 && z.getUTCFullYear()<=9999,syntax);
+  return z.toISOString().replace('.000Z','Z');
+}
+
+function validate(notes) {
+  expect(Array.isArray(notes) && notes.length && notes.length<=60,
+    'Choose a list of 1–60 messages. Use the input list, not saved review decisions.');
+  const groups=new Set(),ids=new Set(),roles=new Map();
+  for(const [i,n] of notes.entries()){
+    const at='Message '+(i+1);
+    fields(n,['id','at','url','role','lines','targets'],at);
+    identifier(n.id,groups,at+' ID');
+    const name='Message '+n.id;
+    expect(['other','publisher'].includes(n.role),name+' needs a speaker label.');
+    expect(typeof n.url==='string' && (n.url==='' ||
+      (n.url.length<=350 && source.test(n.url) && new URL(n.url).href===n.url)),
+      name+' needs a GitHub issue, pull request or comment link. Leave blank for practice.');
+    if(n.url){
+      expect(!roles.has(n.url) || roles.get(n.url)===n.role,
+        name+' gives the same source link a different speaker. Check both labels.');
+      roles.set(n.url,n.role);
+    }
+    let ok=false;
+    try{ok=canonicalTime(n.at)===n.at;}catch{}
+    expect(ok,name+' needs an exact UTC timestamp such as 2026-10-28T07:00:00Z.');
+    expect(Array.isArray(n.lines) && n.lines.length>=2 && n.lines.length<=6 &&
+      new Set(n.lines).size===n.lines.length,name+' needs 2–6 different statements, one per line.');
+    n.lines.forEach((s,j)=>plain(s,400,name+', line '+(j+1)));
+    expect(bytes(n.lines.join(''))<=1600,name+' exceeds 1,600 bytes of statements.');
+    expect(Array.isArray(n.targets) && n.targets.length,name+' needs at least one task.');
+    for(const [j,t] of n.targets.entries()){
+      const item=name+', task '+(j+1);
+      fields(t,['id','focus'],item);
+      identifier(t.id,ids,item+' ID');
+      expect(!t.id.startsWith('-'),'Start task '+t.id+' without a dash so it can run alone in a later CSV check.');
+      plain(t.focus,180,'Task '+t.id);
+    }
+    expect(ids.size<=120,'Use no more than 120 tasks per list.');
+  }
+  return notes;
+}
+
+function readInput(data) {
+  expect(data instanceof Uint8Array && data.byteLength<=1048576,'Use a list up to 1 MiB.');
+  let list;
+  try{list=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data));}
+  catch{throw Error('Could not read a UTF-8 JSON list. Your previous list is intact.');}
+  return validate(list);
+}
+
+function nextId(prefix,previous,current,extra=[]) {
+  const notes=previous.concat(current);
+  const used=new Set([...(prefix==='M'?notes:notes.flatMap(n=>n.targets)).map(n=>n.id),...extra]);
+  for(let i=1;i<=used.size+1;i++){
+    const name=prefix+String(i).padStart(2,'0');
+    if(!used.has(name))return name;
+  }
+}
+
+function summary(previous,current) {
+  if(previous.length)validate(previous);
+  if(current.length)validate(current);
+  const targets=messages=>messages.flatMap(n=>n.targets);
+  let rows;
+  if(previous.length && current.length){
+    rows=partition(previous,current).rows;
+  }else{
+    rows=targets(current.length?current:previous).map(t=>({
+      id:t.id,kind:current.length?'added':'removed',origin:current.length?'delta':null,fields:[]
+    }));
+  }
+  const fresh=rows.filter(r=>r.origin==='delta').map(r=>r.id);
+  const reuse=rows.filter(r=>r.origin==='earlier').map(r=>r.id);
+  const removed=rows.filter(r=>r.origin===null).map(r=>r.id);
+  return {rows,fresh,reuse,removed,calls:2*fresh.length,count:fresh.length+reuse.length};
+}
+
+function writeInput(notes) {
+  return JSON.stringify(validate(notes),null,2)+'\n';
+}
+
+function combine(notes,files) {
+  expect(Array.isArray(files) && files.length>0 && files.length<=60,'Choose 1–60 JSON files.');
+  expect(files.reduce((sum,file)=>sum+file.byteLength,0)<=1048576,'Choose at most 1 MiB of JSON at a time.');
+  const appended=files.flatMap(data=>readInput(data));
+  return validate([...notes,...appended]);
+}
+
+const tasks=validate;
+// Plan from two snapshots only. No model output, reviewer choice or answer key is visible here.
+
+
+const thread = url=>url.split('#', 1)[0];
+const sameLines = (a,b)=>a.length===b.length && a.every((s,i)=>s===b[i]);
+const changed = (a,b)=>['id','role','at','url'].filter(k=>a[k]!==b[k])
+  .concat(sameLines(a.lines,b.lines)?[]:['lines']);
+
+function state(before, after, fields) {
+  if (!before) return 'added';
+  if (!after) return 'removed';
+  if (!fields.length) return 'same';
+  if (fields.includes('id') || fields.includes('focus') ||
+      thread(before.url)!==thread(after.url)) return 'replaced';
+  if (after.at<before.at) return 'older';
+  if (after.at>before.at && after.url.includes('#') && before.url!==after.url) {
+    return after.role==='publisher' ? 'publisher' : 'participant';
+  }
+  return 'edited';
+}
+
+function expand(notes) {
+  tasks(notes);
+  return new Map(notes.flatMap(note=>note.targets.map(t=>[t.id,{note,target:t}])));
+}
+
+function partition(earlier, later) {
+  const old=expand(earlier), now=expand(later);
+  const rows=[], delta=[];
+  for (const note of later) {
+    const targets=[];
+    for (const target of note.targets) {
+      const prior=old.get(target.id);
+      const fields=prior ? changed(prior.note,note) : [];
+      if (prior && prior.target.focus!==target.focus) fields.push('focus');
+      const kind=state(prior?.note,note,fields);
+      rows.push({id:target.id,kind,fields,origin:kind==='same'?'earlier':'delta'});
+      if (kind!=='same') targets.push(target);
+    }
+    if (targets.length) delta.push({...note,targets});
+  }
+  for (const id of old.keys()) {
+    if (!now.has(id)) rows.push({id,kind:'removed',fields:[],origin:null});
+  }
+  if (delta.length) tasks(delta);
+  return {rows,delta};
+}
+
+const examples=[[{"id":"Summit","role":"publisher","url":"https://github.com/kubernetes/community/issues/9269#issuecomment-7712310781","at":"2026-12-14T20:07:41Z","lines":["The organizers have filled the volunteer team needed for current KubeCon EU planning.","They expect further opportunities around individual events and future cycles."],"targets":[{"id":"V01","focus":"Current KubeCon EU planning volunteers"}]},{"id":"Translate","role":"publisher","url":"https://github.com/axcore/tartube/issues/799#issuecomment-5760721516","at":"2026-09-21T12:47:28Z","lines":["The maintainer removed the broken Weblate page and may rewrite the application.","They advise against starting new translation work on this release.","They still welcome existing Tartube translation contributions."],"targets":[{"id":"V02","focus":"Existing Tartube translation contributions"}]},{"id":"Desktop","role":"publisher","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4589340930","at":"2026-06-01T03:41:03Z","lines":["The author opened a tracking issue for desktop accessibility automation.","There are now separate tasks for Windows and macOS accessibility backends.","Direct coordinate control would remain available as a fallback."],"targets":[{"id":"P35","focus":"Contributor onboarding docs"},{"id":"P36","focus":"Arabic interface text"}]},{"id":"Queue","role":"other","url":"https://github.com/nick-transition/fitapp/issues/118#issuecomment-7853555815","at":"2026-12-18T21:15:17Z","lines":["A contributor asks what review is required for an automated calendar regression test.","They also ask if any such test work has a funded bounty."],"targets":[{"id":"P05","focus":"Funded documentation work"}]},{"id":"Registry","role":"other","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71#issuecomment-6095600122","at":"2026-10-10T08:17:30Z","lines":["A reader expects the pending plugin submissions to get a review.","The reader thinks the team is busy."],"targets":[{"id":"P23","focus":"Plugin registry submissions"}]},{"id":"Civic","role":"other","url":"https://github.com/hackforla/CivicTechJobs/issues/729#issuecomment-5079456900","at":"2026-07-25T17:20:45Z","lines":["A commenter expresses interest in this Developer Lead role.","They request a conversation about the position."],"targets":[{"id":"P33","focus":"Developer Lead"}]},{"id":"Tutorial","role":"other","url":"https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963035284","at":"2026-11-17T22:37:21Z","lines":["The original proposer tested a local correction related to the trie tutorial.","They are still waiting for answers on tutorial availability, funding and tool use.","They have made no payment claim."],"targets":[{"id":"P13","focus":"Trie tutorial"}]},{"id":"Threads","role":"other","url":"https://github.com/ZecHub/zec-bounties/issues/426#issuecomment-6456019959","at":"2026-10-27T23:20:48Z","lines":["The requester asks about a separate notification task if the original work is unavailable.","They have neither claimed a task nor begun implementation."],"targets":[{"id":"P17","focus":"Two-way submission review threads"}]},{"id":"Slots","role":"other","url":"https://github.com/Ayush441-python/AUREN/issues/523","at":"2026-12-01T15:30:43Z","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"targets":[{"id":"P11","focus":"API integration slots"}]},{"id":"Policy","role":"publisher","url":"https://github.com/Principled-Evolution/gopal/issues/17","at":"2026-05-14T12:24:57Z","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"targets":[{"id":"P25","focus":"Conftest adapter"}]},{"id":"Mirror","role":"publisher","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","at":"2026-09-14T21:24:21Z","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"targets":[{"id":"P28","focus":"Direct contributions to the plugin mirror"},{"id":"P29","focus":"WIT pull requests in main Pumpkin"}]},{"id":"Listing","role":"other","url":"https://github.com/IssueHunt/readme/issues/12","at":"2026-09-08T03:33:57Z","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"targets":[{"id":"P31","focus":"IssueHunt contributor submissions"}]},{"id":"Crate","role":"other","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","at":"2025-08-12T11:59:37Z","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"targets":[{"id":"P37","focus":"Future pull requests"}]},{"id":"Icons","role":"publisher","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","at":"2024-07-01T16:05:46Z","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"targets":[{"id":"P39","focus":"au-kaleidos-icons pull requests"}]},{"id":"Examples","role":"publisher","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","at":"2026-12-25T08:25:35Z","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"targets":[{"id":"P01","focus":"Kiro stdio example"},{"id":"P02","focus":"Warp stdio example"}]},{"id":"Prize","role":"publisher","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","at":"2026-12-04T06:17:05Z","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"targets":[{"id":"P10","focus":"Eighth HER Hack-Astron prize"}]},{"id":"Directory","role":"publisher","url":"https://github.com/withkarann/aifoxx/issues/595","at":"2026-12-25T07:12:58Z","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"targets":[{"id":"P03","focus":"New submissions"},{"id":"P04","focus":"Existing tool submissions"}]},{"id":"Editor","role":"publisher","url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","at":"2026-10-27T14:18:22Z","lines":["NX Studio Code is an open source editor.","The author seeks help testing the editor and checking compatibility.","Please suggest a specific improvement in the issue for discussion."],"targets":[{"id":"P19","focus":"Editor compatibility"}]}],[{"id":"Summit","role":"publisher","url":"https://github.com/kubernetes/community/issues/9269#issuecomment-7712310781","at":"2026-12-14T20:07:41Z","lines":["The organizers have filled the volunteer team needed for current KubeCon EU planning.","They expect further opportunities around individual events and future cycles."],"targets":[{"id":"V01","focus":"Current KubeCon EU planning volunteers"}]},{"id":"Translate","role":"publisher","url":"https://github.com/axcore/tartube/issues/799#issuecomment-5760721516","at":"2026-09-21T12:47:28Z","lines":["The maintainer removed the broken Weblate page and may rewrite the application.","They advise against starting new translation work on this release.","They still welcome existing Tartube translation contributions."],"targets":[{"id":"V02","focus":"Existing Tartube translation contributions"}]},{"id":"Desktop","role":"publisher","url":"https://github.com/hbx12/aura-work/issues/16#issuecomment-4848311271","at":"2026-06-30T22:09:17Z","lines":["The project author asks the contributor bot to credit a participant.","The requested credit is for an idea."],"targets":[{"id":"P35","focus":"Contributor onboarding docs"},{"id":"P36","focus":"Arabic interface text"}]},{"id":"Queue","role":"other","url":"https://github.com/nick-transition/fitapp/issues/118#issuecomment-7853555815","at":"2026-12-18T21:15:17Z","lines":["A contributor asks what review is required for an automated calendar regression test.","They also ask if any such test work has a funded bounty."],"targets":[{"id":"P05","focus":"Funded documentation work"}]},{"id":"Registry","role":"other","url":"https://github.com/MiniMax-AI/MiniMax-Code-Plugins/issues/71#issuecomment-6095600122","at":"2026-10-10T08:17:30Z","lines":["A reader expects the pending plugin submissions to get a review.","The reader thinks the team is busy."],"targets":[{"id":"P23","focus":"Plugin registry submissions"}]},{"id":"Civic","role":"other","url":"https://github.com/hackforla/CivicTechJobs/issues/729#issuecomment-5079456900","at":"2026-07-25T17:20:45Z","lines":["A commenter expresses interest in this Developer Lead role.","They request a conversation about the position."],"targets":[{"id":"P33","focus":"Developer Lead"}]},{"id":"Tutorial","role":"other","url":"https://github.com/bad-antics/lateralus-lang/issues/180#issuecomment-6963064047","at":"2026-11-17T22:38:46Z","lines":["Another commenter is interested in the tutorial bounty.","The commenter asks how the payout would be made."],"targets":[{"id":"P13","focus":"Trie tutorial"}]},{"id":"Threads","role":"other","url":"https://github.com/ZecHub/zec-bounties/issues/426#issuecomment-6456019959","at":"2026-10-27T23:20:48Z","lines":["The requester asks about a separate notification task if the original work is unavailable.","They have neither claimed a task nor begun implementation."],"targets":[{"id":"P17","focus":"Two-way submission review threads"}]},{"id":"Slots","role":"other","url":"https://github.com/Ayush441-python/AUREN/issues/523","at":"2026-12-01T15:30:43Z","lines":["The listing described a reward for the first six working integrations.","An applicant asks which channel to use for a demo.","Are any paid slots for the API integration left, and can eligibility be checked first?"],"targets":[{"id":"P11","focus":"API integration slots"}]},{"id":"Policy","role":"publisher","url":"https://github.com/Principled-Evolution/gopal/issues/17","at":"2026-05-14T12:24:57Z","lines":["GOPAL wants contributors for a Conftest adapter in issue 23.","Issue 25 seeks a checked failing example for a transparency rule.","Each linked task sets out its own deliverables and verification steps."],"targets":[{"id":"P25","focus":"Conftest adapter"}]},{"id":"Mirror","role":"publisher","url":"https://github.com/Pumpkin-MC/pumpkin-plugin-wit/issues/44","at":"2026-09-14T21:24:21Z","lines":["Direct contributions to the plugin mirror have stopped.","Contributors should now file their WIT pull requests in the main Pumpkin repository.","Merged work is copied back to the mirror automatically."],"targets":[{"id":"P28","focus":"Direct contributions to the plugin mirror"},{"id":"P29","focus":"WIT pull requests in main Pumpkin"}]},{"id":"Listing","role":"other","url":"https://github.com/IssueHunt/readme/issues/12","at":"2026-09-08T03:33:57Z","lines":["Is IssueHunt still accepting contributor submissions for open source bounties in 2026?","Several task links lead to issues that closed years ago.","The newest and most funded sorts looked alike to the writer."],"targets":[{"id":"P31","focus":"IssueHunt contributor submissions"}]},{"id":"Crate","role":"other","url":"https://github.com/Michael-F-Bryan/include_dir/issues/114","at":"2025-08-12T11:59:37Z","lines":["The writer saw that PR 100 merged in June 2024.","Their company needs patches to the crate.","They ask whether the maintainer plans to review future pull requests or has stopped accepting contributions."],"targets":[{"id":"P37","focus":"Future pull requests"}]},{"id":"Icons","role":"publisher","url":"https://github.com/kanselarij-vlaanderen/au-kaleidos-icons/issues/6","at":"2024-07-01T16:05:46Z","lines":["The maintainer points to the replacement icons in another library.","The au-kaleidos-icons repository no longer accepts pull requests.","Readers are still welcome to post questions under the notice."],"targets":[{"id":"P39","focus":"au-kaleidos-icons pull requests"}]},{"id":"Examples","role":"publisher","url":"https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8060953697","at":"2026-12-25T08:25:35Z","lines":["The Kiro stdio example in PR 2302 merged into staging.","The same staging pass also merged the Warp stdio example in PR 2304.","The main branch stayed at its previous revision."],"targets":[{"id":"P01","focus":"Kiro stdio example"},{"id":"P02","focus":"Warp stdio example"}]},{"id":"Prize","role":"publisher","url":"https://github.com/XHToken/Spark-X2.6/issues/32#issuecomment-7403188519","at":"2026-12-04T06:17:05Z","lines":["The write-up includes a benchmark and a local run on Apple hardware.","The tests examine amounts in ten synthetic filing cases.","CrossFoot-Local won the $100 prize in the eighth HER Hack-Astron event."],"targets":[{"id":"P10","focus":"Eighth HER Hack-Astron prize"}]},{"id":"Directory","role":"publisher","url":"https://github.com/withkarann/aifoxx/issues/595","at":"2026-12-25T07:12:58Z","lines":["The site itself stays online as usual.","Existing tool submissions are still in the review queue and do not need to be sent again.","AIFoxx has closed new submissions until the review team resumes work."],"targets":[{"id":"P03","focus":"New submissions"},{"id":"P04","focus":"Existing tool submissions"}]},{"id":"Editor","role":"publisher","url":"https://github.com/Barman-Zarei/NX-Studio-Code/issues/1","at":"2026-10-27T14:18:22Z","lines":["NX Studio Code is an open source editor.","The author seeks help testing the editor and checking compatibility.","Please suggest a specific improvement in the issue for discussion."],"targets":[{"id":"P19","focus":"Editor compatibility"}]},{"id":"Window","role":"publisher","url":"https://github.com/Claws02/electromechanical-hackathon-2026/issues/6","at":"2026-08-22T22:12:08Z","lines":["Entries for the 24-hour hackathon closed on August 22.","Later commits may remain in the repository but will not count.","The judges are to post their scores in comments."],"targets":[{"id":"P32","focus":"Hackathon entries"}]}]];
+const practice={"library":{"first":[{"id":"Guide","role":"publisher","url":"","at":"2026-10-15T06:04:07Z","lines":["We need a volunteer to draw a map of the reading room.","We also welcome help writing a checkout guide."],"targets":[{"id":"T01","focus":"Reading room map"},{"id":"T02","focus":"Checkout guide"}]},{"id":"Cover","role":"other","url":"","at":"2026-10-15T07:00:00Z","lines":["I would like to design the handbook cover.","Has anyone already taken it?"],"targets":[{"id":"T03","focus":"Handbook cover"}]}],"next":[{"id":"Guide","role":"publisher","url":"","at":"2026-10-15T06:04:07Z","lines":["We need a volunteer to draw a map of the reading room.","We also welcome help writing a checkout guide."],"targets":[{"id":"T01","focus":"Reading room map"},{"id":"T02","focus":"Checkout guide"}]},{"id":"Cover","role":"publisher","url":"","at":"2026-10-16T09:15:27Z","lines":["We have assigned the handbook cover to an illustrator.","We still welcome volunteers to proofread the index."],"targets":[{"id":"T03","focus":"Handbook cover"}]}],"removed":[{"id":"Cover","role":"publisher","url":"","at":"2026-10-16T09:15:27Z","lines":["We have assigned the handbook cover to an illustrator.","We still welcome volunteers to proofread the index."],"targets":[{"id":"T03","focus":"Handbook cover"}]}]},"runs":[{"calls":6,"rows":[{"id":"T01","effect":"open","line":1,"forward":"open 1","reverse":"open 2","next_check":"practice"},{"id":"T02","effect":"open","line":2,"forward":"open 2","reverse":"open 1","next_check":"practice"},{"id":"T03","effect":"open","line":1,"forward":"open 1","reverse":"open 2","next_check":"writer"}],"targets":3},{"calls":2,"rows":[{"id":"T03","effect":"taken","line":1,"forward":"taken 1","reverse":"taken 2","next_check":"practice"}],"targets":1}]};
+// Only list-shaped input belongs here. No storage or fetch calls.
+const by=id=>document.getElementById(id);
+function tag(type,content,cls){
+  const el=document.createElement(type);
+  if(content!==undefined)el.textContent=content;
+  if(cls)el.className=cls;
+  return el;
+}
+function action(title,fn,cls){
+  const button=tag('button',title,cls);
+  button.type='button';
+  button.addEventListener('click',fn);
+  return button;
+}
+const say=(text,error=false)=>{
+  by('notice').toggleAttribute('data-error',error);
+  by('notice').textContent=text;
+};
+const fail=text=>{
+  by('formError').textContent=text;
+  by('formError').focus();
+};
+const taskLabel=n=>n.targets.map(t=>t.id).join(', ');
+const plural=(n,s)=>n+' '+s+(n===1?'':'s');
+const kind={added:'added',edited:'edited',older:'earlier timestamp',replaced:'different scope',
+  publisher:'publisher update',participant:'participant update',same:'unchanged',removed:'removed'};
+const attr={at:'time',role:'speaker',id:'message ID',lines:'statements',url:'link',focus:'task wording'};
+const description=r=>kind[r.kind]+(r.fields.length?' · '+r.fields.map(k=>attr[k]).join(', '):'');
+let baseline=[],list=[],selected=-1,mode='example',filter='changed',draft=false,dirty=false;
+let historySteps=[],generation=0,computed;
+function confirmAction(title,reason,label,done){
+  const d=by('confirm');
+  by('promptTitle').textContent=title;
+  by('reason').textContent=reason;
+  by('yes').textContent=label;
+  by('no').onclick=()=>d.close();
+  by('yes').onclick=()=>{d.close();done();};
+  d.showModal();
+}
+function allowReplacement(fn){
+  if(!draft && !dirty)return fn();
+  confirmAction('Replace this work?', 'Unapplied edits and the undo history will be lost. Cancel to apply your draft and save a copy first.', 'Replace list',fn);
+}
+function ensureApplied(){
+  if(!draft)return true;
+  fail('Apply the changes to this message or discard the draft first. The plan still shows the last applied list.');
+  return false;
+}
+function visitEdit(){
+  const box=by('edit-panel');
+  box.focus({preventScroll:true});
+  if(box.getBoundingClientRect().top<0 || box.getBoundingClientRect().top>window.innerHeight*.6)
+    box.scrollIntoView({block:'start'});
+}
+function changeDraft(value){
+  draft=value;
+  generation++;
+  by('discard').disabled=!value && selected!==list.length;
+  by('apply').disabled=!value;
+  by('remove').disabled=value;
+  by('formError').textContent='';
+  if(value)say('Draft in progress. Apply it to update the plan before saving.');
+}
+function remember(){
+  historySteps.push({list,selected,mode,dirty});
+  if(historySteps.length>20)historySteps.shift();
+}
+function resetView(index,changedOnly=false){
+  selected=index;
+  filter=changedOnly?'changed':'all';
+  by('search').value='';
+  by('messages').scrollTop=0;
+  draw();
+}
+function loadLists(old,now,name,focus=0){
+  baseline=old;
+  list=now;
+  mode=name;
+  dirty=false;
+  historySteps=[];
+  by('plan').open=false;
+  resetView(now.length?focus:-1,name==='example');
+  say(name==='previous'?'Previous list loaded. Edit a message or load the entire next list.':'');
+}
+function demo(){
+  loadLists(examples[0],examples[1],'example',examples[1].findIndex(n=>n.targets.some(t=>t.id==='P13')));
+}
+function calculate(){
+  computed=summary(baseline,list);
+  const {fresh,reuse,removed,calls,count,rows}=computed;
+  const texts={
+    total:count, same:reuse.length, fresh:fresh.length, gone:removed.length, calls,
+    context:mode.startsWith('library')?'Practice · '+names[Number(mode.slice(7))]:mode==='example'?'Example · Checks 3 and 4':(baseline.length?'Follow-up list':'New list'),
+    info:(mode==='example'?'Public paraphrases · ':'')+plural(list.length,'message')+(dirty?' · Unsaved changes':''),
+    planTitle:'Review the plan'+(fresh.length?' · '+fresh.slice(0,5).join(', ')+(fresh.length>5?' and '+(fresh.length-5)+' more':''):'')+
+      (removed.length?' · '+removed.length+' removed':''),
+    cost:count?('Spark reads each new or changed task in both orders. '+plural(fresh.length,'task')+' × 2 = '+plural(calls,'call')+
+      '. A full run would take '+plural(count*2,'call')+'.'):'Add a message before exporting a new list.',
+    pointers:'Changed and removed tasks lose their old choices. An unchanged task can retain a saved choice. '+
+      plural(list.filter(n=>!n.url).length,'message')+' without a source link. Blank links are for practice.'
+  };
+  for(const [k,v] of Object.entries(texts))by(k).textContent=v;
+  by('returnPlan').textContent='Back to totals · '+plural(calls,'planned call')+' ↑';
+  const alerts=[];
+  for(const row of rows){
+    if(row.kind==='same')continue;
+    const li=tag('li');
+    if(row.kind!=='removed'){
+      const k=list.findIndex(n=>n.targets.some(t=>t.id===row.id));
+      const b=action(row.id,()=>show(k));
+      b.setAttribute('aria-label','Open task '+row.id);
+      li.append(b);
+    }else li.append(tag('b',row.id+' · '));
+    li.append(document.createTextNode(description(row)));
+    alerts.push(li);
+  }
+  by('changes').replaceChildren(...alerts);
+  for(const [id,disabled] of Object.entries({save:!count,compare:!baseline.length,undo:!historySteps.length,add:list.length>=60||count>=120}))
+    by(id).disabled=disabled;
+}
+function view(){
+  const search=by('search').value.trim().toLowerCase();
+  const match=[];
+  const fresh=new Set(computed.fresh);
+  for(const item of ['all','changed'])by(item).setAttribute('aria-pressed',String(filter===item));
+  list.forEach((n,i)=>{
+    const changed=n.targets.filter(t=>fresh.has(t.id)).length;
+    if(filter==='changed' && !changed)return;
+    if(search && ![n.id,n.url,n.at,n.role,...n.lines,...n.targets.flatMap(t=>[t.id,t.focus])].join(' ').toLowerCase().includes(search))return;
+    const btn=action('',()=>show(i));
+    const header=tag('span',undefined,'rowTitle');
+    const ids=taskLabel(n);
+    header.append(tag('span',ids.length>43?n.id:ids),
+      tag('span',changed?changed+' to read':'Unchanged',changed?'mark new':'mark'));
+    const desc=n.targets[0].focus;
+    btn.append(header,tag('span',desc.length>66?Array.from(desc).slice(0,64).join('')+'…':desc),
+      tag('small',n.id+' · '+n.at.slice(0,10)+' · '+(n.role==='publisher'?'Publisher':'Other')));
+    btn.setAttribute('aria-current',String(selected===i));
+    btn.dataset.message=n.id;
+    match.push(btn);
+  });
+  by('results').textContent=match.length+' of '+plural(list.length,'message');
+  by('messages').replaceChildren(...(match.length?match:[tag('p',list.length?'Try All or a different search.':'Add your first message.','muted')]));
+}
+function show(index){
+  if(!ensureApplied())return;
+  selected=index;
+  if(![...by('messages').children].some(b=>b.dataset.message===list[index].id)){
+    filter='all';by('search').value='';
+  }
+  say('');
+  view();
+  populate();
+  visitEdit();
+}
+function renderPrior(n){
+  const prior=by('prior');
+  prior.replaceChildren();
+  if(!n || !baseline.length)return;
+  const targets=n.targets.map(t=>t.id);
+  const details=tag('details');
+  const before=baseline.filter(b=>b.targets.some(t=>targets.includes(t.id)));
+  if(!before.length)return;
+  details.append(tag('summary','Compare with previous wording'));
+  for(const b of before){
+    details.append(tag('p',b.id+' · '+taskLabel(b)+' · '+b.at+' · '+(b.role==='publisher'?'Publisher':'Other')));
+    const lines=tag('ol');
+    for(const line of b.lines)lines.append(tag('li',line));
+    details.append(lines,tag('p',b.url||'Practice · no source'));
+    for(const t of b.targets)if(targets.includes(t.id))details.append(tag('p',t.id+' · '+t.focus));
+  }
+  prior.append(details);
+}
+function readTargets(){
+  return [...by('targets').children].map(el=>({
+    id:el.querySelector('.tid').value.trim(),focus:el.querySelector('.focus').value.trim()
+  }));
+}
+function setTargets(targets){
+  const canAdd=computed.count-(list[selected]?.targets.length||0)+targets.length<120;
+  by('plus').disabled=!canAdd;
+  const rows=targets.map((t,i)=>{
+    const row=tag('div',undefined,'target');
+    for(const [code,title,value] of [['tid','Task ID',t.id],['focus','What are you checking?',t.focus]]){
+      const label=tag('label',title);
+      const input=tag('input',undefined,code);
+      input.type='text';input.value=value;input.required=true;
+      input.setAttribute('aria-label',title+' '+(i+1));
+      if(code==='tid')input.setAttribute('spellcheck','false');
+      label.append(input);row.append(label);
+    }
+    const remove=action('Remove',()=>{
+      const keep=readTargets();
+      keep.splice(i,1);setTargets(keep);changeDraft(true);
+      by('targets').children[Math.min(i,keep.length-1)].querySelector('input').focus();
+    },'remove');
+    remove.disabled=targets.length===1;
+    remove.setAttribute('aria-label','Remove task '+(i+1));
+    row.append(remove);
+    return row;
+  });
+  by('targets').replaceChildren(...rows);
+}
+function timeHint(){
+  const raw=by('at').value.trim();
+  if(!raw){by('utc').textContent='The saved list uses UTC.';return;}
+  try{by('utc').textContent='Saved as '+canonicalTime(raw)+' (UTC).';}
+  catch(e){by('utc').textContent=e.message;}
+}
+function populate(){
+  const active=selected>=0, existing=list[selected];
+  by('editor').hidden=!active;
+  by('empty').hidden=active;
+  by('remove').hidden=!existing;
+  by('tag').hidden=!active;
+  by('editTitle').textContent=existing?'Message · '+existing.id:active?'New message':'No messages yet';
+  renderPrior(existing);
+  changeDraft(false);
+  if(active && !existing)by('apply').disabled=false;
+  if(!active){by('guide').textContent='A list needs at least one message and one task.';return;}
+  const n=existing || {id:nextId('M',baseline,list),at:'',url:'',role:'other',lines:[],targets:[{id:nextId('T',baseline,list),focus:''}]};
+  const codes=new Set(n.targets.map(t=>t.id));
+  const rows=computed.rows.filter(r=>codes.has(r.id) && r.origin==='delta');
+  by('tag').className=!existing||rows.length?'new':'';
+  by('tag').textContent=existing?(rows.length?plural(rows.length*2,'planned call'):'Unchanged'):'Draft';
+  const example=!dirty && mode==='example' && codes.has('P13');
+  by('guide').textContent=example?'A different participant asked about payment. Compare the two messages below. Try removing this message, then undo it to restore the task and the previous counts.':
+    !existing?'Use another person or unsure unless you can confirm the writer speaks for the project.':
+    rows.length?rows.map(r=>r.id+' · '+description(r)).join(' / '):'These tasks match the previous list. No new readings planned.';
+  for(const [k,v] of Object.entries({mid:n.id,at:n.at,role:n.role,url:n.url,lines:n.lines.join('\n')}))by(k).value=v;
+  timeHint();
+  setTargets(n.targets);
+  by('apply').textContent=existing?'Apply changes':'Add to list';
+}
+function draw(){calculate();view();populate();showRecord();}
+
+function commit(next,index,message,name=mode){
+  remember();
+  list=next;mode=(name==='example'||name.startsWith('library'))?'modified':name;dirty=true;
+  resetView(index);
+  say(message+' '+plural(computed.calls,'call')+' planned. Save the whole list to keep these edits.');
+}
+function submit(event){
+  event.preventDefault();
+  if(!draft && list[selected])return;
+  const value=id=>by(id).value.trim();
+  try{
+    const n={id:value('mid'),role:value('role'),url:value('url'),at:canonicalTime(value('at')),
+      lines:value('lines').split('\n').map(s=>s.trim()),targets:readTargets()};
+    const next=list.slice();
+    next[selected]=n;
+    validate(next);
+    commit(next,selected,'Applied '+n.id+'.');
+    visitEdit();
+  }catch(e){fail(e.message);}
+}
+async function importList(file,initial){
+  if(!file)return;
+  if(!initial && (!baseline.length || !ensureApplied()))return;
+  const turn=++generation;
+  const changed=()=>turn!==generation;
+  try{
+    if(file.size>1048576)throw Error('Use a UTF-8 list up to 1 MiB.');
+    const data=readInput(new Uint8Array(await file.arrayBuffer()));
+    if(changed())return say('Work changed while reading. Choose the file again.',true);
+    if(initial)return allowReplacement(()=>loadLists(data,data,'previous'));
+    const preview=summary(baseline,data);
+    const count=preview.removed.length;
+    const message='This replaces the entire current list. '+plural(count,'task')+' from the previous list will be absent. '+
+      plural(preview.calls,'new call')+' planned. Undo remains available.';
+    confirmAction('Compare these two lists?',message,'Load next list',()=>{
+      const index=data.findIndex(n=>n.targets.some(t=>preview.fresh.includes(t.id)));
+      commit(data,Math.max(0,index),'Loaded the next list.','pair');
+    });
+  }catch(e){if(!changed())say(e.message,true);}
+}
+for(const [id,initial] of [['previousFile',true],['nextFile',false]]){
+  by(id).addEventListener('change',e=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    importList(file,initial);
+  });
+}
+by('open').onclick=()=>by('previousFile').click();
+by('compare').onclick=()=>{if(ensureApplied())by('nextFile').click();};
+by('example').onclick=()=>allowReplacement(demo);
+by('blank').onclick=()=>allowReplacement(()=>{
+  loadLists([],[],'new');
+  addMessage();
+});
+for(const id of ['all','changed'])by(id).onclick=()=>{filter=id;view();};
+by('search').oninput=view;
+by('editor').addEventListener('submit',submit);
+by('editor').addEventListener('input',e=>{
+  changeDraft(true);
+  if(e.target.id==='at')timeHint();
+});
+by('plus').onclick=()=>{
+  const targets=readTargets();
+  const id=nextId('T',baseline,list,targets.map(t=>t.id));
+  setTargets([...targets,{id,focus:''}]);
+  changeDraft(true);
+  by('targets').lastElementChild.querySelector('.focus').focus();
+};
+function addMessage(){
+  if(!ensureApplied())return;
+  selected=list.length;
+  view();
+  populate();
+  visitEdit();
+  by('mid').focus();
+}
+by('add').onclick=addMessage;
+by('discard').onclick=()=>{
+  if(selected===list.length)selected=list.length-1;
+  draw();
+  say('Draft discarded. The applied list is unchanged.');
+  visitEdit();
+};
+by('undo').onclick=()=>{
+  if(!ensureApplied()||!historySteps.length)return;
+  const old=historySteps.pop();
+  list=old.list;mode=old.mode;dirty=old.dirty;
+  resetView(Math.min(old.selected,list.length-1));
+  say('Restored the preceding list. '+plural(computed.calls,'call')+' planned.');
+};
+by('remove').onclick=()=>{
+  if(!ensureApplied() || !list[selected])return;
+  const n=list[selected];
+  confirmAction('Remove '+n.id+'?',plural(n.targets.length,'task')+' will leave the current list. Your original file stays on disk. You can undo this edit.','Remove message',()=>{
+    const next=list.filter((_,i)=>selected!==i);
+    commit(next,Math.min(selected,next.length-1),'Removed '+n.id+'.');
+    visitEdit();
+  });
+};
+by('save').onclick=()=>{
+  if(!ensureApplied() || !list.length)return;
+  const link=tag('a');
+  const file=new Blob([writeInput(list)],{type:'application/json;charset=UTF-8'});
+  const url=URL.createObjectURL(file);
+  link.href=url;link.download='current.json';link.hidden=true;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  dirty=false;
+  for(const step of historySteps)step.dirty=true;
+  calculate();
+  say('Download requested for '+plural(computed.count,'task')+'. Confirm that current.json is on disk before closing. Run instructions are below.');
+  by('steps').open=true;
+};
+window.addEventListener('beforeunload',event=>{
+  if(!dirty && !draft)return;
+  event.preventDefault();
+  event.returnValue=true;
+});
+const names=['','New practice list','A publisher replies','Two tasks removed'];
+function study(step){
+  const {first,next,removed}=practice.library;
+  const past=[null,[],first,next][step],today=[null,first,next,removed][step];
+  loadLists(past,today,'library'+step,today.length-1);
+  by('exercise').open=true;
+}
+function showRecord(){
+  const step=mode.startsWith('library')?Number(mode.slice(7)):0;
+  for(const button of document.querySelectorAll('[data-case]')){
+    button.setAttribute('aria-pressed',String(Number(button.dataset.case)===step));
+  }
+  by('recorded').hidden=!step;
+  by('caseNote').textContent=step?'Recorded result · '+names[step]:'Load a step to inspect the original list and the recorded reading. Each step replaces the editor contents.';
+  if(!step)return;
+  const run=practice.runs[step===1?0:1];
+  const answer=run.rows.find(r=>r.id==='T03');
+  const audit=[
+    '',
+    'A volunteer offers to design the cover, then asks if the job is still available. Both readings mark it open. The writer check flags the mistake. The two other tasks are genuine invitations in the exercise.',
+    'The organizer says an illustrator has the cover job. Only T03 needs another reading. The map and checkout guide stay unchanged.',
+    'The map and checkout guide leave the list. The last reading of T03 comes from step 2. Removing two tasks required no new model call.'
+  ];
+  by('finding').textContent=audit[step];
+  by('runNote').textContent='T03 · '+answer.effect+' on original line '+answer.line+' · '+(step===3?'Reused from step 2':plural(run.calls,'call')+' across '+plural(run.targets,'task'))+'. Original example only. Edits do not change these recorded results.';
+}
+for(const button of document.querySelectorAll('[data-case]')){
+  button.onclick=()=>allowReplacement(()=>study(Number(button.dataset.case)));
+}
+by('append').onclick=()=>{if(ensureApplied())by('moreFiles').click();};
+by('moreFiles').addEventListener('change',async event=>{
+  const files=[...event.target.files];
+  event.target.value='';
+  if(!files.length || !ensureApplied())return;
+  const turn=++generation;
+  try{
+    if(files.length>60 || files.reduce((s,f)=>s+f.size,0)>1048576)throw Error('Choose up to 60 files totaling at most 1 MiB.');
+    const sources=await Promise.all(files.map(async f=>new Uint8Array(await f.arrayBuffer())));
+    if(turn!==generation)return say('Work changed while reading. Choose the files again.',true);
+    const data=combine(list,sources);
+    const label='Added '+plural(data.length-list.length,'message')+' from '+plural(files.length,'file')+'.';
+    commit(data,list.length,label);
+    visitEdit();
+  }catch(e){
+    if(turn!==generation)return;
+    say('No files added. '+e.message,true);
+    fail('No files added. '+e.message);
+  }
+});
+
+if(location.hash==='#library')study(2);
+else demo();
+
+})();</script>
+</body>
+</html>
